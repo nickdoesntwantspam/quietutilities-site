@@ -3,23 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!--
-    iPhone backup browser fake door. UX copy pass 2026-11-29 from apps/_templates/fake-door/.
-    Brief: apps/iphone-backup/fake-door-prep.md section 2. Notes and checklist: NOTES.md.
-    NOT PUBLISHED. Keep noindex; hosting stays private with Pages off until Studio Lead's go.
-    Copy rules: no price, no competitor names, no comparisons; nothing the brief marks
-    [pending spike] appears on this page (list kept in NOTES.md, not here).
-  -->
+  
   <title>iPhone backup browser for Mac: early access</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <!-- Descriptive and neutral, e.g. "Bank statement converter for Mac: early access".
-       Not a product-name claim, and no third-party trademark unless Nick approved it. -->
+  
   <meta name="description" content="Open an iPhone backup that&rsquo;s already on your Mac, look through your photos, messages, and files, and export what you choose, without uploading a file. A Mac app in the works. It isn&rsquo;t available yet. Join the early-access list for launch updates.">
-  <!-- Must say the product isn't available yet, e.g. "... A Mac app in the works. It isn&rsquo;t available yet. Join the early-access list for launch updates." -->
+  
   <meta name="robots" content="noindex, nofollow">
-  <!-- Keep noindex for the whole fake-door test. Remove only at an intentional launch. -->
+  
 
-  <!-- Google Ads global site tag (account 289-948-3184, conversion action 7922233871 "iPhone backup early access signup") -->
+  
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18402086716"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18402086716');</script>
 
@@ -80,18 +73,15 @@
   <div class="wrap">
     <header>
       <p class="eyebrow">A Mac app in the works</p>
-      <!-- e.g. "A Mac app in the works". Signals it's unbuilt. -->
+      
       <h1>Browse your iPhone backup on your Mac, without uploading a file.</h1>
-      <!-- Outcome-first. No third-party trademark as a product name. -->
+      
       <p class="lede">We&rsquo;re building a Mac app that opens an iPhone backup already on your computer, so you can look through your photos, messages, and files and export the ones you choose, all on your Mac. It isn&rsquo;t available yet. Join the list and we&rsquo;ll email you when it&rsquo;s ready to try.</p>
-      <!-- Keep "It isn't available yet." in the lede. Use "we're building / designing", not "it does". -->
+      
     </header>
 
     <main>
-      <!-- 3–4 cards. Describe intent ("planned for", "designed to"), never measured
-           capability, accuracy, reliability, speed, or compatibility we haven't built.
-           Every claim here becomes a product commitment if the test passes; list
-           each one in the app's idea file under "Product commitments from the fake-door copy". -->
+      
       <ul class="features">
         <li>
           <h2>Your backup stays on your Mac</h2>
@@ -106,7 +96,7 @@
           <h2>Made for your own backups</h2>
           <p>Planned for backups you made of your own iPhone. It isn&rsquo;t designed to recover deleted messages, and it isn&rsquo;t a way into someone else&rsquo;s phone.</p>
         </li>
-        <!-- Optional 4th card: audience and scope, e.g. "Planned for X, not Y." -->
+        
         <li>
           <h2>Pay once, not a subscription</h2>
           <p>Planned as a one-time purchase. Nothing to pay now: this is a list for launch news.</p>
@@ -118,14 +108,7 @@
           <h2 id="signup-heading">Join the early-access list</h2>
           <p class="hint">The app isn&rsquo;t available yet. Join the early-access list and we&rsquo;ll email you when it&rsquo;s ready to try.</p>
 
-          <!--
-            FORM WIRING
-            EMAIL_FORM_ACTION  e.g. a Google Form ".../formResponse" URL (studio default:
-                                   the shared "Early access list" form; Studio Lead confirms).
-            EMAIL_FIELD_NAME   e.g. "entry.187264596" for that Google Form.
-            The hidden iframe keeps the visitor on the page. It cannot detect a failed
-            POST, so the success state is NOT a signup count: count responses in the backend.
-          -->
+          
           <form
             id="early-access-form"
             action="https://docs.google.com/forms/d/e/1FAIpQLSck-T-4KidiiheOZ4_tf-rCBW4EHFfkTs_gdyJlHvCVjm0deA/formResponse"
@@ -141,15 +124,7 @@
             <button type="submit">Join the early-access list</button>
           </form>
           <p class="privacy">We&rsquo;ll only email you about this app&rsquo;s launch, and you can ask to be removed anytime. Your email is collected with Google Forms.</p>
-          <!--
-            PRIVACY_LINE must match the real backend. Pick one:
-            - Google Form (no unsubscribe link):
-              "We&rsquo;ll only email you about this app&rsquo;s launch, and you can ask to be removed anytime. Your email is collected with Google Forms."
-            - A list tool with working unsubscribe links (e.g. Buttondown/Mailchimp):
-              "We&rsquo;ll only email you about this app&rsquo;s launch. Unsubscribe anytime. Your email is stored with PROVIDER."
-            Never write "Unsubscribe anytime" unless every email really has an unsubscribe link.
-            Removal requests: owned by Studio Lead (holds Form edit access, deletes rows). Same wording as the converter page.
-          -->
+          
         </div>
 
         <div id="signup-success" class="signup-success" hidden tabindex="-1" aria-live="polite">
@@ -163,7 +138,7 @@
     <footer>
       <p>This page is an early-access list, not a store. The app isn&rsquo;t available yet.</p>
       <p>iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions. This app isn&rsquo;t made by, affiliated with, or endorsed by Apple.</p>
-      <!-- Trademark disclaimer stands per Studio Lead ruling, 2026-11-29. -->
+      
     </footer>
   </div>
 
