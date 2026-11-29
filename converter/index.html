@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bank statement converter for Mac: early access</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Turn a PDF statement into CSV, QBO, or OFX on your computer, without uploading a file. A Mac app in the works. It isn&rsquo;t available yet. Join the early-access list for launch updates.">
+  <meta name="robots" content="noindex">
+  <!-- Keep noindex for the whole fake-door test. -->
+
+  <!-- Google Ads global site tag (account 289-948-3184, conversion action "Converter early access signup") -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18402086716"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18402086716');</script>
+
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --bg-card: #fffcf7;
+      --ink: #1c1916;
+      --muted: #5c574f;
+      --line: #e3ddd3;
+      --accent: #1f4d3a;
+      --accent-hover: #16382a;
+      --focus: #0b6e4f;
+      --shadow: 0 1px 2px rgba(28, 25, 22, 0.06), 0 12px 32px rgba(28, 25, 22, 0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 1.0625rem;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      width: min(40rem, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.25rem 0 3.5rem;
+    }
+
+    header {
+      margin-bottom: 1.75rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.85rem;
+    }
+
+    h1 {
+      font-size: clamp(1.85rem, 4.6vw, 2.55rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      margin: 0 0 0.9rem;
+    }
+
+    .lede {
+      font-size: 1.125rem;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .features {
+      list-style: none;
+      margin: 2rem 0 0;
+      padding: 0;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .features li {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 0.85rem;
+      padding: 1rem 1.1rem 1.05rem;
+      box-shadow: var(--shadow);
+    }
+
+    .features h2 {
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.3rem;
+    }
+
+    .features p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .signup {
+      margin-top: 2.15rem;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 1rem;
+      padding: 1.35rem 1.25rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+
+    .signup h2 {
+      font-size: 1.2rem;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.35rem;
+    }
+
+    .signup .hint {
+      margin: 0 0 1rem;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="email"] {
+      width: 100%;
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid #cfc8bc;
+      border-radius: 0.6rem;
+      padding: 0.75rem 0.85rem;
+      margin-bottom: 0.75rem;
+    }
+
+    input[type="email"]:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+      border-color: var(--focus);
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: var(--accent);
+      border: 0;
+      border-radius: 0.6rem;
+      padding: 0.8rem 1rem;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover { background: var(--accent-hover); }
+
+    button[type="submit"]:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .field-error {
+      margin: 0.4rem 0 0;
+      font-size: 0.9rem;
+      color: #a3261b;
+    }
+
+    .privacy {
+      margin: 0.85rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .signup-success p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .form-sink {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    footer {
+      margin-top: 2.25rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    footer p { margin: 0 0 0.55rem; }
+    footer p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">A Mac app in the works</p>
+      <h1>Convert bank statements on your Mac &mdash; without uploading a file.</h1>
+      <p class="lede">We&rsquo;re building a Mac app that turns PDF bank statements into CSV, QBO, or OFX files right on your computer. It isn&rsquo;t available yet. Join the list and we&rsquo;ll email you when it&rsquo;s ready to try.</p>
+    </header>
+
+    <main>
+      <ul class="features">
+        <li>
+          <h2>Your statements stay on your Mac</h2>
+          <p>The conversion happens on your computer. Your statement files aren&rsquo;t uploaded to us or to anyone else.</p>
+        </li>
+        <li>
+          <h2>A balance check you can see before export</h2>
+          <p>Before you export, you&rsquo;ll see a balance check on screen so you can review the numbers yourself. You stay in charge of what gets exported.</p>
+        </li>
+        <li>
+          <h2>CSV, QBO, and OFX</h2>
+          <p>Export to CSV, QBO, or OFX, so you can bring the data into a spreadsheet or accounting software.</p>
+        </li>
+        <li>
+          <h2>For bookkeepers and tax-time catch-up</h2>
+          <p>Made with bookkeepers in mind, and for anyone catching up at tax time. Planned for the PDF statements you download from your bank&rsquo;s website, not scans or photos.</p>
+        </li>
+      </ul>
+
+      <section class="signup" aria-labelledby="signup-heading">
+        <div id="signup-form-wrap">
+          <h2 id="signup-heading">Join the early-access list</h2>
+          <p class="hint">The app isn&rsquo;t out yet, so there&rsquo;s nothing to download or buy. Leave your email and we&rsquo;ll write when it&rsquo;s ready to try.</p>
+
+          <form
+            id="early-access-form"
+            action="https://docs.google.com/forms/d/e/1FAIpQLSck-T-4KidiiheOZ4_tf-rCBW4EHFfkTs_gdyJlHvCVjm0deA/formResponse"
+            method="post"
+            target="early-access-sink"
+            onsubmit="return onEarlyAccessSubmit(event)"
+          >
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="entry.187264596"
+              type="email"
+              autocomplete="email"
+              inputmode="email"
+              required
+              placeholder="you@example.com"
+              aria-describedby="email-error"
+            >
+            <p id="email-error" class="field-error" hidden></p>
+            <button type="submit">Join the early-access list</button>
+          </form>
+          <p class="privacy">We&rsquo;ll only email you about this app&rsquo;s launch, and you can ask to be removed anytime. Your email is collected with Google Forms.</p>
+        </div>
+
+        <div id="signup-success" class="signup-success" hidden tabindex="-1" aria-live="polite">
+          <h2>Thanks, you&rsquo;re on the list</h2>
+          <p>We&rsquo;ll email you when it&rsquo;s ready to try.</p>
+        </div>
+        <iframe
+          class="form-sink"
+          name="early-access-sink"
+          title="Unused"
+          tabindex="-1"
+          aria-hidden="true"
+        ></iframe>
+      </section>
+    </main>
+
+    <footer>
+      <p>This page is an early-access list, not a store. The app isn&rsquo;t available yet.</p>
+      <p>Mac is a trademark of Apple Inc., registered in the U.S. and other countries and regions. This app isn&rsquo;t made by, affiliated with, or endorsed by Apple.</p>
+    </footer>
+  </div>
+
+  <script>
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function showSignedUp() {
+      var wrap = document.getElementById('signup-form-wrap');
+      var success = document.getElementById('signup-success');
+      var oldHeading = document.getElementById('signup-heading');
+      var heading = success && success.querySelector('h2');
+      if (wrap) wrap.hidden = true;
+      if (oldHeading) oldHeading.removeAttribute('id');
+      if (heading) heading.setAttribute('id', 'signup-heading');
+      if (success) {
+        success.hidden = false;
+        success.focus();
+      }
+    }
+
+    function showEmailError(input) {
+      var err = document.getElementById('email-error');
+      if (!input || !err) return;
+      err.textContent = 'Enter a valid email address, like name@example.com.';
+      err.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      if (err.scrollIntoView) err.scrollIntoView({ block: 'nearest' });
+    }
+
+    function clearEmailError(input) {
+      var err = document.getElementById('email-error');
+      if (err) { err.hidden = true; err.textContent = ''; }
+      if (input) input.removeAttribute('aria-invalid');
+    }
+
+    (function () {
+      var input = document.getElementById('email');
+      if (!input) return;
+      input.addEventListener('invalid', function (e) { e.preventDefault(); showEmailError(input); });
+      input.addEventListener('input', function () { clearEmailError(input); });
+    })();
+
+    function onEarlyAccessSubmit(event) {
+      var form = event.target;
+      var input = form.querySelector('input[type="email"]');
+      var email = (input && input.value || '').trim();
+      if (input) input.value = email;
+
+      if (!isValidEmail(email)) {
+        event.preventDefault();
+        showEmailError(input);
+        return false;
+      }
+
+      // Let the native POST to the hidden iframe start before hiding the form.
+      setTimeout(function () {
+        showSignedUp();
+        // Fire the Ads conversion once, only when the thank-you state is shown.
+        if (!window.__converterConversionSent && typeof gtag === 'function') {
+          window.__converterConversionSent = true;
+          gtag('event', 'conversion', { 'send_to': 'AW-18402086716/94zQCMuGysEdELye5sZE' });
+        }
+      }, 0);
+      return true;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--
+    iPhone backup browser fake door. UX copy pass 2026-11-29 from apps/_templates/fake-door/.
+    Brief: apps/iphone-backup/fake-door-prep.md section 2. Notes and checklist: NOTES.md.
+    NOT PUBLISHED. Keep noindex; hosting stays private with Pages off until Studio Lead's go.
+    Copy rules: no price, no competitor names, no comparisons; nothing the brief marks
+    [pending spike] appears on this page (list kept in NOTES.md, not here).
+  -->
+  <title>iPhone backup browser for Mac: early access</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <!-- Descriptive and neutral, e.g. "Bank statement converter for Mac: early access".
+       Not a product-name claim, and no third-party trademark unless Nick approved it. -->
+  <meta name="description" content="Open an iPhone backup that&rsquo;s already on your Mac, look through your photos, messages, and files, and export what you choose, without uploading a file. A Mac app in the works. It isn&rsquo;t available yet. Join the early-access list for launch updates.">
+  <!-- Must say the product isn't available yet, e.g. "... A Mac app in the works. It isn&rsquo;t available yet. Join the early-access list for launch updates." -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Keep noindex for the whole fake-door test. Remove only at an intentional launch. -->
+
+  <!-- Google Ads global site tag (account 289-948-3184, conversion action 7922233871 "iPhone backup early access signup") -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18402086716"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18402086716');</script>
+
+  <style>
+    :root {
+      --bg: #f4f1ea;
+      --bg-card: #fffcf7;
+      --ink: #1c1916;
+      --muted: #5c574f;
+      --line: #e3ddd3;
+      --accent: #1f4d3a;
+      --accent-hover: #16382a;
+      --focus: #0b6e4f;
+      --shadow: 0 1px 2px rgba(28, 25, 22, 0.06), 0 12px 32px rgba(28, 25, 22, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg); color: var(--ink); line-height: 1.55; font-size: 1.0625rem;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: min(40rem, calc(100% - 2rem)); margin: 0 auto; padding: 2.25rem 0 3.5rem; }
+    header { margin-bottom: 1.75rem; }
+    .eyebrow { display: inline-block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent); margin: 0 0 0.85rem; }
+    h1 { font-size: clamp(1.85rem, 4.6vw, 2.55rem); line-height: 1.15; letter-spacing: -0.03em;
+      font-weight: 700; margin: 0 0 0.9rem; }
+    .lede { font-size: 1.125rem; color: var(--muted); margin: 0; }
+    .features { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; gap: 1rem; }
+    .features li { background: var(--bg-card); border: 1px solid var(--line); border-radius: 0.85rem;
+      padding: 1rem 1.1rem 1.05rem; box-shadow: var(--shadow); }
+    .features h2 { font-size: 1.05rem; letter-spacing: -0.02em; margin: 0 0 0.3rem; }
+    .features p { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .signup { margin-top: 2.15rem; background: var(--bg-card); border: 1px solid var(--line);
+      border-radius: 1rem; padding: 1.35rem 1.25rem 1.25rem; box-shadow: var(--shadow); }
+    .signup h2 { font-size: 1.2rem; letter-spacing: -0.02em; margin: 0 0 0.35rem; }
+    .signup .hint { margin: 0 0 1rem; color: var(--muted); font-size: 0.98rem; }
+    label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+    input[type="email"] { width: 100%; font: inherit; color: var(--ink); background: #fff;
+      border: 1px solid #cfc8bc; border-radius: 0.6rem; padding: 0.75rem 0.85rem; margin-bottom: 0.75rem; }
+    input[type="email"]:focus { outline: 2px solid var(--focus); outline-offset: 2px; border-color: var(--focus); }
+    button[type="submit"] { width: 100%; font: inherit; font-weight: 600; color: #fff; background: var(--accent);
+      border: 0; border-radius: 0.6rem; padding: 0.8rem 1rem; cursor: pointer; }
+    button[type="submit"]:hover { background: var(--accent-hover); }
+    button[type="submit"]:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+    .field-error { margin: 0.4rem 0 0; font-size: 0.9rem; color: #a3261b; }
+    .privacy { margin: 0.85rem 0 0; font-size: 0.88rem; color: var(--muted); }
+    .signup-success p { margin: 0; color: var(--muted); }
+    .form-sink { position: absolute; width: 0; height: 0; border: 0; overflow: hidden; clip: rect(0, 0, 0, 0); }
+    footer { margin-top: 2.25rem; padding-top: 1.15rem; border-top: 1px solid var(--line);
+      font-size: 0.82rem; color: var(--muted); }
+    footer p { margin: 0 0 0.55rem; }
+    footer p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <p class="eyebrow">A Mac app in the works</p>
+      <!-- e.g. "A Mac app in the works". Signals it's unbuilt. -->
+      <h1>Browse your iPhone backup on your Mac, without uploading a file.</h1>
+      <!-- Outcome-first. No third-party trademark as a product name. -->
+      <p class="lede">We&rsquo;re building a Mac app that opens an iPhone backup already on your computer, so you can look through your photos, messages, and files and export the ones you choose, all on your Mac. Planned as a one-time purchase. It isn&rsquo;t available yet. Join the list and we&rsquo;ll email you when it&rsquo;s ready to try.</p>
+      <!-- Keep "It isn't available yet." in the lede. Use "we're building / designing", not "it does". -->
+    </header>
+
+    <main>
+      <!-- 3–4 cards. Describe intent ("planned for", "designed to"), never measured
+           capability, accuracy, reliability, speed, or compatibility we haven't built.
+           Every claim here becomes a product commitment if the test passes; list
+           each one in the app's idea file under "Product commitments from the fake-door copy". -->
+      <ul class="features">
+        <li>
+          <h2>Your backup stays on your Mac</h2>
+          <p>Browsing and exporting are planned to happen on your computer. Your backup isn&rsquo;t uploaded to us or to anyone else. It&rsquo;s a Mac app, not a website you upload to.</p>
+        </li>
+        <li>
+          <h2>Look through and export photos, messages, and files</h2>
+          <p>Planned for a backup that&rsquo;s already on your Mac. You choose what to export and where it goes. You&rsquo;ll see what&rsquo;s in the backup itself, nothing more. Planned to work with encrypted backups, using your backup password.</p>
+          <p>Photos and messages already synced to iCloud may not be in a computer backup, so exports show only what&rsquo;s in the backup.</p>
+        </li>
+        <li>
+          <h2>Made for your own backups</h2>
+          <p>Planned for backups you made of your own iPhone. It isn&rsquo;t designed to recover deleted messages, and it isn&rsquo;t a way into someone else&rsquo;s phone.</p>
+        </li>
+        <!-- Optional 4th card: audience and scope, e.g. "Planned for X, not Y." -->
+        <li>
+          <h2>Pay once, not a subscription</h2>
+          <p>Planned as a one-time purchase. Nothing to pay now: this is a list for launch news.</p>
+        </li>
+      </ul>
+
+      <section class="signup" aria-labelledby="signup-heading">
+        <div id="signup-form-wrap">
+          <h2 id="signup-heading">Join the early-access list</h2>
+          <p class="hint">The app isn&rsquo;t available yet. Join the early-access list and we&rsquo;ll email you when it&rsquo;s ready to try.</p>
+
+          <!--
+            FORM WIRING
+            EMAIL_FORM_ACTION  e.g. a Google Form ".../formResponse" URL (studio default:
+                                   the shared "Early access list" form; Studio Lead confirms).
+            EMAIL_FIELD_NAME   e.g. "entry.187264596" for that Google Form.
+            The hidden iframe keeps the visitor on the page. It cannot detect a failed
+            POST, so the success state is NOT a signup count: count responses in the backend.
+          -->
+          <form
+            id="early-access-form"
+            action="https://docs.google.com/forms/d/e/1FAIpQLSck-T-4KidiiheOZ4_tf-rCBW4EHFfkTs_gdyJlHvCVjm0deA/formResponse"
+            method="post"
+            target="early-access-sink"
+            onsubmit="return onEarlyAccessSubmit(event)"
+          >
+            <label for="email">Email</label>
+            <input id="email" name="entry.187264596" type="email" autocomplete="email"
+              inputmode="email" required placeholder="you@example.com"
+              aria-describedby="email-error">
+            <p id="email-error" class="field-error" hidden></p>
+            <button type="submit">Join the early-access list</button>
+          </form>
+          <p class="privacy">We&rsquo;ll only email you about this app&rsquo;s launch, and you can ask to be removed anytime. Your email is collected with Google Forms.</p>
+          <!--
+            PRIVACY_LINE must match the real backend. Pick one:
+            - Google Form (no unsubscribe link):
+              "We&rsquo;ll only email you about this app&rsquo;s launch, and you can ask to be removed anytime. Your email is collected with Google Forms."
+            - A list tool with working unsubscribe links (e.g. Buttondown/Mailchimp):
+              "We&rsquo;ll only email you about this app&rsquo;s launch. Unsubscribe anytime. Your email is stored with PROVIDER."
+            Never write "Unsubscribe anytime" unless every email really has an unsubscribe link.
+            Removal requests: owned by Studio Lead (holds Form edit access, deletes rows). Same wording as the converter page.
+          -->
+        </div>
+
+        <div id="signup-success" class="signup-success" hidden tabindex="-1" aria-live="polite">
+          <h2>Thanks, you&rsquo;re on the list</h2>
+          <p>We&rsquo;ll email you when it&rsquo;s ready to try.</p>
+        </div>
+        <iframe class="form-sink" name="early-access-sink" title="Unused" tabindex="-1" aria-hidden="true"></iframe>
+      </section>
+    </main>
+
+    <footer>
+      <p>This page is an early-access list, not a store. The app isn&rsquo;t available yet.</p>
+      <p>iPhone and Mac are trademarks of Apple Inc., registered in the U.S. and other countries and regions. This app isn&rsquo;t made by, affiliated with, or endorsed by Apple.</p>
+      <!-- Trademark disclaimer stands per Studio Lead ruling, 2026-11-29. -->
+    </footer>
+  </div>
+
+  <script>
+    function isValidEmail(value) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    }
+
+    function showSignedUp() {
+      var wrap = document.getElementById('signup-form-wrap');
+      var success = document.getElementById('signup-success');
+      var oldHeading = document.getElementById('signup-heading');
+      var heading = success && success.querySelector('h2');
+      if (wrap) wrap.hidden = true;
+      if (oldHeading) oldHeading.removeAttribute('id');
+      if (heading) heading.setAttribute('id', 'signup-heading');
+      if (success) { success.hidden = false; success.focus(); }
+    }
+
+    function showEmailError(input) {
+      var err = document.getElementById('email-error');
+      if (!input || !err) return;
+      err.textContent = 'Enter a valid email address, like name@example.com.';
+      err.hidden = false;
+      input.setAttribute('aria-invalid', 'true');
+      input.focus();
+      if (err.scrollIntoView) err.scrollIntoView({ block: 'nearest' });
+    }
+
+    function clearEmailError(input) {
+      var err = document.getElementById('email-error');
+      if (err) { err.hidden = true; err.textContent = ''; }
+      if (input) input.removeAttribute('aria-invalid');
+    }
+
+    (function () {
+      var input = document.getElementById('email');
+      if (!input) return;
+      // Native required/type=email failures (empty, no @) block submit before onsubmit runs.
+      input.addEventListener('invalid', function (e) { e.preventDefault(); showEmailError(input); });
+      input.addEventListener('input', function () { clearEmailError(input); });
+    })();
+
+    function onEarlyAccessSubmit(event) {
+      var form = event.target;
+      var input = form.querySelector('input[type="email"]');
+      var email = (input && input.value || '').trim();
+      if (input) input.value = email;
+
+      if (!isValidEmail(email)) {
+        event.preventDefault();
+        showEmailError(input);
+        return false;
+      }
+
+      // Let the native POST to the hidden iframe start before hiding the form.
+      setTimeout(function () {
+        showSignedUp();
+        // Ads conversion: fires once, only when the thank-you state shows.
+        if (!window.__fakeDoorConversionSent && typeof gtag === 'function') {
+          window.__fakeDoorConversionSent = true;
+          gtag('event', 'conversion', { 'send_to': 'AW-18402086716/S3rwCI_kzsEdELye5sZE' });
+        }
+      }, 0);
+      return true;
+    }
+  </script>
+</body>
+</html>
