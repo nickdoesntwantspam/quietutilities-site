@@ -31,7 +31,18 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
             'from each vendor\'s own pages, as of Dec 2026. Not tax advice.')
     faq = ''.join(f'<h3>{esc(q)}</h3><p>{a.replace("{template_path}", esc(template_path))}</p>' for q, a in FAQ)
     guide = f' See also the <a href="{esc(guide_path)}">Schedule E expense categories guide</a>.' if guide_path else ''
+    # After base.css so these win over the shared eyebrow/h1/answer/verified/cta-early rules.
+    fold = (
+        "    .wrap.wide { padding-top:1.5rem; }\n"
+        "    .eyebrow { margin:0 0 .55rem; }\n"
+        "    h1 { margin:0 0 .6rem; }\n"
+        "    .answer { margin:.75rem 0; }\n"
+        "    .verified { margin:.3rem 0 .6rem; }\n"
+        "    .note { margin:0 0 .25rem; }\n"
+        "    .cta-early { margin:.45rem 0 .75rem; }\n"
+    )
     h = head(title, desc, canon, robots)
+    h = h.replace("</head>", "<style>\n" + fold + "</style>\n</head>", 1)
     h += f'''<main class="wrap wide">
   <p class="eyebrow">For landlords</p>
   <h1>Rental property software compared: Schedule E reports and plans</h1>

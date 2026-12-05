@@ -48,6 +48,10 @@ FAQ = [
 def build(base='', robots='index, follow', depr_path=None, books_path='/landlord-books/', guide_path=None):
     path = f'{base}/{SLUG}/'
     canon = ORIGIN + path
+    if depr_path is None:
+        depr_path = f'{base}/rental-property-depreciation-calculator/'
+    if guide_path is None:
+        guide_path = f'{base}/schedule-e-expense-categories/'
     xlsx_href = f'{path}{XLSX}'
     title = 'Rental Property Spreadsheet for Schedule E (2026)'
     desc = ('A plain .xlsx rental property income and expense spreadsheet in Schedule E line order for tax year 2026, '

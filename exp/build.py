@@ -115,12 +115,17 @@ for n in names:
     kw = {}
     if hasattr(mod, 'build') and n in ('le1', 'le3', 'le4'):
         kw['books_path'] = (base + '/landlord-books/') if base else '/landlord-books/'
-    if n == 'le1': kw['depr_path'] = paths['le8'] if 'le8' in names else None
-    if n == 'le8': kw['template_path'] = paths['le1']
-    if n == 'le1': kw['guide_path'] = paths['le4'] if 'le4' in names else None
+    # Always pass sibling paths, even if this invocation only rebuilds one page.
+    # Otherwise a preview/live build of le1 alone drops the depreciation and
+    # Schedule E guide links (they are live content, not optional).
+    if n == 'le1':
+        kw['depr_path'] = paths['le8']
+        kw['guide_path'] = paths['le4']
+    if n == 'le8':
+        kw['template_path'] = paths['le1']
     if n == 'le3':
         kw['template_path'] = paths['le1']
-        kw['guide_path'] = paths['le4'] if 'le4' in names else None
+        kw['guide_path'] = paths['le4']
     if n == 'le4':
         kw['template_path'] = paths['le1']
         kw['depr_path'] = paths['le8']

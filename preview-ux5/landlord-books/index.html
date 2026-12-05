@@ -32,7 +32,8 @@
     .price h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; }
     .price p { margin:0 0 .9rem; color:var(--muted); font-size:1rem; }
     .btn { display:block; width:100%; min-height:3rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
-    .status + .price { margin-top:1rem; }
+    .status + .price { margin-top:.5rem; }
+    .price > p.price-line { margin:0 0 .4rem; }
     .intent-row { display:flex; gap:8px; align-items:stretch; }
     .intent-row .btn { flex:1; min-height:52px; width:auto; margin:0; padding:.4rem .45rem; line-height:1.25; }
     .btn:hover { background:var(--accent-hover); }
@@ -66,11 +67,12 @@
 
   <section class="price" id="interest">
     <h2>Intended price for the 2026 tax year</h2>
-    <p><strong>$49 for the 2026 tax year (up to 10 units)</strong>, or <strong>$99 for unlimited units</strong>. One price for the tax year, not a monthly subscription. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.</p>
+    <p class="price-line"><strong>$49 for the 2026 tax year (up to 10 units)</strong>, or <strong>$99 for unlimited units</strong>.</p>
     <div class="intent-row">
     <button type="button" class="btn intent" id="intent" data-tier="49">$49 ·<br>up to 10 units</button>
     <button type="button" class="btn intent" id="intent-99" data-tier="99">$99 ·<br>unlimited</button>
     </div>
+    <p>One price for the tax year, not a monthly subscription. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.</p>
     <p class="disc"><strong>Not tax advice.</strong> Check with your tax pro.</p>
 
     <form id="capture" hidden novalidate>
