@@ -14,7 +14,7 @@ const LANDLORD_PATHS = new Set([
   '/landlord-books/', '/landlord-books/remove/',
   '/rental-property-bookkeeping-software/', '/rental-property-tax-software/',
 ]);
-const LANDLORD_PREVIEW = /^\/preview-5f2a\/(landlord-books(?:\/remove)?|rental-property-bookkeeping-software|rental-property-tax-software)\/$/;
+const LANDLORD_PREVIEW = /^\/preview-[a-z0-9]{2,16}\/(landlord-books(?:\/remove)?|rental-property-bookkeeping-software|rental-property-tax-software)\/$/;
 // Channel-experiment pages (L-E1, L-E8, L-E3, L-E4) use their own event names: <prefix>page_view, tool_use, intent_click,
 // template_click, cta_click, email_submit, unsubscribe. test_id is the page slug. Only prefixed names are accepted for these slugs.
 const PREFIXES = {

@@ -8,16 +8,16 @@ usage:
 preview: /<prefix>/<slug>/ and /<prefix>/<slug>/remove/, noindex, nofollow. Writes no sitemap, robots, or key file.
 live:    indexable pages (index, follow) and their remove pages (noindex, follow); adds the indexable pages to sitemap.xml
          (existing entries are kept; lastmod changes only when the page's content hash changes, see exp/lastmod.json).
-Pages: le1 le8   (le3 le4 are added as they are built)
+Pages: le1 le8 le4   (le3 le4 are added as they are built)
 """
 import sys, os, re, json, hashlib, datetime, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import le1, le8
+import le1, le8, le4
 from lib import ORIGIN
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = {'le1': le1, 'le8': le8}
+PAGES = {'le1': le1, 'le8': le8, 'le4': le4}
 PREFIX_RE = re.compile(r'^preview-[a-z0-9]{2,16}$')
 
 ap = argparse.ArgumentParser()
@@ -48,6 +48,10 @@ for n in names:
     kw = {}
     if n == 'le1': kw['depr_path'] = paths['le8'] if 'le8' in names else None
     if n == 'le8': kw['template_path'] = paths['le1']
+    if n == 'le1': kw['guide_path'] = paths['le4'] if 'le4' in names else None
+    if n == 'le4':
+        kw['template_path'] = paths['le1']
+        kw['depr_path'] = paths['le8']
     pages, main = mod.build(base, robots_page, **kw)
     # remove pages are noindex always; fix robots for live
     for p, html_ in pages.items():

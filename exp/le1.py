@@ -45,7 +45,7 @@ FAQ = [
   'No. It is a spreadsheet for keeping records in the same order as the form. It does not prepare or file a return, check your numbers against the rules, or give tax advice. Your tax professional or your tax software makes the filing decisions.'),
 ]
 
-def build(base='', robots='index, follow', depr_path=None, books_path='/landlord-books/'):
+def build(base='', robots='index, follow', depr_path=None, books_path='/landlord-books/', guide_path=None):
     path = f'{base}/{SLUG}/'
     canon = ORIGIN + path
     xlsx_href = f'{path}{XLSX}'
@@ -58,6 +58,8 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
     faq = ''.join(f'<h3>{esc(q)}</h3><p>{a}</p>' for q, a in FAQ)
     depr = (f'<li>Depreciation: the yearly amount goes in on line 18. To see the 27.5-year schedule for a rental building, try the '
             f'<a href="{depr_path}" id="deprlink">depreciation schedule calculator</a>.</li>') if depr_path else ''
+    if guide_path:
+        depr += f'<li>Not sure which line an expense belongs on, or whether it is a repair or an improvement? See the <a href="{guide_path}">Schedule E expense categories guide</a>.</li>'
     remove_href = f'{path}remove/'
     h = head(title, desc, canon, robots)
     h += f'''<main class="wrap wide">
