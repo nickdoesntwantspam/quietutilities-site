@@ -5,11 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bank statement converter for Mac: early access</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Turn a PDF statement into CSV, QBO, or OFX on your computer, without uploading a file. A Mac app in the works. It isn&rsquo;t available yet. Join the early-access list for launch updates.">
+  <meta name="description" content="Turn a PDF statement into CSV, QBO, or OFX on your computer, without uploading a file. A Mac app in the works. It isn&rsquo;t available yet.">
   <meta name="robots" content="noindex, nofollow">
-  
 
-  
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18402086716"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','AW-18402086716');</script>
 
@@ -208,7 +206,7 @@
     <header>
       <p class="eyebrow">A Mac app in the works</p>
       <h1>Convert bank statements on your Mac, without uploading a file.</h1>
-      <p class="lede">We&rsquo;re building a Mac app that turns PDF bank statements into CSV, QBO, or OFX files right on your computer. It isn&rsquo;t available yet. Join the list and we&rsquo;ll email you when it&rsquo;s ready to try.</p>
+      <p class="lede">We&rsquo;re building a Mac app that turns PDF bank statements into CSV, QBO, or OFX files right on your computer. It isn&rsquo;t available yet.</p>
     </header>
 
     <main>
@@ -232,119 +230,18 @@
       </ul>
 
       <section class="signup" aria-labelledby="signup-heading">
-        <div id="signup-form-wrap">
-          <h2 id="signup-heading">Join the early-access list</h2>
-          <p class="hint">The app isn&rsquo;t available yet, so there&rsquo;s nothing to buy. Leave your email and we&rsquo;ll write when it&rsquo;s ready to try.</p>
-
-          <form
-            id="early-access-form"
-            action="https://docs.google.com/forms/d/e/1FAIpQLSck-T-4KidiiheOZ4_tf-rCBW4EHFfkTs_gdyJlHvCVjm0deA/formResponse"
-            method="post"
-            target="early-access-sink"
-            onsubmit="return onEarlyAccessSubmit(event)"
-          >
-            <label for="email">Email</label>
-            <input
-              id="email"
-              name="entry.187264596"
-              type="email"
-              autocomplete="email"
-              inputmode="email"
-              required
-              placeholder="you@example.com"
-              aria-describedby="email-error"
-            >
-            <p id="email-error" class="field-error" hidden></p>
-            <button type="submit">Join the early-access list</button>
-          </form>
-          <p class="privacy">We&rsquo;ll only email you about this app&rsquo;s launch, and you can ask to be removed anytime. Your email is collected with Google Forms.</p>
+        <div class="signup-success" tabindex="-1">
+          <h2 id="signup-heading">Thanks, this test has closed</h2>
+          <p>We&rsquo;re no longer collecting emails on this page.</p>
         </div>
-
-        <div id="signup-success" class="signup-success" hidden tabindex="-1" aria-live="polite">
-          <h2>Thanks, you&rsquo;re on the list</h2>
-          <p>We&rsquo;ll email you when it&rsquo;s ready to try.</p>
-        </div>
-        <iframe
-          class="form-sink"
-          name="early-access-sink"
-          title="Unused"
-          tabindex="-1"
-          aria-hidden="true"
-        ></iframe>
       </section>
     </main>
 
     <footer>
-      <p>This page is an early-access list, not a store. The app isn&rsquo;t available yet.</p>
+      <p>This early-access test has closed. The app isn&rsquo;t available yet.</p>
       <p>Mac is a trademark of Apple Inc., registered in the U.S. and other countries and regions. This app isn&rsquo;t made by, affiliated with, or endorsed by Apple.</p>
     </footer>
   </div>
 
-  <script>
-    function isValidEmail(value) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-    }
-
-    function showSignedUp() {
-      var wrap = document.getElementById('signup-form-wrap');
-      var success = document.getElementById('signup-success');
-      var oldHeading = document.getElementById('signup-heading');
-      var heading = success && success.querySelector('h2');
-      if (wrap) wrap.hidden = true;
-      if (oldHeading) oldHeading.removeAttribute('id');
-      if (heading) heading.setAttribute('id', 'signup-heading');
-      if (success) {
-        success.hidden = false;
-        success.focus();
-      }
-    }
-
-    function showEmailError(input) {
-      var err = document.getElementById('email-error');
-      if (!input || !err) return;
-      err.textContent = 'Enter a valid email address, like name@example.com.';
-      err.hidden = false;
-      input.setAttribute('aria-invalid', 'true');
-      input.focus();
-      if (err.scrollIntoView) err.scrollIntoView({ block: 'nearest' });
-    }
-
-    function clearEmailError(input) {
-      var err = document.getElementById('email-error');
-      if (err) { err.hidden = true; err.textContent = ''; }
-      if (input) input.removeAttribute('aria-invalid');
-    }
-
-    (function () {
-      var input = document.getElementById('email');
-      if (!input) return;
-      input.addEventListener('invalid', function (e) { e.preventDefault(); showEmailError(input); });
-      input.addEventListener('input', function () { clearEmailError(input); });
-    })();
-
-    function onEarlyAccessSubmit(event) {
-      var form = event.target;
-      var input = form.querySelector('input[type="email"]');
-      var email = (input && input.value || '').trim();
-      if (input) input.value = email;
-
-      if (!isValidEmail(email)) {
-        event.preventDefault();
-        showEmailError(input);
-        return false;
-      }
-
-      // Let the native POST to the hidden iframe start before hiding the form.
-      setTimeout(function () {
-        showSignedUp();
-        // Fire the Ads conversion once, only when the thank-you state is shown.
-        if (!window.__converterConversionSent && typeof gtag === 'function') {
-          window.__converterConversionSent = true;
-          gtag('event', 'conversion', { 'send_to': 'AW-18402086716/94zQCMuGysEdELye5sZE' });
-        }
-      }, 0);
-      return true;
-    }
-  </script>
 </body>
 </html>
