@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>1099-B summary and statement | Quiet Utilities</title>
-  <meta name="description" content="Planned: turn a long 1099-B into per-box summary rows and a statement of every sale, for filers whose tax software can&#x27;t import it. Not built yet. Join the interest list; nothing is charged.">
-  <link rel="canonical" href="https://quietutilities.com/preview-e6b1/sale-statement-1099b/">
+  <title>DRIP and ESPP lot list | Quiet Utilities</title>
+  <meta name="description" content="Planned: organize your own dividend-reinvestment and stock-purchase-plan records into a dated lot list you can give your broker or its cost-basis team. Not built yet. Join the interest list; nothing is charged.">
+  <link rel="canonical" href="https://quietutilities.com/preview-e6b1/drip-espp-lots/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="robots" content="noindex, nofollow">
-  <meta property="og:title" content="1099-B summary and statement">
-  <meta property="og:description" content="Planned: per-box summary rows and a statement of every sale from a long 1099-B. Not built yet.">
-  <meta property="og:url" content="https://quietutilities.com/preview-e6b1/sale-statement-1099b/">
+  <meta property="og:title" content="DRIP and ESPP lot list">
+  <meta property="og:description" content="Planned: a dated lot list from your own dividend-reinvestment and stock-purchase-plan records. Not built yet.">
+  <meta property="og:url" content="https://quietutilities.com/preview-e6b1/drip-espp-lots/">
   <meta property="og:type" content="website">
   <style>
     :root { --bg:#f4f1ea; --card:#fffcf7; --ink:#1c1916; --muted:#524d45; --line:#e3ddd3; --accent:#1f4d3a; --accent-hover:#16382a; --focus:#0b6e4f; --shadow:0 1px 2px rgba(28,25,22,.06),0 12px 32px rgba(28,25,22,.06); }
@@ -76,28 +76,26 @@
 </head>
 <body>
 <main class="wrap">
-  <p class="eyebrow">For filers whose tax software can&#x27;t import a long 1099-B</p>
-  <h1>1099-B summary and statement</h1>
-  <p class="lede">We&#x27;re building a way to turn a long 1099-B into per-box summary rows and a statement of every sale, for filers whose tax software can&#x27;t import it.</p>
-  <p class="status">Not built yet. This page is an interest list for the 2026 tax year. Nothing is charged, and we won&#x27;t ask for payment details.</p>
+  <p class="eyebrow">From your own purchase records</p>
+  <h1>DRIP and ESPP lot list</h1>
+  <p class="lede">We&#x27;re building a way to organize your own dividend-reinvestment and stock-purchase-plan records into a dated lot list you can give your broker or its cost-basis team.</p>
+  <p class="status">Not built yet. This page is an interest list. Nothing is charged, and we won&#x27;t ask for payment details.</p>
 
   <ul class="cards">
-    <li><h2>Text-based 1099-B PDFs <span class="tag">Planned</span></h2><p>Open a text-based 1099-B PDF in the browser.</p></li>
-    <li><h2>Tie-out check <span class="tag">Planned</span></h2><p>Section totals for boxes A, B, D, and E are compared with the totals the broker printed, and any mismatch is named. It&#x27;s a check you can see, not a guarantee that the figures are accurate.</p></li>
-    <li><h2>Summary rows <span class="tag">Planned</span></h2><p>Per-box summary rows with adjustment code M, as described in the IRS Form 8949 instructions.</p></li>
-    <li><h2>Statement of each sale <span class="tag">Planned</span></h2><p>A statement PDF listing each sale, plus a Form 8949 CSV and a spreadsheet file.</p></li>
+    <li><h2>Transaction history <span class="tag">Planned</span></h2><p>Paste rows or bring in a CSV of your transaction history. Planned to run in the browser.</p></li>
+    <li><h2>One lot per purchase <span class="tag">Planned</span></h2><p>Builds one lot per purchase, using the date, share count, and cost from your records. It does not claim those figures are correct.</p></li>
+    <li><h2>Missing date or cost <span class="tag">Planned</span></h2><p>Flags rows with a missing date or cost, so you can see where the list is incomplete.</p></li>
+    <li><h2>Sort order <span class="tag">Planned</span></h2><p>You pick the lot method used for the sort order. This does not decide gain or loss.</p></li>
+    <li><h2>Lot list <span class="tag">Planned</span></h2><p>A lot CSV and a printable list you can give your broker or its cost-basis team.</p></li>
   </ul>
 
-  <aside class="sourced">
-    <p>As of Dec 2026, the current IRS Instructions for Form 8949 (2025) describe Exception 2: you may report transactions on an attached statement containing the same information as Form 8949, enter combined totals on Form 8949, and enter M in column (f). This does not mean a tax-software product will accept that statement, and this page is not tax advice. Source: <a href="https://www.irs.gov/instructions/i8949" rel="noopener">IRS Instructions for Form 8949 (2025)</a>.</p>
-  </aside>
 
 
   <section class="price" id="interest">
-    <h2>Intended price for the 2026 tax year</h2>
-    <p>$12 for the 2026 tax year, up to five statements. It isn&#x27;t available yet, and nothing is charged. We&#x27;ll email you when it&#x27;s ready, and you&#x27;ll only be asked to pay then, if you still want it.</p>
-    <button type="button" class="btn intent" id="intent" data-tier="12">Join the list — $12 for the 2026 tax year</button>
-    <p class="disc">Not tax advice. Check with your tax pro.</p>
+    <h2>Intended price</h2>
+    <p>$29 one-time. It isn&#x27;t available yet, and nothing is charged. We&#x27;ll email you when it&#x27;s ready, and you&#x27;ll only be asked to pay then, if you still want it.</p>
+    <button type="button" class="btn intent" id="intent" data-tier="29">Join the list — $29 one-time</button>
+    <p class="disc">Not tax advice; verify with your broker.</p>
 
     <form id="capture" hidden novalidate>
       <p class="notyet"><strong>Not available yet.</strong> Leave your email and we'll write to you when it's ready. You won't be charged anything today.</p>
@@ -106,7 +104,7 @@
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="err" role="alert" hidden></p>
       <button type="submit" class="btn" id="submit">Email me when it's ready</button>
-      <p class="small" id="priv">We use your email only to tell you when this is ready. We don't sell or share it, and we won't add you to other lists. You can ask to be removed anytime at <a href="/preview-e6b1/sale-statement-1099b/remove/">https://quietutilities.com/preview-e6b1/sale-statement-1099b/remove/</a>.</p>
+      <p class="small" id="priv">We use your email only to tell you when this is ready. We don't sell or share it, and we won't add you to other lists. You can ask to be removed anytime at <a href="/preview-e6b1/drip-espp-lots/remove/">https://quietutilities.com/preview-e6b1/drip-espp-lots/remove/</a>.</p>
     </form>
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>You're on the list.</strong></p>
@@ -116,7 +114,7 @@
 
 
   <footer>
-    <p>Not tax advice. This page is general information, not tax, legal, or accounting advice. We don&#x27;t prepare or file tax returns, and we aren&#x27;t affiliated with the IRS or with any tax software company. 1099-B and Form 8949 are IRS forms. Names of tax software, if mentioned, belong to their owners.</p>
+    <p>Not tax advice; verify with your broker. This page is general information, not tax, legal, or accounting advice. The list is organized from your own records. It does not claim a cost basis is correct, and it does not fix a broker&#x27;s records.</p>
     <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. If you submit your email, we store it.</p>
   </footer>
 </main>
@@ -124,13 +122,13 @@
 (function () {
   var API = 'https://lb-events.nick-apps.workers.dev';
   var PATH = location.pathname;
-  var SLUG = "sale-statement-1099b";
+  var SLUG = "drip-espp-lots";
   var q = new URLSearchParams(location.search);
   var ref = '';
   try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
   var pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
   var first = null;
-  var chosenTier = "12";
+  var chosenTier = "29";
   try {
     var k = 'qu_seen_' + SLUG;
     first = localStorage.getItem(k) ? 0 : 1;

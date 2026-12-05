@@ -68,6 +68,8 @@ def all_slugs() -> list[str]:
         if name.startswith('_') or not name.endswith('.json'):
             continue
         data = load_json(os.path.join(TESTS, name))
+        if (data.get('status') or '').strip().lower() == 'parked':
+            continue
         out.append(data['slug'])
     return out
 
@@ -344,6 +346,8 @@ def main() -> None:
     built = []
     for path in configs:
         cfg = load_json(path)
+        if (cfg.get('status') or '').strip().lower() == 'parked':
+            raise SystemExit(f"{cfg.get('slug')!r} is parked; not building. Use a non-parked config.")
         door_path, remove_path, door, rem = render_test(cfg, args.mode, prefix)
         write_page(repo, door_path, door)
         write_page(repo, remove_path, rem)

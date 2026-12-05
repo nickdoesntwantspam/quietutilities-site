@@ -1,0 +1,45 @@
+{
+  "slug": "drip-espp-lots",
+  "name": "DRIP and ESPP lot list",
+  "eyebrow": "From your own purchase records",
+  "title": "DRIP and ESPP lot list | Quiet Utilities",
+  "description": "Planned: organize your own dividend-reinvestment and stock-purchase-plan records into a dated lot list you can give your broker or its cost-basis team. Not built yet. Join the interest list; nothing is charged.",
+  "og_description": "Planned: a dated lot list from your own dividend-reinvestment and stock-purchase-plan records. Not built yet.",
+  "promise": "We're building a way to organize your own dividend-reinvestment and stock-purchase-plan records into a dated lot list you can give your broker or its cost-basis team.",
+  "status_mid": "This page is an interest list.",
+  "features": [
+    {
+      "title": "Transaction history",
+      "body": "Paste rows or bring in a CSV of your transaction history. Planned to run in the browser."
+    },
+    {
+      "title": "One lot per purchase",
+      "body": "Builds one lot per purchase, using the date, share count, and cost from your records. It does not claim those figures are correct."
+    },
+    {
+      "title": "Missing date or cost",
+      "body": "Flags rows with a missing date or cost, so you can see where the list is incomplete."
+    },
+    {
+      "title": "Sort order",
+      "body": "You pick the lot method used for the sort order. This does not decide gain or loss."
+    },
+    {
+      "title": "Lot list",
+      "body": "A lot CSV and a printable list you can give your broker or its cost-basis team."
+    }
+  ],
+  "price_heading": "Intended price",
+  "price_body": "$29 one-time. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.",
+  "plans": [
+    {
+      "id": "29",
+      "label": "Join the list \u2014 $29 one-time"
+    }
+  ],
+  "disclaimer": "Not tax advice; verify with your broker.",
+  "footer_legal": "Not tax advice; verify with your broker. This page is general information, not tax, legal, or accounting advice. The list is organized from your own records. It does not claim a cost basis is correct, and it does not fix a broker's records.",
+  "pass_bar": ">=15 unique intent emails",
+  "kill_bar": "<5 unique emails with >=500 first visits; if first visits are under 500, extend once to 2027-04-15, then park (traffic-limited, not a demand kill)",
+  "readout": "2027-03-01 (extend to 2027-04-15)"
+}

@@ -1,5 +1,8 @@
 {
   "slug": "sale-statement-1099b",
+  "status": "parked",
+  "parked_on": "2026-12-05",
+  "parked_reason": "Studio Lead 2026-12-05: Guardian Pro covers the job, no SEO, PDF parsing at $12 is not a wedge; advance go withdrawn.",
   "name": "1099-B summary and statement",
   "eyebrow": "For filers whose tax software can't import a long 1099-B",
   "title": "1099-B summary and statement | Quiet Utilities",
@@ -28,7 +31,10 @@
   "price_heading": "Intended price for the 2026 tax year",
   "price_body": "$12 for the 2026 tax year, up to five statements. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.",
   "plans": [
-    {"id": "12", "label": "Join the list \u2014 $12 for the 2026 tax year"}
+    {
+      "id": "12",
+      "label": "Join the list \u2014 $12 for the 2026 tax year"
+    }
   ],
   "disclaimer": "Not tax advice. Check with your tax pro.",
   "footer_legal": "Not tax advice. This page is general information, not tax, legal, or accounting advice. We don't prepare or file tax returns, and we aren't affiliated with the IRS or with any tax software company. 1099-B and Form 8949 are IRS forms. Names of tax software, if mentioned, belong to their owners.",
