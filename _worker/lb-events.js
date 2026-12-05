@@ -15,6 +15,15 @@ const LANDLORD_PATHS = new Set([
   '/rental-property-bookkeeping-software/', '/rental-property-tax-software/',
 ]);
 const LANDLORD_PREVIEW = /^\/preview-5f2a\/(landlord-books(?:\/remove)?|rental-property-bookkeeping-software|rental-property-tax-software)\/$/;
+// Channel-experiment pages (L-E1, L-E8, L-E3, L-E4) use their own event names: <prefix>page_view, tool_use, intent_click,
+// template_click, cta_click, email_submit, unsubscribe. test_id is the page slug. Only prefixed names are accepted for these slugs.
+const PREFIXES = {
+  'rental-property-spreadsheet': 'le1_',
+  'rental-property-depreciation-calculator': 'le8_',
+  'landlord-software-comparison': 'le3_',
+  'schedule-e-expense-categories': 'le4_',
+};
+const PREFIX_EVENTS = new Set(['page_view', 'tool_use', 'intent_click', 'template_click', 'cta_click']);
 const RESERVED = new Set([
   'converter', 'ntfs', 'iphone-backup', 'fake-door',
   'rental-property-bookkeeping-software', 'rental-property-tax-software',
@@ -70,6 +79,7 @@ function common(b) {
 }
 
 const isLandlord = (testId) => testId === 'landlord-books';
+const prefixOf = (testId) => PREFIXES[testId] || null;
 
 const EV_SQL = 'INSERT INTO events (event, path, utm_source, utm_medium, utm_campaign, utm_content, utm_term, via, referrer_host, source_class, first_visit, tier, pv_id, is_test, is_dup, test_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
@@ -90,7 +100,9 @@ export default {
     if (!c.path) return out({ ok: false }, 400);
 
     if (url.pathname === '/e') {
-      if (!EVENTS_E.has(b.event)) return out({ ok: false }, 400);
+      const pfx = prefixOf(c.testId);
+      const ok = pfx ? (typeof b.event === 'string' && b.event.startsWith(pfx) && PREFIX_EVENTS.has(b.event.slice(pfx.length))) : EVENTS_E.has(b.event);
+      if (!ok) return out({ ok: false }, 400);
       const first = String(b.event).endsWith('_page_view') || b.event === 'page_view' ? c.first : null;
       await env.DB.prepare(EV_SQL).bind(b.event, c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, first, c.tier, c.pv, c.isTest, 0, c.testId).run();
       return out({ ok: true });
@@ -103,10 +115,11 @@ export default {
       const lower = email.toLowerCase();
       const isTest = c.isTest || lower.endsWith('@example.com') ? 1 : 0;
       if (!isTest) { // crude spam brake without storing IPs: at most 300 real submits per hour overall
-        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE event IN ('lb_email_submit','email_submit') AND is_test=0 AND is_dup=0 AND ts > datetime('now','-1 hour')").first();
+        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE (event IN ('lb_email_submit','email_submit') OR event LIKE '%\\_email\\_submit' ESCAPE '\\') AND is_test=0 AND is_dup=0 AND ts > datetime('now','-1 hour')").first();
         if (r && r.n > 300) return out({ ok: false, error: 'busy' }, 429);
       }
-      const evName = isLandlord(c.testId) ? 'lb_email_submit' : 'email_submit';
+      const pfxS = prefixOf(c.testId);
+      const evName = pfxS ? pfxS + 'email_submit' : isLandlord(c.testId) ? 'lb_email_submit' : 'email_submit';
       const tier = c.tier || (isLandlord(c.testId) ? '49' : null);
       // Dedupe: leads is UNIQUE(email, test_id). A repeat email for the same test inserts no new lead and its submit event is flagged is_dup=1.
       const ins = await env.DB.prepare('INSERT OR IGNORE INTO leads (email, tier, utm_source, utm_medium, utm_campaign, utm_content, utm_term, via, referrer_host, source_class, is_test, test_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
@@ -122,10 +135,11 @@ export default {
       const lower = email.toLowerCase();
       const isTest = c.isTest || lower.endsWith('@example.com') ? 1 : 0;
       if (!isTest) {
-        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE event IN ('lb_unsubscribe','unsubscribe') AND is_test=0 AND ts > datetime('now','-1 hour')").first();
+        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE (event IN ('lb_unsubscribe','unsubscribe') OR event LIKE '%\\_unsubscribe' ESCAPE '\\') AND is_test=0 AND ts > datetime('now','-1 hour')").first();
         if (r && r.n > 300) return out({ ok: false, error: 'busy' }, 429);
       }
-      const evName = isLandlord(c.testId) ? 'lb_unsubscribe' : 'unsubscribe';
+      const pfxU = prefixOf(c.testId);
+      const evName = pfxU ? pfxU + 'unsubscribe' : isLandlord(c.testId) ? 'lb_unsubscribe' : 'unsubscribe';
       // Delete 0 or 1 lead rows for this test only. The event never stores the email. Same {ok:true} either way.
       await env.DB.batch([
         env.DB.prepare('DELETE FROM leads WHERE email = ? AND test_id = ?').bind(lower, c.testId),
