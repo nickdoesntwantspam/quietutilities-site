@@ -61,6 +61,8 @@ rows = [
  ('Line-by-line rules: Instructions for Schedule E (Form 1040), https://www.irs.gov/instructions/i1040se', None),
  ('Rental expenses, repairs vs improvements, depreciation: IRS Publication 527, https://www.irs.gov/publications/p527', None),
  ('Last verified against those IRS pages: December 5, 2026. Line numbers can change when the IRS finalizes forms. Check the current IRS forms before you file.', None),
+ ('Capacity: the Transactions sheet has formulas for up to 1,999 transaction rows (rows 2 to 2000). Rows below that are not counted in the totals.', None),
+ ('Property names: avoid the characters * ? ~ and do not start a name with = < or >, because they can confuse the totals.', None),
  ('', None),
  ('Not tax advice. This template is general education. It cannot tell you what you may deduct. It does not prepare or file your return. Check with a tax professional about your situation.', Font(bold=True)),
  ('Your data stays in this file on your computer. Nothing here sends anything anywhere.', None),

@@ -94,7 +94,7 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
   <h2>What's in the workbook</h2>
   <ul class="tight">
     <li><strong>Properties</strong>: names for up to 10 properties.</li>
-    <li><strong>Transactions</strong>: one row per payment or rent received, with dropdowns for the property and the Schedule E line.</li>
+    <li><strong>Transactions</strong>: one row per payment or rent received, with dropdowns for the property and the Schedule E line. The totals cover up to 1,999 transaction rows.</li>
     <li><strong>Property totals</strong>: every line added up for each property, plus a check for rows missing a property or a line.</li>
     <li><strong>Schedule E summary</strong>: one property, or all of them, in Schedule E line order on one printable page.</li>
     {depr}

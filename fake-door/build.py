@@ -40,6 +40,8 @@ RESERVED = {
     'converter', 'ntfs', 'iphone-backup', 'fake-door',
     'rental-property-bookkeeping-software', 'rental-property-tax-software',
     'landlord-books',  # stays on the dedicated landlord-books build
+    'rental-property-spreadsheet', 'rental-property-depreciation-calculator',  # exp/ channel-experiment pages
+    'landlord-software-comparison', 'schedule-e-expense-categories',
 }
 
 def esc(s: str) -> str:

@@ -173,7 +173,7 @@ calc.addEventListener('submit', function (ev) {{
   else if (isNaN(year) || year < 1987 || year > 2100 || Math.floor(year) !== year) {{ msg = 'Enter a four-digit year from 1987 to 2100.'; bad = 'year'; }}
   else if (isNaN(share) || share <= 0 || share > 100) {{ msg = 'Rental share must be above 0 and no more than 100.'; bad = 'share'; }}
   if (msg) {{
-    cerr.textContent = msg; cerr.hidden = false;
+    out.hidden = true; cerr.textContent = msg; cerr.hidden = false;
     var el = document.getElementById(bad); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'calc-err'); el.focus(); return;
   }}
   var s = schedule(basis, land, share, month, year), r = s.rows, first = r[0], full = r[1];

@@ -33,6 +33,41 @@ base = f'/{a.prefix}' if a.mode == 'preview' else ''
 robots_page = 'noindex, nofollow' if a.mode == 'preview' else 'index, follow'
 rm_robots = 'noindex, nofollow' if a.mode == 'preview' else 'noindex, follow'
 
+
+def recalc_xlsx(path):
+    """Write cached formula values with LibreOffice headless so previewers that do not recalculate show numbers.
+    The recalculated file replaces the original only if sheets, hidden states, validations and every formula are unchanged."""
+    import shutil, tempfile, openpyxl
+    exe = shutil.which('soffice') or shutil.which('libreoffice')
+    if not exe:
+        print('WARN: soffice not found; xlsx has no cached values'); return
+    tmp = tempfile.mkdtemp()
+    try:
+        subprocess.check_call([exe, '--headless', '--calc', '--convert-to', 'xlsx:Calc MS Excel 2007 XML', '--outdir', tmp, path],
+                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=180)
+        out = os.path.join(tmp, os.path.basename(path))
+        a, b = openpyxl.load_workbook(path), openpyxl.load_workbook(out)
+        assert [(w.title, w.sheet_state, len(w.data_validations.dataValidation)) for w in a] == [(w.title, w.sheet_state, len(w.data_validations.dataValidation)) for w in b], 'sheet structure changed'
+        n = 0
+        for w in a:
+            for row in w.iter_rows():
+                for c in row:
+                    if isinstance(c.value, str) and c.value.startswith('='):
+                        assert b[w.title][c.coordinate].value == c.value, f'formula changed at {w.title}!{c.coordinate}'; n += 1
+        shutil.copyfile(out, path)
+        print(f'xlsx recalculated with LibreOffice: {n} formulas unchanged, cached values written')
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+def assert_no_preview(repo, paths):
+    """Fail the build if any live page or the xlsx-adjacent HTML still points at a /preview- path."""
+    bad = []
+    for p in paths:
+        f = os.path.join(repo, p.strip('/'), 'index.html') if p.endswith('/') else os.path.join(repo, p.strip('/'))
+        if os.path.exists(f) and '/preview-' in open(f, encoding='utf-8').read():
+            bad.append(p)
+    if bad: raise SystemExit('live build refused: /preview- found in ' + ', '.join(bad))
+
 def write(repo, path, content, binary=False):
     d = os.path.join(repo, path.strip('/'))
     if path.endswith('/'):
@@ -66,8 +101,10 @@ for n in names:
         xl = os.path.join(a.repo, (f'{base}/{le1.SLUG}/{le1.XLSX}').strip('/'))
         os.makedirs(os.path.dirname(xl), exist_ok=True)
         subprocess.check_call([sys.executable, os.path.join(HERE, 'make_xlsx.py'), xl], stdout=subprocess.DEVNULL)
+        recalc_xlsx(xl)
 
 if a.mode == 'live':
+    assert_no_preview(a.repo, list(built))
     lm_path = os.path.join(HERE, 'lastmod.json')
     lm = json.load(open(lm_path)) if os.path.exists(lm_path) else {}
     today = datetime.date.today().isoformat()
