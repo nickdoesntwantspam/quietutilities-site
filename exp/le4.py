@@ -6,7 +6,7 @@ PFX = 'le4_'
 I1040SE, F1040SE, P527, F4562I = le1.I1040SE, le1.F1040SE, le1.P527, le1.F4562I
 ANSWER = ("Schedule E (Form 1040) Part I lists rental expenses on lines 5 through 19: advertising, auto and travel, cleaning and maintenance, "
           "commissions, insurance, legal and professional fees, management fees, interest, repairs, supplies, taxes, utilities, depreciation, and other. "
-          "Repairs are deducted when paid, while improvements are generally depreciated. Not tax advice.")
+          "Repairs are deducted when paid, while improvements are generally depreciated. Education only, not tax or financial advice.")
 FAQ = [
  ('Which Schedule E lines are for expenses?',
   f'Lines 5 through 19 list the expense categories, and line 20 is the total. Rents go on line 3. The 2026 form splits interest into line 12 (mortgage interest paid to banks, etc.) and line 13 (13a vehicle loan, 13b other). See the <a href="{F1040SE}">2026 Schedule E</a>.'),
@@ -25,7 +25,7 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
     canon = ORIGIN + path
     title = 'Schedule E Expense Categories: Lines 5 Through 19 Explained (2026)'
     desc = ('Each rental expense line on Schedule E (Form 1040), lines 5 through 19, in plain words with IRS sources, plus repairs vs improvements. '
-            'Education only, not tax advice.')
+            'Education only, not tax or financial advice.')
     faq = ''.join(f'<h3>{esc(q)}</h3><p>{a}</p>' for q, a in FAQ)
     detail = ''
     thin = {'5', '7', '8', '9', '11', '15', '16'}

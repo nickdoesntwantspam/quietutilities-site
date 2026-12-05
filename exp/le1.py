@@ -8,9 +8,9 @@ I1040SE = 'https://www.irs.gov/instructions/i1040se'
 F1040SE = 'https://www.irs.gov/pub/irs-pdf/f1040se.pdf'
 P527 = 'https://www.irs.gov/publications/p527'
 F4562I = 'https://www.irs.gov/instructions/i4562'
-ANSWER = ("This is a plain Excel and Google Sheets workbook that tracks rental income and expenses by property and by Schedule E line "
+ANSWER = ("This is a plain .xlsx workbook that tracks rental income and expenses by property and by Schedule E line "
           "(3 and 5 through 19) for tax year 2026. Add one row per payment, pick the property and the line from dropdowns, and the summary "
-          "adds up each line. It is education, not tax advice.")
+          "adds up each line. It is education only, not tax or financial advice.")
 
 LINES = [
  ('3', 'Rents received', 'Rent you received for each property, including income from renting a room or other space. If a tenant gives you services or property instead of money, the instructions say to report its fair market value.'),
@@ -50,8 +50,8 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
     canon = ORIGIN + path
     xlsx_href = f'{path}{XLSX}'
     title = 'Rental Property Spreadsheet for Schedule E (2026)'
-    desc = ('A plain Excel and Google Sheets rental property income and expense spreadsheet in Schedule E line order for tax year 2026, '
-            'with per-property totals and a one-page summary. Education only, not tax advice.')
+    desc = ('A plain .xlsx rental property income and expense spreadsheet in Schedule E line order for tax year 2026, '
+            'with per-property totals and a one-page summary. Education only, not tax or financial advice.')
     rows = ''.join(
         f'<tr><td>Line {n}: {esc(name)}</td><td data-label="What to record">{esc(note)}</td></tr>'
         for n, name, note in LINES)
@@ -82,7 +82,7 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>Here's your spreadsheet.</strong></p>
       <a class="linkbtn" id="dl" href="{esc(xlsx_href)}" download>Download the spreadsheet (.xlsx, about 31 KB)</a>
-      <p class="hint">Opens in Excel. In Google Sheets, use File, then Import, then Upload. Everything stays on your computer.</p>
+      <p class="hint">Everything stays on your computer.</p>
       <div class="result" id="upsell">
         <p><strong>Want this done for you?</strong></p>
         <p>Books for landlords is not built yet. It's planned as $49 for the 2026 tax year: import bank statements, tag each line to a property and a Schedule E line, and check the report ties out. Nothing is charged, and we won't ask for payment details.</p>
@@ -99,7 +99,7 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
     <li><strong>Schedule E summary</strong>: one property, or all of them, in Schedule E line order on one printable page.</li>
     {depr}
   </ul>
-  <p>It works in Excel and Google Sheets. It has no macros and no connection to your bank. It does not send your data anywhere.</p>
+  <p>One .xlsx file, no macros. Tested in LibreOffice and Microsoft's Excel Online viewer. It has no connection to your bank. It does not send your data anywhere.</p>
 
   <h2>How the lines match the form</h2>
   <p class="asof">Line names are from the <a href="{F1040SE}">2026 Schedule E (Form 1040)</a>. The notes paraphrase the <a href="{I1040SE}">IRS instructions</a>, last verified {VERIFIED}. Check the current IRS pages before you file.</p>
@@ -126,7 +126,7 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
     <a class="linkbtn alt" id="page-link" data-tier="page" href="{esc(books_path)}">See the plan and join the list</a>
   </section>
 '''
-    h += footer(LEGAL_LANDLORD + ' Excel is a trademark of Microsoft and Google Sheets is a trademark of Google; neither is affiliated with this page.',
+    h += footer(LEGAL_LANDLORD + ' Microsoft and Excel are trademarks of Microsoft, and LibreOffice is a trademark of The Document Foundation; neither is affiliated with this page.',
                 remove_href, ORIGIN + remove_href)
     h += '<script>' + js_base(SLUG, PFX) + f'''
 QU.track('page_view', null, QU.first);

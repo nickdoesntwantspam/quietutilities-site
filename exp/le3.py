@@ -37,7 +37,7 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
   <h1>Rental property software compared: Schedule E reports and plans</h1>
   <div class="answer"><p>{esc(ANSWER)}</p></div>
   <p class="verified">Last verified: {VERIFIED}. Vendor facts are as of Dec 2026, from each vendor's own pages.</p>
-  <p class="note"><strong>Not tax advice.</strong> This page lists what vendors say on their own pages. We have not tested these products and do not rank them.</p>
+  <p class="note"><strong>Not tax advice.</strong> Education only, not tax or financial advice. This page lists what vendors say on their own pages. We have not tested these products and do not rank them.</p>
 
   <h2>What each vendor's pages list (as of Dec 2026)</h2>
   <div class="tablewrap">

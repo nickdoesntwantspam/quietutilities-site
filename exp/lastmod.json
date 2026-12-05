@@ -1,18 +1,18 @@
 {
   "landlord-software-comparison": {
-    "hash": "aeff2043d223dcf15ad3ea1ad2e3534393e0c597d0cd0736e353421695c3c3ed",
+    "hash": "3e54d3582eb420147b83ef33a78f43c4b4ee084fd87d46325ba98c8578f2eff9",
     "lastmod": "2026-12-05"
   },
   "rental-property-depreciation-calculator": {
-    "hash": "6fdcfa0689de0db2309460bdbe0c9fbd9efef47491fddad92db784a296d68965",
+    "hash": "44d28ca8b888ed16c1b31f2ac483be546aecabcdbd5aa1e489c108de68ef2f87",
     "lastmod": "2026-12-05"
   },
   "rental-property-spreadsheet": {
-    "hash": "ca283f416d24955bdabed6d8b49ab0135c6ddd90545f367dedac0ba837e4f840",
+    "hash": "7612620a525b3e4fc11a7eb141192b66887f88473638426876b2d5afead9c5b1",
     "lastmod": "2026-12-05"
   },
   "schedule-e-expense-categories": {
-    "hash": "caee65c3658ebba1bcc9a3a7081f444797fbce2c053859699031f24238aba9be",
+    "hash": "82ffb91270ce86271d02a035ea6998944f00e044728a89336738211b07356faf",
     "lastmod": "2026-12-05"
   }
 }

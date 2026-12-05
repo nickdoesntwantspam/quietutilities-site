@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rental Property Depreciation Calculator: 27.5-Year Schedule (2026)</title>
-  <meta name="description" content="Straight-line, 27.5-year mid-month depreciation schedule for a residential rental building, with land value left out. Uses the IRS Publication 946 table. Education only, not tax advice.">
+  <meta name="description" content="Straight-line, 27.5-year mid-month depreciation schedule for a residential rental building, with land value left out. Uses the IRS Publication 946 table. Education only, not tax or financial advice.">
   <link rel="canonical" href="https://quietutilities.com/rental-property-depreciation-calculator/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="robots" content="index, follow">
   <meta property="og:title" content="Rental Property Depreciation Calculator: 27.5-Year Schedule (2026)">
-  <meta property="og:description" content="Straight-line, 27.5-year mid-month depreciation schedule for a residential rental building, with land value left out. Uses the IRS Publication 946 table. Education only, not tax advice.">
+  <meta property="og:description" content="Straight-line, 27.5-year mid-month depreciation schedule for a residential rental building, with land value left out. Uses the IRS Publication 946 table. Education only, not tax or financial advice.">
   <meta property="og:url" content="https://quietutilities.com/rental-property-depreciation-calculator/">
   <meta property="og:type" content="article">
   <style>
@@ -119,7 +119,7 @@
 <main class="wrap wide">
   <p class="eyebrow">For landlords</p>
   <h1>Rental property depreciation calculator (27.5-year straight line)</h1>
-  <div class="answer"><p>Residential rental buildings are generally depreciated straight line over 27.5 years, using the IRS mid-month table. Enter the building&#x27;s cost basis, the land value, and the month and year it was placed in service, and this calculator shows each year&#x27;s percentage and deduction. Education only, not tax advice.</p></div>
+  <div class="answer"><p>Residential rental buildings are generally depreciated straight line over 27.5 years, using the IRS mid-month table. Enter the building&#x27;s cost basis, the land value, and the month and year it was placed in service, and this calculator shows each year&#x27;s percentage and deduction. Education only, not tax or financial advice.</p></div>
   <p class="verified">Last verified: December 5, 2026, against IRS Publication 946 (2025) Table A-6 and Publication 527 (2025) Table 2-2d.</p>
 
   <section class="box" id="calc-box">
@@ -199,7 +199,7 @@
   </ul>
   <p class="verified">Last verified: December 5, 2026.</p>
   <footer>
-    <p>Not tax advice. This page is general information and education only, not tax, legal, or accounting advice. We don't prepare or file tax returns, and we aren't affiliated with the IRS. Schedule E and Form 4562 are IRS forms. Check with a tax professional about your situation. Education only. This is an estimate of a published table, not advice about what you should claim.</p>
+    <p>Not tax advice. Education only, not tax or financial advice. This page is general information and education only, not tax, legal, or accounting advice. We don't prepare or file tax returns, and we aren't affiliated with the IRS. Schedule E and Form 4562 are IRS forms. Check with a tax professional about your situation. Education only. This is an estimate of a published table, not advice about what you should claim.</p>
     <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. Anything you type into the calculator or the spreadsheet stays in your browser or on your computer. If you submit your email, we store it. You can ask to be removed anytime at <a href="/rental-property-depreciation-calculator/remove/">https://quietutilities.com/rental-property-depreciation-calculator/remove/</a>.</p>
   </footer>
 </main>
@@ -284,7 +284,7 @@ calc.addEventListener('submit', function (ev) {
   line('Depreciable basis: ' + money(s.depBasis));
   line('Year 1 (' + year + '): ' + money(first.dep), true);
   line('Rate: ' + first.rate.toFixed(3) + '% for property placed in service in ' + monthName + '. Each full year after that is ' + full.rate.toFixed(3) + '%, or ' + money(full.dep) + '.');
-  line('Education only. Not tax advice. This is a published-table estimate; it is not what you should claim.');
+  line('Education only, not tax or financial advice. This is a published-table estimate; it is not what you should claim.');
   out.hidden = false; out.focus();
   QU.track('tool_use', null, null, true);
 });

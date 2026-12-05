@@ -34,6 +34,37 @@ robots_page = 'noindex, nofollow' if a.mode == 'preview' else 'index, follow'
 rm_robots = 'noindex, nofollow' if a.mode == 'preview' else 'noindex, follow'
 
 
+
+def restore_transactions_grid(path, orig_ws):
+    """LibreOffice stops the Transactions grid and its data validations at row 1001. Put them back to the original last row
+    by patching the sheet XML (keeps the cached values), then check the result."""
+    import zipfile, openpyxl
+    last = orig_ws.max_row
+    want = sorted(str(d.sqref) for d in orig_ws.data_validations.dataValidation)
+    zin = zipfile.ZipFile(path)
+    wbx = zin.read('xl/workbook.xml').decode(); rels = zin.read('xl/_rels/workbook.xml.rels').decode()
+    rid = re.search(r'<sheet [^>]*name="Transactions"[^>]*r:id="([^"]+)"', wbx).group(1)
+    target = re.search(r'<Relationship [^>]*Id="%s"[^>]*Target="([^"]+)"' % rid, rels) or re.search(r'<Relationship [^>]*Target="([^"]+)"[^>]*Id="%s"' % rid, rels)
+    name = 'xl/' + target.group(1).lstrip('/').replace('xl/', '')
+    x = zin.read(name).decode()
+    m = re.search(r'<dimension ref="A1:F(\d+)"/>', x); cur = int(m.group(1))
+    if cur != last:
+        x = x.replace(m.group(0), f'<dimension ref="A1:F{last}"/>')
+        x = re.sub(r'sqref="(?P<c>[A-F])2:(?P=c)%d"' % cur, lambda mm: f'sqref="{mm.group("c")}2:{mm.group("c")}{last}"', x)
+        r2 = re.search(r'<row r="2"[^>]*>.*?</row>', x, re.S).group(0)
+        rowtag = re.match(r'<row r="2"([^>]*)>', r2).group(1)
+        cells = re.findall(r'<c r="([A-F])2"( s="\d+")?/>', r2)
+        extra = ''.join(f'<row r="{n}"{rowtag}>' + ''.join(f'<c r="{c}{n}"{s_}/>' for c, s_ in cells) + '</row>' for n in range(cur + 1, last + 1))
+        x = x.replace('</sheetData>', extra + '</sheetData>', 1)
+        tmp = path + '.tmp'
+        with zipfile.ZipFile(tmp, 'w', zipfile.ZIP_DEFLATED) as zout:
+            for it in zin.infolist():
+                zout.writestr(it, x.encode() if it.filename == name else zin.read(it.filename))
+        zin.close(); os.replace(tmp, path)
+    b = openpyxl.load_workbook(path)['Transactions']
+    got = sorted(str(d.sqref) for d in b.data_validations.dataValidation)
+    assert got == want and b.max_row == last, f'grid not restored: {got} rows {b.max_row}'
+
 def recalc_xlsx(path):
     """Write cached formula values with LibreOffice headless so previewers that do not recalculate show numbers.
     The recalculated file replaces the original only if sheets, hidden states, validations and every formula are unchanged."""
@@ -54,6 +85,7 @@ def recalc_xlsx(path):
                 for c in row:
                     if isinstance(c.value, str) and c.value.startswith('='):
                         assert b[w.title][c.coordinate].value == c.value, f'formula changed at {w.title}!{c.coordinate}'; n += 1
+        restore_transactions_grid(out, a['Transactions'])
         shutil.copyfile(out, path)
         print(f'xlsx recalculated with LibreOffice: {n} formulas unchanged, cached values written')
     finally:

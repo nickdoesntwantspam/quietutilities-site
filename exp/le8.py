@@ -10,7 +10,7 @@ I1040SE = 'https://www.irs.gov/instructions/i1040se'
 F4562I = 'https://www.irs.gov/instructions/i4562'
 ANSWER = ("Residential rental buildings are generally depreciated straight line over 27.5 years, using the IRS mid-month table. "
           "Enter the building's cost basis, the land value, and the month and year it was placed in service, and this calculator "
-          "shows each year's percentage and deduction. Education only, not tax advice.")
+          "shows each year's percentage and deduction. Education only, not tax or financial advice.")
 
 def table_a6():
     """IRS Publication 946 (2025) Table A-6, residential rental property, mid-month, 27.5-year straight line.
@@ -51,7 +51,7 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
     canon = ORIGIN + path
     title = 'Rental Property Depreciation Calculator: 27.5-Year Schedule (2026)'
     desc = ("Straight-line, 27.5-year mid-month depreciation schedule for a residential rental building, with land value left out. "
-            "Uses the IRS Publication 946 table. Education only, not tax advice.")
+            "Uses the IRS Publication 946 table. Education only, not tax or financial advice.")
     faq = ''.join(f'<h3>{esc(q)}</h3><p>{a}</p>' for q, a in FAQ)
     remove_href = f'{path}remove/'
     months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
@@ -192,7 +192,7 @@ calc.addEventListener('submit', function (ev) {{
   line('Depreciable basis: ' + money(s.depBasis));
   line('Year 1 (' + year + '): ' + money(first.dep), true);
   line('Rate: ' + first.rate.toFixed(3) + '% for property placed in service in ' + monthName + '. Each full year after that is ' + full.rate.toFixed(3) + '%, or ' + money(full.dep) + '.');
-  line('Education only. Not tax advice. This is a published-table estimate; it is not what you should claim.');
+  line('Education only, not tax or financial advice. This is a published-table estimate; it is not what you should claim.');
   out.hidden = false; out.focus();
   QU.track('tool_use', null, null, true);
 }});

@@ -46,7 +46,7 @@ ws.sheet_view.showGridLines = False
 ws.column_dimensions['A'].width = 3; ws.column_dimensions['B'].width = 96
 rows = [
  ('Rental property income and expense tracker for Schedule E, tax year 2026', Font(bold=True, size=16, color=GREEN)),
- ('From Quiet Utilities (quietutilities.com). A plain spreadsheet. It works in Excel and Google Sheets. It is not Schedule E software, and it does not file anything.', None),
+ ('From Quiet Utilities (quietutilities.com). A plain spreadsheet. One .xlsx file, no macros. Tested in LibreOffice and Microsoft\'s Excel Online viewer. It is not Schedule E software, and it does not file anything.', None),
  ('', None),
  ('How to use it', Font(bold=True, size=12)),
  ('1. On the Properties sheet, type each property name (up to 10).', None),

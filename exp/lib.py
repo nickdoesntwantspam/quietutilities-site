@@ -140,5 +140,5 @@ def remove_page(slug, name, back_path, robots, lead=None):
     assert '{{' not in rem, 'unreplaced tokens'
     return rem
 
-LEGAL_LANDLORD = ("Not tax advice. This page is general information and education only, not tax, legal, or accounting advice. "
+LEGAL_LANDLORD = ("Not tax advice. Education only, not tax or financial advice. This page is general information and education only, not tax, legal, or accounting advice. "
     "We don't prepare or file tax returns, and we aren't affiliated with the IRS. Schedule E and Form 4562 are IRS forms. Check with a tax professional about your situation.")
