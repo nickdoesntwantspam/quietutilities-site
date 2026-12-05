@@ -12,12 +12,12 @@ Pages: le1 le8 le4   (le3 le4 are added as they are built)
 """
 import sys, os, re, json, hashlib, datetime, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import le1, le8, le4
+import le1, le8, le4, le3
 from lib import ORIGIN
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = {'le1': le1, 'le8': le8, 'le4': le4}
+PAGES = {'le1': le1, 'le8': le8, 'le4': le4, 'le3': le3}
 PREFIX_RE = re.compile(r'^preview-[a-z0-9]{2,16}$')
 
 ap = argparse.ArgumentParser()
@@ -49,6 +49,9 @@ for n in names:
     if n == 'le1': kw['depr_path'] = paths['le8'] if 'le8' in names else None
     if n == 'le8': kw['template_path'] = paths['le1']
     if n == 'le1': kw['guide_path'] = paths['le4'] if 'le4' in names else None
+    if n == 'le3':
+        kw['template_path'] = paths['le1']
+        kw['guide_path'] = paths['le4'] if 'le4' in names else None
     if n == 'le4':
         kw['template_path'] = paths['le1']
         kw['depr_path'] = paths['le8']
