@@ -1,0 +1,50 @@
+{
+  "slug": "payout-1099k",
+  "name": "1099-K reconciliation",
+  "eyebrow": "For marketplace sellers reconciling a 1099-K",
+  "title": "1099-K reconciliation | Quiet Utilities",
+  "description": "Planned: turn marketplace payout reports into a bridge from the 1099-K gross amount to your real sales, including the December-to-January timing gap. Not built yet. Join the interest list; nothing is charged.",
+  "og_description": "Planned: a bridge from the 1099-K gross amount to your real sales, including the year-end timing gap. Not built yet.",
+  "promise": "We're building a way to turn marketplace payout reports into a bridge from the 1099-K gross amount to your real sales, including the December-to-January timing gap.",
+  "status_mid": "This page is an interest list for the 2026 tax year.",
+  "features": [
+    {
+      "title": "Payout and detail reports",
+      "body": "Bring in payout or 1099-K detail reports, starting with eBay, then other marketplaces."
+    },
+    {
+      "title": "Fees, refunds, shipping, and sales tax",
+      "body": "Lines for fees, refunds, shipping, and sales tax."
+    },
+    {
+      "title": "Year-end timing adjustment",
+      "body": "A December-to-January timing adjustment, so sales near year-end can be lined up with the period the form uses."
+    },
+    {
+      "title": "Tie-out check",
+      "body": "Your work is compared with 1099-K Box 1a, and any difference is shown. It's a check you can see, not a claim that the figures match."
+    },
+    {
+      "title": "Schedule C worksheet",
+      "body": "A Schedule C lines 1 to 3 worksheet, plus a PDF and CSV you can keep or hand to your tax pro."
+    }
+  ],
+  "price_heading": "Intended price for the 2026 tax year",
+  "price_body": "$19 for the 2026 tax year, for one seller. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.",
+  "plans": [
+    {"id": "19", "label": "Join the list \u2014 $19 for the 2026 tax year"}
+  ],
+  "disclaimer": "Not tax advice. Check with your tax pro.",
+  "footer_legal": "Not tax advice. This page is general information, not tax, legal, or accounting advice. We don't prepare or file tax returns, and we aren't affiliated with the IRS or with any marketplace. 1099-K and Schedule C are IRS forms. Marketplace names, if mentioned, belong to their owners.",
+  "sourced_notes": [
+    {
+      "as_of": "Dec 2026",
+      "text": "As of Dec 2026, IRS Instructions for Form 1099-K (Rev. December 2026) say Box 1a is the gross amount of reportable payment card or third-party network transactions for the calendar year, without regard to fees, refunds, shipping, or other adjustments. This page is not tax advice. Source:",
+      "link": "https://www.irs.gov/instructions/i1099k",
+      "link_label": "IRS Instructions for Form 1099-K (Rev. December 2026)"
+    }
+  ],
+  "pass_bar": ">=15 unique intent emails",
+  "kill_bar": "<5 unique emails with >=500 first visits; if first visits are under 500, extend once to 2027-04-15, then park (traffic-limited, not a demand kill)",
+  "readout": "2027-03-01 (extend to 2027-04-15)"
+}

@@ -1,0 +1,46 @@
+{
+  "slug": "sale-statement-1099b",
+  "name": "1099-B summary and statement",
+  "eyebrow": "For filers whose tax software can't import a long 1099-B",
+  "title": "1099-B summary and statement | Quiet Utilities",
+  "description": "Planned: turn a long 1099-B into per-box summary rows and a statement of every sale, for filers whose tax software can't import it. Not built yet. Join the interest list; nothing is charged.",
+  "og_description": "Planned: per-box summary rows and a statement of every sale from a long 1099-B. Not built yet.",
+  "promise": "We're building a way to turn a long 1099-B into per-box summary rows and a statement of every sale, for filers whose tax software can't import it.",
+  "status_mid": "This page is an interest list for the 2026 tax year.",
+  "features": [
+    {
+      "title": "Text-based 1099-B PDFs",
+      "body": "Open a text-based 1099-B PDF in the browser."
+    },
+    {
+      "title": "Tie-out check",
+      "body": "Section totals for boxes A, B, D, and E are compared with the totals the broker printed, and any mismatch is named. It's a check you can see, not a guarantee that the figures are accurate."
+    },
+    {
+      "title": "Summary rows",
+      "body": "Per-box summary rows with adjustment code M, as described in the IRS Form 8949 instructions."
+    },
+    {
+      "title": "Statement of each sale",
+      "body": "A statement PDF listing each sale, plus a Form 8949 CSV and a spreadsheet file."
+    }
+  ],
+  "price_heading": "Intended price for the 2026 tax year",
+  "price_body": "$12 for the 2026 tax year, up to five statements. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.",
+  "plans": [
+    {"id": "12", "label": "Join the list \u2014 $12 for the 2026 tax year"}
+  ],
+  "disclaimer": "Not tax advice. Check with your tax pro.",
+  "footer_legal": "Not tax advice. This page is general information, not tax, legal, or accounting advice. We don't prepare or file tax returns, and we aren't affiliated with the IRS or with any tax software company. 1099-B and Form 8949 are IRS forms. Names of tax software, if mentioned, belong to their owners.",
+  "sourced_notes": [
+    {
+      "as_of": "Dec 2026",
+      "text": "As of Dec 2026, the current IRS Instructions for Form 8949 (2025) describe Exception 2: you may report transactions on an attached statement containing the same information as Form 8949, enter combined totals on Form 8949, and enter M in column (f). This does not mean a tax-software product will accept that statement, and this page is not tax advice. Source:",
+      "link": "https://www.irs.gov/instructions/i8949",
+      "link_label": "IRS Instructions for Form 8949 (2025)"
+    }
+  ],
+  "pass_bar": ">=15 unique intent emails",
+  "kill_bar": "<5 unique emails with >=500 first visits; if first visits are under 500, extend once to 2027-04-15, then park (traffic-limited, not a demand kill)",
+  "readout": "2027-03-01 (extend to 2027-04-15)"
+}

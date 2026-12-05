@@ -160,6 +160,32 @@ def comparison_html(cmp: dict | None) -> str:
         f'  </section>\n'
     )
 
+def sourced_notes_html(notes) -> str:
+    if not notes:
+        return ''
+    if not isinstance(notes, list):
+        raise SystemExit('sourced_notes: must be a list')
+    parts = []
+    for note in notes:
+        text = (note.get('text') or '').strip()
+        link = (note.get('link') or '').strip()
+        label = (note.get('link_label') or link).strip()
+        as_of = (note.get('as_of') or '').strip()
+        if not text or not link or not as_of:
+            raise SystemExit('sourced_notes: each note needs text, link, and as_of')
+        if not link.startswith('https://'):
+            raise SystemExit(f'sourced_notes: link must be https: {link!r}')
+        host = link.split('/')[2].lower()
+        if not (host == 'irs.gov' or host.endswith('.gov')):
+            raise SystemExit(f'sourced_notes: tax facts must be on a .gov host: {link}')
+        if as_of not in text:
+            raise SystemExit(f'sourced_notes: as_of {as_of!r} must appear in the note text')
+        parts.append(
+            f'<p>{esc(text)} <a href="{esc(link)}" rel="noopener">{esc(label)}</a>.</p>'
+        )
+    return '  <aside class="sourced">\n    ' + '\n    '.join(parts) + '\n  </aside>\n'
+
+
 def more_html(more: dict | None) -> str:
     if not more:
         return ''
@@ -240,6 +266,7 @@ def render_test(cfg: dict, mode: str, prefix: str | None) -> tuple[str, str, str
         'DISCLAIMER': esc(disclaimer),
         'REMOVE_HREF': esc(remove_path),
         'REMOVE_URL': esc(remove_url),
+        'SOURCED_NOTES': sourced_notes_html(cfg.get('sourced_notes')),
         'MORE': more_html(cfg.get('more_link')),
         'FOOTER_LEGAL': esc(footer_legal),
         'SLUG_JS': js_str(slug),
