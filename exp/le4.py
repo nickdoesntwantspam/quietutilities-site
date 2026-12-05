@@ -39,6 +39,7 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
   <h1>Schedule E expense categories, line by line (2026)</h1>
   <div class="answer"><p>{esc(ANSWER)}</p></div>
   <p class="verified">Last verified: {VERIFIED}, against the IRS 2026 Schedule E form and instructions.</p>
+  <p class="cta-early"><a class="linkbtn alt" id="cta-top" href="{esc(books_path)}">See the plan and join the list</a></p>
 
   <h2>The general rule</h2>
   <p>The instructions say you can deduct all ordinary and necessary expenses of the rental, such as taxes, interest, repairs, insurance, management fees, agents' commissions, and depreciation. They also say you cannot deduct the value of your own labor or amounts paid for capital investments or capital improvements (<a href="{I1040SE}">IRS instructions</a>). Enter each property's expenses in its own column.</p>
@@ -79,8 +80,10 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
 QU.track('page_view', null, QU.first);
 var tl = document.getElementById('template-link'); tl.setAttribute('href', QU.hop(tl.getAttribute('href'), 'le4'));
 tl.addEventListener('click', function () {{ QU.track('template_click'); }});
-var c = document.getElementById('cta'); c.setAttribute('href', QU.hop(c.getAttribute('href'), 'le4'));
-c.addEventListener('click', function () {{ QU.track('intent_click'); }});
+document.querySelectorAll('#cta, #cta-top').forEach(function (c) {{
+  c.setAttribute('href', QU.hop(c.getAttribute('href'), 'le4'));
+  c.addEventListener('click', function () {{ QU.track('intent_click'); }});
+}});
 </script>
 </body>
 </html>

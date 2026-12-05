@@ -38,6 +38,7 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
   <div class="answer"><p>{esc(ANSWER)}</p></div>
   <p class="verified">Last verified: {VERIFIED}. Vendor facts are as of Dec 2026, from each vendor's own pages.</p>
   <p class="note"><strong>Not tax advice.</strong> Education only, not tax or financial advice. This page lists what vendors say on their own pages. We have not tested these products and do not rank them.</p>
+  <p class="cta-early"><a class="linkbtn alt" id="cta-top" href="{esc(books_path)}">See the plan and join the list</a></p>
 
   <h2>What each vendor's pages list (as of Dec 2026)</h2>
   <div class="tablewrap">
@@ -110,8 +111,10 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
 QU.track('page_view', null, QU.first);
 var tl = document.getElementById('template-link'); tl.setAttribute('href', QU.hop(tl.getAttribute('href'), 'le3'));
 tl.addEventListener('click', function () { QU.track('template_click'); });
-var c = document.getElementById('cta'); c.setAttribute('href', QU.hop(c.getAttribute('href'), 'le3'));
-c.addEventListener('click', function () { QU.track('intent_click'); });
+document.querySelectorAll('#cta, #cta-top').forEach(function (c) {
+  c.setAttribute('href', QU.hop(c.getAttribute('href'), 'le3'));
+  c.addEventListener('click', function () { QU.track('intent_click'); });
+});
 </script>
 </body>
 </html>

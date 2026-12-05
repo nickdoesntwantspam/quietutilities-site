@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remove your email | Quiet Utilities</title>
+  <meta name="description" content="Remove the email you left on the Schedule E books interest list.">
+  <link rel="canonical" href="https://quietutilities.com/landlord-books/remove/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex, nofollow">
+  <style>
+    :root { --bg:#f4f1ea; --card:#fffcf7; --ink:#1c1916; --muted:#524d45; --line:#e3ddd3; --accent:#1f4d3a; --accent-hover:#16382a; --focus:#0b6e4f; --shadow:0 1px 2px rgba(28,25,22,.06),0 12px 32px rgba(28,25,22,.06); }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html,body { margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:1.0625rem; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+    .wrap { width:min(42rem,calc(100% - 2rem)); margin:0 auto; padding:2.25rem 0 3.5rem; }
+    h1 { font-size:clamp(1.6rem,5vw,2.1rem); line-height:1.2; letter-spacing:-.03em; margin:0 0 .9rem; }
+    p { margin:0 0 1rem; }
+    a { color:var(--accent); }
+    a:focus, .btn:focus, input:focus { outline:2px solid var(--focus); outline-offset:2px; }
+    form { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.35rem 1.25rem; box-shadow:var(--shadow); }
+    label { display:block; font-size:1rem; font-weight:700; margin-bottom:.35rem; }
+    input[type="email"] { width:100%; min-height:3rem; font:inherit; color:var(--ink); background:#fff; border:1px solid #8a8378; border-radius:.6rem; padding:.7rem .85rem; margin-bottom:.75rem; }
+    input[aria-invalid="true"] { border-color:#a3261b; }
+    .btn { display:block; width:100%; min-height:3rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn[disabled] { opacity:.7; cursor:default; }
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .err { margin:.2rem 0 .75rem; font-size:1rem; color:#a3261b; }
+    .small { font-size:1rem; color:var(--muted); margin:.8rem 0 0; }
+    #done { margin-top:1.1rem; padding:1rem; background:#e8f3ec; border:1px solid #9cc7ac; border-radius:.6rem; }
+    footer { margin-top:2.5rem; padding-top:1.15rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+  </style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Remove your email</h1>
+  <p>Enter the email you left on the interest list. You'll see the same confirmation either way.</p>
+  <form id="rm" novalidate>
+    <label for="email">Your email address</label>
+    <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
+    <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+    <p class="err" id="err" role="alert" hidden></p>
+    <button type="submit" class="btn" id="submit">Remove my email</button>
+    <p class="small">A removal is recorded without the email address.</p>
+  </form>
+  <div id="done" hidden role="status" tabindex="-1">
+    <p><strong>If that email was on the list, it's been removed.</strong></p>
+    <p class="small"><a href="/preview-ux5/landlord-books/">Back to the interest list</a></p>
+  </div>
+</main>
+<footer class="wrap">
+  <p>Quiet Utilities. This page is noindex. We don't store your IP address or browser details, and this page sets no cookies.</p>
+</footer>
+<script>
+(function () {
+  var API = 'https://lb-events.nick-apps.workers.dev';
+  var PATH = location.pathname;
+  var q = new URLSearchParams(location.search);
+  var ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  var form = document.getElementById('rm'), email = document.getElementById('email'),
+      err = document.getElementById('err'), done = document.getElementById('done'),
+      btn = document.getElementById('submit');
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.hidden = true;
+    email.removeAttribute('aria-invalid');
+    var v = email.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+      err.textContent = 'Please enter a valid email address.';
+      err.hidden = false;
+      email.setAttribute('aria-invalid', 'true');
+      email.setAttribute('aria-describedby', 'err');
+      email.focus();
+      return;
+    }
+    btn.disabled = true;
+    var o = { path: PATH, email: v, website: document.getElementById('website').value,
+      utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '',
+      utm_campaign: q.get('utm_campaign') || '', utm_content: q.get('utm_content') || '',
+      utm_term: q.get('utm_term') || '', ref: ref };
+    fetch(API + '/u', { method: 'POST', body: JSON.stringify(o), headers: { 'Content-Type': 'text/plain' }, credentials: 'omit' })
+      .then(function (r) { if (!r.ok) throw new Error('bad'); form.hidden = true; done.hidden = false; done.focus(); })
+      .catch(function () {
+        btn.disabled = false;
+        err.textContent = 'Something went wrong. Please try again in a minute.';
+        err.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        email.setAttribute('aria-describedby', 'err');
+      });
+  });
+})();
+</script>
+</body>
+</html>

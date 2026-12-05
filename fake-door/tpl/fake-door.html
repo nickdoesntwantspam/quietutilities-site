@@ -29,6 +29,7 @@
     .cards p { margin:0; color:var(--muted); font-size:1rem; }
     .tag { display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#4a3b00; background:#fff1c2; border-radius:.3rem; padding:.05rem .4rem; margin-left:.4rem; vertical-align:middle; }
     .price { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.35rem 1.25rem; box-shadow:var(--shadow); margin-top:2.15rem; }
+    .status + .price { margin-top:1rem; }
     .price h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; }
     .price p { margin:0 0 .9rem; color:var(--muted); font-size:1rem; }
     .btn { display:block; width:100%; min-height:2.75rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
@@ -81,12 +82,6 @@
   <p class="lede">{{PROMISE}}</p>
   <p class="status">{{STATUS}}</p>
 
-  <ul class="cards">
-{{FEATURES}}
-  </ul>
-
-{{SOURCED_NOTES}}
-{{COMPARISON}}
   <section class="price" id="interest">
     <h2>{{PRICE_HEADING}}</h2>
     <p>{{PRICE_BODY}}</p>
@@ -105,9 +100,16 @@
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>You're on the list.</strong></p>
       <p>This isn't built yet. We'll email you when it's ready. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <a href="{{REMOVE_HREF}}">{{REMOVE_URL}}</a>.</p>
     </div>
   </section>
 
+  <ul class="cards">
+{{FEATURES}}
+  </ul>
+
+{{SOURCED_NOTES}}
+{{COMPARISON}}
 {{MORE}}
 </main>
 <footer class="wrap">

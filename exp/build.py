@@ -113,6 +113,8 @@ paths = {n: f'{base}/{PAGES[n].SLUG}/' for n in PAGES}
 for n in names:
     mod = PAGES[n]
     kw = {}
+    if hasattr(mod, 'build') and n in ('le1', 'le3', 'le4'):
+        kw['books_path'] = (base + '/landlord-books/') if base else '/landlord-books/'
     if n == 'le1': kw['depr_path'] = paths['le8'] if 'le8' in names else None
     if n == 'le8': kw['template_path'] = paths['le1']
     if n == 'le1': kw['guide_path'] = paths['le4'] if 'le4' in names else None

@@ -62,6 +62,7 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
   <h1>Rental property depreciation calculator (27.5-year straight line)</h1>
   <div class="answer"><p>{esc(ANSWER)}</p></div>
   <p class="verified">Last verified: {VERIFIED}, against IRS Publication 946 (2025) Table A-6 and Publication 527 (2025) Table 2-2d.</p>
+  <p class="cta-early"><button type="button" class="btn intent" id="intent-top" data-tier="49">Join the list — $49 for the 2026 tax year</button></p>
 
   <section class="box" id="calc-box">
     <h2>Your depreciation schedule</h2>
@@ -128,6 +129,7 @@ def build(base='', robots='index, follow', template_path='/rental-property-sprea
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>You're on the list.</strong></p>
       <p>This isn't built yet. We'll email you when it's ready. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <a href="{esc(remove_href)}">{esc(ORIGIN + remove_href)}</a>.</p>
     </div>
   </section>
 
@@ -199,9 +201,19 @@ calc.addEventListener('submit', function (ev) {{
 var tl = document.getElementById('template-link');
 tl.setAttribute('href', QU.hop(tl.getAttribute('href'), 'le8'));
 tl.addEventListener('click', function () {{ QU.track('template_click'); }});
-var intent = document.getElementById('intent'), form = document.getElementById('capture'), done = document.getElementById('done');
-intent.addEventListener('click', function () {{ QU.track('intent_click', '49'); intent.hidden = true; form.hidden = false; document.getElementById('email').focus(); }});
-window.QU_onSaved = function () {{ form.hidden = true; intent.hidden = true; done.hidden = false; done.focus(); }};
+var form = document.getElementById('capture'), done = document.getElementById('done'),
+    intents = document.querySelectorAll('.intent');
+function hideIntents() {{ intents.forEach(function (el) {{ el.hidden = true; }}); }}
+intents.forEach(function (el) {{
+  el.addEventListener('click', function () {{
+    QU.track('intent_click', el.getAttribute('data-tier') || '49');
+    hideIntents();
+    form.hidden = false;
+    form.scrollIntoView({{ block: 'nearest' }});
+    document.getElementById('email').focus();
+  }});
+}});
+window.QU_onSaved = function () {{ form.hidden = true; hideIntents(); done.hidden = false; done.focus(); }};
 ''' + JS_CAPTURE + '</script>\n</body>\n</html>\n'
     lint(h, 'le8', banned=True)
     rm = remove_page(SLUG, 'Rental property depreciation calculator', path, 'noindex, nofollow' if 'noindex' in robots else 'noindex, follow',

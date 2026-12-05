@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rental Property Software Compared: Schedule E Reports and Plans (Dec 2026)</title>
+  <meta name="description" content="A neutral look at what three landlord tools and a spreadsheet list for Schedule E reports, plans and bank connections, from each vendor&#x27;s own pages, as of Dec 2026. Not tax advice.">
+  <link rel="canonical" href="https://quietutilities.com/preview-ux5/landlord-software-comparison/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Rental Property Software Compared: Schedule E Reports and Plans (Dec 2026)">
+  <meta property="og:description" content="A neutral look at what three landlord tools and a spreadsheet list for Schedule E reports, plans and bank connections, from each vendor&#x27;s own pages, as of Dec 2026. Not tax advice.">
+  <meta property="og:url" content="https://quietutilities.com/preview-ux5/landlord-software-comparison/">
+  <meta property="og:type" content="article">
+  <style>
+    :root { --bg:#f4f1ea; --card:#fffcf7; --ink:#1c1916; --muted:#524d45; --line:#e3ddd3; --accent:#1f4d3a; --accent-hover:#16382a; --focus:#0b6e4f; --shadow:0 1px 2px rgba(28,25,22,.06),0 12px 32px rgba(28,25,22,.06); }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html,body { margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:1.0625rem; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+    .wrap { width:min(42rem,calc(100% - 2rem)); margin:0 auto; padding:2.25rem 0 3.5rem; }
+    .eyebrow { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 .85rem; }
+    h1 { font-size:clamp(1.85rem,6vw,2.55rem); line-height:1.15; letter-spacing:-.03em; font-weight:700; margin:0 0 .9rem; }
+    .lede { font-size:1.125rem; color:var(--muted); margin:0; }
+    .status { margin:1.25rem 0 0; padding:.7rem .9rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; font-size:1rem; color:#4a3b00; }
+    .cards { list-style:none; margin:2rem 0 0; padding:0; display:grid; gap:1rem; }
+    .cards li { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:1rem 1.1rem 1.05rem; box-shadow:var(--shadow); }
+    .cards h2 { font-size:1.05rem; letter-spacing:-.02em; margin:0 0 .3rem; }
+    .cards p { margin:0; color:var(--muted); font-size:1rem; }
+    .tag { display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#4a3b00; background:#fff1c2; border-radius:.3rem; padding:.05rem .4rem; margin-left:.4rem; vertical-align:middle; }
+    .price { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.35rem 1.25rem; box-shadow:var(--shadow); margin-top:2.15rem; }
+    .price h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; }
+    .price p { margin:0 0 .9rem; color:var(--muted); font-size:1rem; }
+    .btn { display:block; width:100%; min-height:2.75rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
+    .btn + .btn { margin-top:.65rem; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn[disabled] { opacity:.7; cursor:default; }
+    .btn:focus,input:focus,a:focus { outline:2px solid var(--focus); outline-offset:2px; }
+    .disc { margin:.8rem 0 0; font-size:1rem; color:var(--ink); }
+    .price .disc { color: var(--ink); }
+    #capture { margin-top:1.1rem; padding-top:1.1rem; border-top:1px solid var(--line); }
+    #capture[hidden], #done[hidden], .err[hidden] { display:none; }
+    .notyet { margin:0 0 1rem; padding:.7rem .9rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; color:#4a3b00; font-size:1rem; }
+    label { display:block; font-size:1rem; font-weight:700; margin-bottom:.35rem; }
+    input[type="email"] { width:100%; min-height:2.75rem; font:inherit; color:var(--ink); background:#fff; border:1px solid #8a8378; border-radius:.6rem; padding:.7rem .85rem; margin-bottom:.75rem; }
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .err { margin:.2rem 0 .75rem; font-size:1rem; color:#a3261b; }
+    .small { font-size:1rem; color:var(--muted); margin:.8rem 0 0; }
+    #done { margin-top:1.1rem; padding:1rem; background:#e8f3ec; border:1px solid #9cc7ac; border-radius:.6rem; }
+    #done p { margin:0 0 .5rem; color:var(--ink); }
+    #done p:last-child { margin:0; }
+    a { color:var(--accent); }
+    .more { display:inline-block; padding:.7rem 0; min-height:2.75rem; }
+    .compare { margin-top:2.15rem; }
+    .compare h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; }
+    .asof { margin:0 0 .6rem; font-size:.9rem; color:var(--muted); }
+    .sourced { margin:1.5rem 0 0; padding:.8rem .95rem; background:var(--card); border:1px solid var(--line); border-radius:.7rem; font-size:.95rem; color:var(--muted); }
+    .sourced p { margin:0 0 .55rem; }
+    .sourced p:last-child { margin:0; }
+    .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:.7rem; background:var(--card); margin:.6rem 0; -webkit-overflow-scrolling:touch; }
+    table.stack { border-collapse:collapse; width:100%; font-size:.9rem; overflow-wrap:break-word; }
+    table.stack th, table.stack td { border-top:1px solid var(--line); padding:.55rem .7rem; text-align:left; vertical-align:top; }
+    table.stack thead th { border-top:0; font-size:.8rem; }
+    @media (max-width: 600px) {
+      table.stack thead { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+      table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display:block; width:100%; }
+      table.stack tr { border:1px solid var(--line); border-radius:.7rem; margin:0 0 .85rem; padding:.75rem .85rem; background:var(--card); }
+      table.stack td { border:0; padding:.3rem 0; }
+      table.stack td:first-child { font-size:1.05rem; padding-top:0; }
+      table.stack td[data-label]::before { content:attr(data-label); display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:.1rem; }
+      .tablewrap { overflow:visible; border:0; background:transparent; }
+    }
+    footer { margin-top:2.5rem; padding-top:1.15rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+    footer p { margin:0 0 .6rem; }
+  
+    /* experiment pages */
+    .wrap.wide { width:min(46rem,calc(100% - 2rem)); }
+    h2 { font-size:1.3rem; letter-spacing:-.02em; margin:2.2rem 0 .5rem; line-height:1.25; }
+    h3 { font-size:1.05rem; margin:1.4rem 0 .3rem; }
+    p { margin:0 0 .85rem; }
+    .answer { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:.6rem; padding:.85rem 1rem; margin:1.1rem 0; font-size:1.08rem; }
+    .answer p { margin:0; }
+    .verified { font-size:.95rem; color:var(--muted); margin:.4rem 0 1rem; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.25rem 1.2rem; box-shadow:var(--shadow); margin:1.4rem 0; }
+    .box h2 { margin-top:0; }
+    .field { margin:0 0 .8rem; }
+    select,input[type="number"],input[type="text"].num { width:100%; min-height:2.75rem; font:inherit; color:var(--ink); background:#fff; border:1px solid #8a8378; border-radius:.6rem; padding:.55rem .75rem; }
+    select:focus,input:focus,button:focus { outline:2px solid var(--focus); outline-offset:2px; }
+    .grid2 { display:grid; gap:.8rem; grid-template-columns:1fr 1fr; }
+    @media (max-width:520px) { .grid2 { grid-template-columns:1fr; } }
+    .hint { font-size:.92rem; color:var(--muted); margin:.25rem 0 .9rem; }
+    .field .hint { margin-bottom:0; }
+    .result { margin-top:1rem; padding:1rem; background:#e8f3ec; border:1px solid #9cc7ac; border-radius:.6rem; }
+    .result p { margin:0 0 .5rem; }
+    .result p:last-child { margin:0; }
+    .bad { background:#fdeceb; border-color:#e3a5a0; }
+    .big { font-size:1.35rem; font-weight:700; letter-spacing:-.02em; }
+    .linkbtn { display:flex; align-items:center; justify-content:center; min-height:2.75rem; margin:.4rem 0; background:var(--accent); color:#fff !important; text-decoration:none; font-weight:700; padding:.7rem 1.1rem; border-radius:.6rem; text-align:center; }
+    .linkbtn:hover { background:var(--accent-hover); }
+    .linkbtn.alt { background:#fff; color:var(--accent) !important; border:2px solid var(--accent); }
+    ul.tight { margin:.3rem 0 1rem; padding-left:1.2rem; } ul.tight li { margin:.15rem 0; }
+    .src a, .faq a, article p a, article li a, td a { line-height:1.75; }
+    .faq details { background:var(--card); border:1px solid var(--line); border-radius:.6rem; padding:0 .9rem; margin:.5rem 0; }
+    .faq summary { cursor:pointer; font-weight:700; min-height:2.75rem; display:flex; align-items:center; padding:.3rem 0; }
+    .faq details[open] summary { border-bottom:1px solid var(--line); margin-bottom:.5rem; }
+    .faq p { margin:.4rem 0 .8rem; }
+    table.data { border-collapse:collapse; width:100%; font-size:.92rem; }
+    table.data th, table.data td { text-align:left; padding:.45rem .55rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    table.data th { background:#efe9dd; font-size:.82rem; }
+    table.data td.r, table.data th.r { text-align:right; font-variant-numeric:tabular-nums; }
+    .tablewrap.scroll { max-height:26rem; overflow:auto; }
+    .legalnote { font-size:.95rem; color:var(--muted); }
+    ul.src a { display:inline-block; padding:.55rem 0; min-height:2.75rem; line-height:1.4; }
+    ul.src li { margin:0; }
+    tr.cur td { font-weight:700; background:#fff7e0; }
+
+    .cta-early { margin: .75rem 0 1rem; }
+    .cta-early .btn, .cta-early .linkbtn { margin: 0; }
+  </style>
+</head>
+<body>
+<main class="wrap wide">
+  <p class="eyebrow">For landlords</p>
+  <h1>Rental property software compared: Schedule E reports and plans</h1>
+  <div class="answer"><p>Baselane, Stessa and Landlord Studio each list a $0 plan, and each lists a Schedule E report on a plan, though not always the $0 one. A spreadsheet costs nothing but means entering every transaction yourself. Facts below come from each vendor&#x27;s own pricing page, as of Dec 2026.</p></div>
+  <p class="verified">Last verified: December 5, 2026. Vendor facts are as of Dec 2026, from each vendor's own pages.</p>
+  <p class="note"><strong>Not tax advice.</strong> Education only, not tax or financial advice. This page lists what vendors say on their own pages. We have not tested these products and do not rank them.</p>
+  <p class="cta-early"><a class="linkbtn alt" id="cta-top" href="/preview-ux5/landlord-books/">See the plan and join the list</a></p>
+
+  <h2>What each vendor's pages list (as of Dec 2026)</h2>
+  <div class="tablewrap">
+  <table class="stack">
+    <thead><tr><th>Option</th><th>$0 plan listed</th><th>Paid plan prices listed</th><th>Schedule E report listed on</th><th>Other items listed</th></tr></thead>
+    <tbody>
+      <tr>
+        <td data-label="Option">Baselane</td>
+        <td data-label="$0 plan">Core, $0/mo</td>
+        <td data-label="Paid plan">Smart, $20/mo on an annual plan; the page lists a 30-day trial of Smart</td>
+        <td data-label="Schedule E report">Core: "Accountant tax package and Schedule E reports"</td>
+        <td data-label="Other items">Core lists property-level income and expense tracking and automated rent, reminders and late fees. Smart adds auto-tagging to properties and 120+ categories and auto-receipt matching. Source: <a href="https://www.baselane.com/pricing/" rel="noopener">Baselane pricing</a>.</td>
+      </tr>
+      <tr>
+        <td data-label="Option">Stessa</td>
+        <td data-label="$0 plan">Essentials, $0</td>
+        <td data-label="Paid plan">Manage, $12/month billed annually ($15 billed monthly). Pro, $28/month billed annually ($35 billed monthly)</td>
+        <td data-label="Schedule E report">Manage and Pro, not Essentials (help center)</td>
+        <td data-label="Other items">All three plans list unlimited properties, automated bank data feeds, online rent collection and a full data export. Capital Expenses is listed on Pro only. Sources: <a href="https://www.stessa.com/pricing/" rel="noopener">Stessa pricing</a>, <a href="https://support.stessa.com/en/articles/10406877-what-reports-are-included-in-my-stessa-subscription" rel="noopener">help article</a>.</td>
+      </tr>
+      <tr>
+        <td data-label="Option">Landlord Studio</td>
+        <td data-label="$0 plan">Go, for 3 units</td>
+        <td data-label="Paid plan">Pro, $12.00/mo ($144 annually), 3 units included plus $1.00 per extra unit with yearly billing. Pro Plus is priced by units; see the page</td>
+        <td data-label="Schedule E report">Pro and Pro Plus ("20+ incl. Schedule E"); Go lists basic reports</td>
+        <td data-label="Other items">Bank feed accounts: 5 on Pro, 20 on Pro Plus. Data export: PDF on Go, CSV and PDF on Pro. The page lists a 14-day trial of Pro, no card needed. Source: <a href="https://www.landlordstudio.com/pricing" rel="noopener">Landlord Studio pricing</a>.</td>
+      </tr>
+      <tr>
+        <td data-label="Option">Spreadsheet</td>
+        <td data-label="$0 plan">The <a href="/preview-ux5/rental-property-spreadsheet/" id="template-link">rental property spreadsheet</a> costs $0</td>
+        <td data-label="Paid plan">None</td>
+        <td data-label="Schedule E report">A one-page summary by property, in Schedule E order</td>
+        <td data-label="Other items">You enter each transaction yourself. No bank connection, no rent collection.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="asof">Baselane, Stessa and Landlord Studio are trademarks of their owners; not affiliated. Stessa is a trademark of its owner; not affiliated.</p>
+
+  <h2>How to read this</h2>
+  <ul class="tight">
+    <li><strong>Check which plan has the Schedule E report.</strong> It is on the $0 plan for one vendor above and on a paid plan for the others.</li>
+    <li><strong>Check what is limited on the $0 plan.</strong> Landlord Studio's Go plan lists 3 units; Stessa's Essentials omits the Schedule E report.</li>
+    <li><strong>Check bank connections.</strong> If you have a handful of transactions a month, typing them into a spreadsheet may be enough. If you have many, a bank feed saves typing but is another account to manage.</li>
+    <li><strong>Check export.</strong> Landlord Studio lists PDF export on Go and CSV and PDF on Pro; Stessa lists a full data export on all plans.</li>
+  </ul>
+  <p>The Schedule E form and its lines are described in the <a href="https://www.irs.gov/instructions/i1040se" rel="noopener">IRS instructions</a>. See also the <a href="/preview-ux5/schedule-e-expense-categories/">Schedule E expense categories guide</a>.</p>
+
+  <h2>Questions</h2>
+  <div class="faq"><h3>Do I need paid software to get a Schedule E report?</h3><p>It depends on the tool. As of Dec 2026, Baselane's <a href="https://www.baselane.com/pricing/" rel="noopener">pricing page</a> lists the Schedule E report on its $0 Core plan, Stessa's <a href="https://support.stessa.com/en/articles/10406877-what-reports-are-included-in-my-stessa-subscription" rel="noopener">help article</a> lists it on Manage and Pro (not Essentials), and Landlord Studio's <a href="https://www.landlordstudio.com/pricing" rel="noopener">pricing page</a> lists it on Pro and Pro Plus.</p><h3>Is a spreadsheet enough for a few rentals?</h3><p>It can be, if every row has a date, amount, property, Schedule E line, and a note of where it came from. The <a href="/preview-ux5/rental-property-spreadsheet/">rental property spreadsheet</a> sums each line by property. <a href="https://www.irs.gov/publications/p527" rel="noopener">IRS Publication 527</a> covers what rental income and expenses include.</p><h3>Does the IRS say which software to use?</h3><p>The <a href="https://www.irs.gov/instructions/i1040se" rel="noopener">Schedule E instructions</a> describe what to report on each line, not which tool to keep your records in. Whatever you use, the totals should match your statements.</p><h3>Are these prices current?</h3><p>Plans and prices change. Each fact on this page comes from the vendor's own page linked above, as of Dec 2026. Check the linked page before you decide.</p><h3>Is this page affiliated with any of these companies?</h3><p>No. We have no relationship with them and this page has no affiliate links. We are planning our own tool, described at the bottom of the page.</p></div>
+
+  <h2>Sources</h2>
+  <ul class="tight src">
+    <li><a href="https://www.baselane.com/pricing/" rel="noopener">Baselane pricing</a> (as of Dec 2026)</li>
+    <li><a href="https://www.stessa.com/pricing/" rel="noopener">Stessa pricing</a> and <a href="https://support.stessa.com/en/articles/10406877-what-reports-are-included-in-my-stessa-subscription" rel="noopener">what reports are included</a> (as of Dec 2026)</li>
+    <li><a href="https://www.landlordstudio.com/pricing" rel="noopener">Landlord Studio pricing</a> (as of Dec 2026)</li>
+    <li><a href="https://www.irs.gov/instructions/i1040se" rel="noopener">Instructions for Schedule E (Form 1040), IRS</a></li>
+    <li><a href="https://www.irs.gov/publications/p527" rel="noopener">Publication 527, Residential Rental Property, IRS</a></li>
+  </ul>
+  <p class="verified">Last verified: December 5, 2026.</p>
+
+  <section class="box">
+    <h2>What we're planning</h2>
+    <p>Books for landlords is not built yet. It's planned as $49 for the 2026 tax year: import bank statements, tag each line to a property and a Schedule E line, and check the report ties out. Nothing is charged, and we won't ask for payment details.</p>
+    <a class="linkbtn alt" id="cta" href="/preview-ux5/landlord-books/">See the plan and join the list</a>
+  </section>
+  <footer>
+    <p>Not tax advice. Education only, not tax or financial advice. This page is general information and education only, not tax, legal, or accounting advice. We don't prepare or file tax returns, and we aren't affiliated with the IRS. Schedule E and Form 4562 are IRS forms. Check with a tax professional about your situation.</p>
+    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. Anything you type into the calculator or the spreadsheet stays in your browser or on your computer.</p>
+  </footer>
+</main>
+<script>
+var QU = (function () {
+  var API = 'https://lb-events.nick-apps.workers.dev', PATH = location.pathname, SLUG = 'landlord-software-comparison', PFX = 'le3_';
+  var q = new URLSearchParams(location.search), ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  var pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36), first = null;
+  try { var k = 'qu_seen_' + SLUG; first = localStorage.getItem(k) ? 0 : 1; if (first) localStorage.setItem(k, '1'); } catch (e) { first = null; }
+  var UTM_LEN = { utm_source: 80, utm_medium: 80, utm_campaign: 80, utm_content: 120, utm_term: 120 };
+  function clip(v, n) { v = (v || '').trim(); return v ? v.slice(0, n) : ''; }
+  function base() {
+    var o = { path: PATH, test_id: SLUG, via: clip(q.get('via'), 20), ref: ref, pv: pv };
+    Object.keys(UTM_LEN).forEach(function (k) { o[k] = clip(q.get(k), UTM_LEN[k]); });
+    return o;
+  }
+  function send(url, obj) { return fetch(API + url, { method: 'POST', body: JSON.stringify(obj), headers: { 'Content-Type': 'text/plain' }, keepalive: true, credentials: 'omit' }); }
+  var once = {};
+  function track(name, tier, firstVisit, onlyOnce) {
+    if (onlyOnce) { if (once[name]) return; once[name] = 1; }
+    var o = base(); o.event = PFX + name; if (tier) o.tier = tier;
+    if (firstVisit !== undefined && firstVisit !== null) o.first_visit = firstVisit;
+    try { send('/e', o).catch(function () {}); } catch (e) {}
+  }
+  // Link to another quietutilities page: keep incoming utm_* and add via=<code>.
+  function hop(href, via) {
+    var u = new URL(href, location.href);
+    Object.keys(UTM_LEN).forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), UTM_LEN[n])); });
+    ['gclid', 'gbraid', 'wbraid'].forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), 200)); });
+    u.searchParams.set('via', via);
+    return u.pathname + u.search;
+  }
+  return { track: track, base: base, send: send, first: first, hop: hop, clip: clip };
+})();
+
+QU.track('page_view', null, QU.first);
+var tl = document.getElementById('template-link'); tl.setAttribute('href', QU.hop(tl.getAttribute('href'), 'le3'));
+tl.addEventListener('click', function () { QU.track('template_click'); });
+document.querySelectorAll('#cta, #cta-top').forEach(function (c) {
+  c.setAttribute('href', QU.hop(c.getAttribute('href'), 'le3'));
+  c.addEventListener('click', function () { QU.track('intent_click'); });
+});
+</script>
+</body>
+</html>

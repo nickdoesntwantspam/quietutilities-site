@@ -61,7 +61,8 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
     if guide_path:
         depr += f'<li>Not sure which line an expense belongs on, or whether it is a repair or an improvement? See the <a href="{guide_path}">Schedule E expense categories guide</a>.</li>'
     remove_href = f'{path}remove/'
-    h = head(title, desc, canon, robots)
+    fold = ("    .wrap.wide { padding-top:.25rem; }\n    .eyebrow { margin-bottom:.35rem; }\n    h1 { margin-bottom:.4rem; }\n    .answer { margin: .25rem 0 .2rem; padding:.55rem .8rem; }\n    .verified { margin: .1rem 0 .2rem; }\n    #get { margin-top: .15rem; padding: .4rem .8rem .5rem; }\n    #get h2 { margin: 0 0 .15rem; font-size:1.15rem; }\n    #get > p { margin: 0 0 .3rem; }\n    #get label { margin-bottom: .15rem; }\n    #get input[type=\"email\"] { margin-bottom: .2rem; min-height:2.75rem; }\n    #get .btn { min-height:2.75rem; padding:.5rem 1rem; }\n")
+    h = head(title, desc, canon, robots, extra_head="<style>\n" + fold + "</style>\n")
     h += f'''<main class="wrap wide">
   <p class="eyebrow">For landlords with 1 to 10 rental properties</p>
   <h1>Rental property income and expense spreadsheet for Schedule E</h1>
@@ -83,6 +84,7 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
       <p><strong>Here's your spreadsheet.</strong></p>
       <a class="linkbtn" id="dl" href="{esc(xlsx_href)}" download>Download the spreadsheet (.xlsx, about 31 KB)</a>
       <p class="hint">Everything stays on your computer.</p>
+      <p>You can ask to be removed anytime at <a href="{esc(remove_href)}">{esc(ORIGIN + remove_href)}</a>.</p>
       <div class="result" id="upsell">
         <p><strong>Want this done for you?</strong></p>
         <p>Books for landlords is not built yet. It's planned as $49 for the 2026 tax year: import bank statements, tag each line to a property and a Schedule E line, and check the report ties out. Nothing is charged, and we won't ask for payment details.</p>
