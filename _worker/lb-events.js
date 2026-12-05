@@ -2,9 +2,9 @@
 // Stores: event name, page path, utm_* (5), via, referrer HOST only, source class, first_visit flag, tier, random per-pageload id.
 // No IP, no user agent, no cookies, no persistent visitor id.
 const ORIGIN = 'https://quietutilities.com';
-const EVENTS = new Set(['lb_page_view', 'lb_intent_click', 'lb_email_submit', 'seo_page_view', 'seo_cta_click']);
-const FINAL = new Set(['/landlord-books/', '/rental-property-bookkeeping-software/']);
-const okPath = (p) => typeof p === 'string' && (FINAL.has(p) || /^\/preview-5f2a\/(landlord-books|rental-property-bookkeeping-software)\/$/.test(p));
+const EVENTS = new Set(['lb_page_view', 'lb_intent_click', 'lb_email_submit', 'lb_unsubscribe', 'seo_page_view', 'seo_cta_click']);
+const FINAL = new Set(['/landlord-books/', '/landlord-books/remove/', '/rental-property-bookkeeping-software/', '/rental-property-tax-software/']);
+const okPath = (p) => typeof p === 'string' && (FINAL.has(p) || /^\/preview-5f2a\/(landlord-books(?:\/remove)?|rental-property-bookkeeping-software|rental-property-tax-software)\/$/.test(p));
 const SEARCH = /^(www\.)?google\.[a-z.]{2,6}$|^(www\.)?bing\.com$|^(www\.)?duckduckgo\.com$|^(www\.|search\.)?yahoo\.com$|^(www\.)?ecosia\.org$|^(www\.)?startpage\.com$|^(www\.)?baidu\.com$|^(www\.)?yandex\.[a-z]{2,3}$|^(www\.)?qwant\.com$|^(www\.)?kagi\.com$|^search\.brave\.com$/;
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '') || null;
 const cors = {
@@ -60,7 +60,7 @@ export default {
     if (!c.path) return out({ ok: false }, 400);
 
     if (url.pathname === '/e') {
-      if (!EVENTS.has(b.event) || b.event === 'lb_email_submit') return out({ ok: false }, 400);
+      if (!EVENTS.has(b.event) || b.event === 'lb_email_submit' || b.event === 'lb_unsubscribe') return out({ ok: false }, 400);
       const tier = b.tier === '49' ? '49' : null;
       const first = b.event.endsWith('_page_view') ? c.first : null;
       await env.DB.prepare(EV_SQL).bind(b.event, c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, first, tier, c.pv, c.isTest, 0).run();
@@ -84,6 +84,24 @@ export default {
       await env.DB.prepare(EV_SQL).bind('lb_email_submit', c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, null, '49', c.pv, isTest, dup).run();
       return out({ ok: true });
     }
+    if (url.pathname === '/u') {
+      if (b.website) return out({ ok: true }); // honeypot: pretend success, store nothing
+      const email = clip(b.email, 254);
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return out({ ok: false, error: 'email' }, 422);
+      const lower = email.toLowerCase();
+      const isTest = c.isTest || lower.endsWith('@example.com') ? 1 : 0;
+      if (!isTest) {
+        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE event='lb_unsubscribe' AND is_test=0 AND ts > datetime('now','-1 hour')").first();
+        if (r && r.n > 300) return out({ ok: false, error: 'busy' }, 429);
+      }
+      // Delete 0 or 1 lead rows. The event never stores the email. Same {ok:true} either way.
+      await env.DB.batch([
+        env.DB.prepare('DELETE FROM leads WHERE email = ?').bind(lower),
+        env.DB.prepare(EV_SQL).bind('lb_unsubscribe', c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, null, null, c.pv, isTest, 0),
+      ]);
+      return out({ ok: true });
+    }
     return out({ ok: false }, 404);
   },
 };
+

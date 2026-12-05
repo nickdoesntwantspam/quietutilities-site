@@ -17,7 +17,7 @@
     * { box-sizing:border-box; }
     [hidden] { display:none !important; }
     html,body { margin:0; padding:0; }
-    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:1.0625rem; -webkit-font-smoothing:antialiased; overflow-wrap:anywhere; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:1.0625rem; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
     .wrap { width:min(42rem,calc(100% - 2rem)); margin:0 auto; padding:2.25rem 0 3.5rem; }
     .eyebrow { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 .85rem; }
     h1 { font-size:clamp(1.85rem,6vw,2.55rem); line-height:1.15; letter-spacing:-.03em; font-weight:700; margin:0 0 .9rem; }
@@ -36,6 +36,7 @@
     .btn[disabled] { opacity:.7; cursor:default; }
     .btn:focus,input:focus,a:focus { outline:2px solid var(--focus); outline-offset:2px; }
     .disc { margin:.8rem 0 0; font-size:1rem; color:var(--ink); }
+    .price .disc { color: var(--ink); }
     #capture { margin-top:1.1rem; padding-top:1.1rem; border-top:1px solid var(--line); }
     #capture[hidden], #done[hidden], .err[hidden] { display:none; }
     .notyet { margin:0 0 1rem; padding:.7rem .9rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; color:#4a3b00; font-size:1rem; }
@@ -58,7 +59,7 @@
   <p class="eyebrow">For landlords with 1 to 10 rentals</p>
   <h1>Schedule E books for small landlords</h1>
   <p class="lede">We're building bookkeeping that works from your bank statements. Import the CSVs and PDFs your bank already gives you, tag each line to a property and a Schedule E line, and see whether the report ties out to the ledger before it goes to your tax pro.</p>
-  <p class="status"><strong>Not built yet.</strong> This page is a pre-order list for the 2026 tax year. Nothing is charged, and we won't ask for payment details.</p>
+  <p class="status">Not built yet. This page is an interest list for the 2026 tax year. Nothing is charged, and we won't ask for payment details.</p>
 
   <ul class="cards">
     <li><h2>Statement import <span class="tag">Planned</span></h2><p>Bring in your bank and card statements as CSV or PDF files.</p></li>
@@ -67,20 +68,20 @@
     <li><h2>Export <span class="tag">Planned</span></h2><p>Your tagged ledger and a Schedule E category summary, to keep or to hand to your tax pro.</p></li>
   </ul>
 
-  <section class="price" id="preorder">
+  <section class="price" id="interest">
     <h2>Intended price for the 2026 tax year</h2>
-    <p><strong>$49 for the 2026 tax year (up to 10 units)</strong>, or <strong>$99 unlimited</strong>. One price for the tax year, not a monthly subscription. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.</p>
-    <button type="button" class="btn" id="intent">$49 for the 2026 tax year</button>
+    <p><strong>$49 for the 2026 tax year (up to 10 units)</strong>, or <strong>$99 for unlimited units</strong>. One price for the tax year, not a monthly subscription. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.</p>
+    <button type="button" class="btn" id="intent">Join the list — $49 for the 2026 tax year</button>
     <p class="disc"><strong>Not tax advice.</strong> Check with your tax pro.</p>
 
     <form id="capture" hidden novalidate>
       <p class="notyet"><strong>Not available yet.</strong> Leave your email and we'll write to you when it's ready. You won't be charged anything today.</p>
       <label for="email">Your email address</label>
-      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv err">
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="err" role="alert" hidden></p>
       <button type="submit" class="btn" id="submit">Email me when it's ready</button>
-      <p class="small" id="priv">We use your email only to tell you when this is ready. We don't sell or share it, and we won't add you to other lists.</p>
+      <p class="small" id="priv">We use your email only to tell you when this is ready. We don't sell or share it, and we won't add you to other lists. You can ask to be removed anytime at <a href="/preview-5f2a/landlord-books/remove/">https://quietutilities.com/landlord-books/remove/</a>.</p>
     </form>
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>You're on the list.</strong></p>
@@ -126,14 +127,24 @@
       btn = document.getElementById('submit'), intent = document.getElementById('intent');
   intent.addEventListener('click', function () {
     track('lb_intent_click', '49');
+    intent.hidden = true;
     form.hidden = false;
     email.focus();
   });
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     err.hidden = true;
+    email.removeAttribute('aria-invalid');
+    email.setAttribute('aria-describedby', 'priv');
     var v = email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.textContent = 'Please enter a valid email address.'; err.hidden = false; email.focus(); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+      err.textContent = 'Please enter a valid email address.';
+      err.hidden = false;
+      email.setAttribute('aria-invalid', 'true');
+      email.setAttribute('aria-describedby', 'err');
+      email.focus();
+      return;
+    }
     btn.disabled = true;
     var o = base(); o.email = v; o.tier = '49'; o.website = document.getElementById('website').value;
     send('/s', o).then(function (r) {
@@ -143,6 +154,8 @@
       btn.disabled = false;
       err.textContent = 'Something went wrong and your email was not saved. Please try again in a minute.';
       err.hidden = false;
+      email.setAttribute('aria-invalid', 'true');
+      email.setAttribute('aria-describedby', 'err');
     });
   });
 })();
