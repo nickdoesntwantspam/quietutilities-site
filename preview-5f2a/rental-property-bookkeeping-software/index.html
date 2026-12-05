@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rental Property Bookkeeping &amp; Tax Software: Schedule E Guide (2026)</title>
-  <meta name="description" content="Rental property bookkeeping software and rental property tax software, explained for small landlords: what to look for, spreadsheet vs software, a Schedule E worksheet with IRS sources, and a fair look at Stessa.">
+  <meta name="description" content="Rental property bookkeeping software and rental property tax software, explained for small landlords: what to look for, spreadsheet vs software, and a Schedule E worksheet by line with IRS sources.">
   <link rel="canonical" href="https://quietutilities.com/rental-property-bookkeeping-software/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="robots" content="noindex, nofollow">
@@ -49,8 +49,8 @@
 <main class="wrap">
   <article>
   <h1>Rental property bookkeeping software for small landlords</h1>
-  <p class="lede">Rental property bookkeeping software (also sold as rental property accounting software or landlord bookkeeping software) keeps your rental income and expenses sorted by property so your Schedule E is easy to fill in. This guide covers what to look for, when a spreadsheet is enough, a line-by-line Schedule E worksheet with IRS sources, and what Stessa's public pricing page lists.</p>
-  <p class="note"><strong>Not tax advice.</strong> Check with your tax pro. This is general information based on the IRS forms and instructions linked below. Your situation may differ.</p>
+  <p class="lede">Rental property bookkeeping software (also sold as rental property accounting software or landlord bookkeeping software) keeps your rental income and expenses sorted by property so your Schedule E is easy to fill in. This guide covers what to look for, when a spreadsheet is enough, a line-by-line Schedule E worksheet with IRS sources, and a factual look at one popular tool's public pricing.</p>
+  <p class="note"><strong>Not tax advice.</strong> Check with your tax pro (a CPA or Enrolled Agent). This is general information based on the IRS forms and instructions linked below. Your situation may differ.</p>
 
   <nav class="toc" aria-label="On this page">
     <strong>On this page</strong>
@@ -164,15 +164,16 @@
 
   <div class="cta-box" id="what-we-are-building">
     <h2>What we're building</h2>
-    <p>We're building statement-based Schedule E books for landlords with up to 10 rentals: import bank CSVs and PDFs, tag each line to a property and a Schedule E line, and check the report ties out to the ledger. It isn't built yet. We're collecting interest for the 2026 tax year: $49 for up to 10 units, with a $99 plan for unlimited units also planned. Nothing is charged now.</p>
-    <a class="cta" id="cta-bottom" href="/preview-5f2a/landlord-books/?utm_source=seo-page&amp;utm_medium=internal&amp;utm_campaign=rental-property-bookkeeping-software">See the plan and join the list</a>
+    <p>We're building statement-based Schedule E books for landlords with up to 10 rentals: import bank CSVs and PDFs, tag each line to a property and a Schedule E line, and see whether the report ties out to the ledger (a check you can see, not a guarantee of accuracy). It isn't built yet. We're collecting interest for the 2026 tax year: the intended price is $49 for up to 10 units, or $99 unlimited. It isn't available yet, and nothing is charged.</p>
+    <a class="cta" id="cta-bottom" href="/preview-5f2a/landlord-books/?via=seo">See the plan and join the list</a>
   </div>
   </article>
 
   <footer>
     <p><strong>Not tax advice.</strong> General information only, not tax, legal, or accounting advice. Rules and forms change; confirm with the IRS sources linked above or a qualified tax professional.</p>
     <p>Stessa is a trademark of its owner. We are not affiliated with, endorsed by, or sponsored by Stessa. Facts about Stessa come from its public pricing page, linked above, and may have changed.</p>
-    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details.</p>
+    <p>We don't prepare or file tax returns, and we aren't affiliated with the IRS. "Schedule E" is used only to describe the form.</p>
+    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits.</p>
   </footer>
 </main>
 <script>
@@ -181,14 +182,29 @@
   var q = new URLSearchParams(location.search), ref = '';
   try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
   var pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
-  function track(event) {
+  var first = null;
+  try {
+    var k = 'qu_seen_seo';
+    first = localStorage.getItem(k) ? 0 : 1;
+    if (first) localStorage.setItem(k, '1');
+  } catch (e) { first = null; }
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  function track(event, firstVisit) {
+    var o = { event: event, path: PATH, ref: ref, pv: pv, via: q.get('via') || '' };
+    UTM.forEach(function (n) { o[n] = q.get(n) || ''; });
+    if (firstVisit !== null && firstVisit !== undefined) o.first_visit = firstVisit;
     try {
-      fetch(API + '/e', { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain' },
-        body: JSON.stringify({ event: event, path: PATH, utm_source: q.get('utm_source') || '', utm_medium: q.get('utm_medium') || '', utm_campaign: q.get('utm_campaign') || '', ref: ref, pv: pv }) }).catch(function () {});
+      fetch(API + '/e', { method: 'POST', keepalive: true, credentials: 'omit', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o) }).catch(function () {});
     } catch (e) {}
   }
-  track('seo_page_view');
-  document.getElementById('cta-bottom').addEventListener('click', function () { track('seo_cta_click'); });
+  track('seo_page_view', first);
+  // The CTA keeps any incoming utm_* values and adds via=seo; it never overwrites utm_source.
+  var cta = document.getElementById('cta-bottom');
+  var u = new URL(cta.getAttribute('href'), location.href);
+  UTM.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, q.get(n)); });
+  u.searchParams.set('via', 'seo');
+  cta.setAttribute('href', u.pathname + u.search);
+  cta.addEventListener('click', function () { track('seo_cta_click'); });
 })();
 </script>
 </body>
