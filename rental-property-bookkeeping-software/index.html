@@ -169,7 +169,7 @@
     <tbody>
       <tr>
         <td data-label="Plan">Essentials</td>
-        <td data-label="Price listed">Free</td>
+        <td data-label="Price listed">$0</td>
         <td data-label="Tax and reporting">Basic reporting; accountant tax package listed as "Basic tax package"</td>
       </tr>
       <tr>
@@ -229,7 +229,9 @@
     if (first) localStorage.setItem(k, '1');
   } catch (e) { first = null; }
   var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+  var UTM_LEN = { utm_source: 80, utm_medium: 80, utm_campaign: 80, utm_content: 120, utm_term: 120 };
   var CLICKIDS = ['gclid','gbraid','wbraid'];
+  function clip(v, n) { return String(v || '').slice(0, n); }
   function track(event, firstVisit) {
     var o = { event: event, path: PATH, ref: ref, pv: pv, via: q.get('via') || '' };
     UTM.forEach(function (n) { o[n] = q.get(n) || ''; });
@@ -242,8 +244,8 @@
   // The CTA keeps any incoming utm_* values and adds via=seo; it never overwrites utm_source.
   var cta = document.getElementById('cta-bottom');
   var u = new URL(cta.getAttribute('href'), location.href);
-  UTM.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, q.get(n)); });
-  CLICKIDS.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, q.get(n)); });
+  UTM.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), UTM_LEN[n])); });
+  CLICKIDS.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), 200)); });
   u.searchParams.set('via', 'seo');
   cta.setAttribute('href', u.pathname + u.search);
   cta.addEventListener('click', function () { track('seo_cta_click'); });
