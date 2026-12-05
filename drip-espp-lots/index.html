@@ -29,6 +29,7 @@
     .cards p { margin:0; color:var(--muted); font-size:1rem; }
     .tag { display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#4a3b00; background:#fff1c2; border-radius:.3rem; padding:.05rem .4rem; margin-left:.4rem; vertical-align:middle; }
     .price { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.35rem 1.25rem; box-shadow:var(--shadow); margin-top:2.15rem; }
+    .status + .price { margin-top:.5rem; }
     .price h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; }
     .price p { margin:0 0 .9rem; color:var(--muted); font-size:1rem; }
     .btn { display:block; width:100%; min-height:2.75rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
@@ -81,16 +82,6 @@
   <p class="lede">We&#x27;re building a way to organize your own dividend-reinvestment and stock-purchase-plan records into a dated lot list you can give your broker or its cost-basis team.</p>
   <p class="status">Not built yet. This page is an interest list. Nothing is charged, and we won&#x27;t ask for payment details.</p>
 
-  <ul class="cards">
-    <li><h2>Transaction history <span class="tag">Planned</span></h2><p>Paste rows or bring in a CSV of your transaction history. Planned to run in the browser.</p></li>
-    <li><h2>One lot per purchase <span class="tag">Planned</span></h2><p>Builds one lot per purchase, using the date, share count, and cost from your records. It does not claim those figures are correct.</p></li>
-    <li><h2>Missing date or cost <span class="tag">Planned</span></h2><p>Flags rows with a missing date or cost, so you can see where the list is incomplete.</p></li>
-    <li><h2>Sort order <span class="tag">Planned</span></h2><p>You pick how the list is sorted, for example by date. This does not choose a tax lot method and does not decide gain or loss.</p></li>
-    <li><h2>Lot list <span class="tag">Planned</span></h2><p>A lot CSV and a printable list you can give your broker or its cost-basis team.</p></li>
-  </ul>
-
-
-
   <section class="price" id="interest">
     <h2>Intended price</h2>
     <p>$29 one-time, for a dated lot list built from your own dividend-reinvestment and stock-purchase-plan records. It isn&#x27;t available yet, and nothing is charged. We&#x27;ll email you when it&#x27;s ready, and you&#x27;ll only be asked to pay then, if you still want it.</p>
@@ -109,8 +100,19 @@
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>You're on the list.</strong></p>
       <p>This isn't built yet. We'll email you when it's ready. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <a href="/drip-espp-lots/remove/">https://quietutilities.com/drip-espp-lots/remove/</a>.</p>
     </div>
   </section>
+
+  <ul class="cards">
+    <li><h2>Transaction history <span class="tag">Planned</span></h2><p>Paste rows or bring in a CSV of your transaction history. Planned to run in the browser.</p></li>
+    <li><h2>One lot per purchase <span class="tag">Planned</span></h2><p>Builds one lot per purchase, using the date, share count, and cost from your records. It does not claim those figures are correct.</p></li>
+    <li><h2>Missing date or cost <span class="tag">Planned</span></h2><p>Flags rows with a missing date or cost, so you can see where the list is incomplete.</p></li>
+    <li><h2>Sort order <span class="tag">Planned</span></h2><p>You pick how the list is sorted, for example by date. This does not choose a tax lot method and does not decide gain or loss.</p></li>
+    <li><h2>Lot list <span class="tag">Planned</span></h2><p>A lot CSV and a printable list you can give your broker or its cost-basis team.</p></li>
+  </ul>
+
+
 
 
 </main>

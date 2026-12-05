@@ -40,6 +40,8 @@
     .cta-box h2 { margin-top:0; }
     .cta { display:flex; align-items:center; justify-content:center; min-height:3rem; margin-top:.6rem; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:.7rem 1.1rem; border-radius:.6rem; text-align:center; }
     .cta:hover { background:var(--accent-hover); }
+    .cta-early { margin: .85rem 0 1rem; }
+    .cta-early .cta { margin-top: 0; }
     footer { margin-top:2.5rem; padding-top:1.15rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
     footer p { margin:0 0 .6rem; color:var(--muted); }
     .asof { font-size:.95rem; color:var(--muted); }
@@ -68,6 +70,7 @@
   <h1>Rental property bookkeeping software for small landlords</h1>
   <div class="answer"><p>Rental property bookkeeping software keeps your rental income and expenses sorted by property and by Schedule E line, so the totals are ready to enter on the form or hand to a tax pro. It doesn't file your return. A spreadsheet can be enough for one or two rentals. This guide covers what to look for.</p></div>
   <p class="verified">Last verified: December 5, 2026, against the IRS 2026 Schedule E form and instructions (<a href="https://www.irs.gov/instructions/i1040se" rel="noopener">instructions</a>, <a href="https://www.irs.gov/publications/p527" rel="noopener">Publication 527</a>).</p>
+  <p class="cta-early"><a class="cta" id="cta-top" href="/landlord-books/?via=seo">See the plan and join the list</a></p>
   <p class="lede">Rental property bookkeeping software (also sold as rental property accounting software or landlord bookkeeping software) keeps your rental income and expenses sorted by property so your Schedule E is easy to fill in. This guide covers what to look for, when a spreadsheet is enough, a line-by-line Schedule E worksheet with IRS sources, and what Stessa lists on its pricing page (as of Dec 2026).</p>
   <p class="note"><strong>Not tax advice.</strong> Education only, not tax or financial advice. Check with your tax pro (a CPA or Enrolled Agent). This is general information based on the IRS forms and instructions linked below. Your situation may differ.</p>
   <p>We're building one of these tools (not available yet). The last section explains, and you can skip it.</p>
@@ -250,13 +253,14 @@
   }
   track('seo_page_view', first);
   // The CTA keeps any incoming utm_* values and adds via=seo; it never overwrites utm_source.
-  var cta = document.getElementById('cta-bottom');
-  var u = new URL(cta.getAttribute('href'), location.href);
-  UTM.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), UTM_LEN[n])); });
-  CLICKIDS.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), 200)); });
-  u.searchParams.set('via', 'seo');
-  cta.setAttribute('href', u.pathname + u.search);
-  cta.addEventListener('click', function () { track('seo_cta_click'); });
+  document.querySelectorAll('a.cta').forEach(function (cta) {
+    var u = new URL(cta.getAttribute('href'), location.href);
+    UTM.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), UTM_LEN[n])); });
+    CLICKIDS.forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), 200)); });
+    u.searchParams.set('via', 'seo');
+    cta.setAttribute('href', u.pathname + u.search);
+    cta.addEventListener('click', function () { track('seo_cta_click'); });
+  });
 })();
 </script>
 </body>

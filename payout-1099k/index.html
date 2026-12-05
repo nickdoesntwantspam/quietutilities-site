@@ -29,6 +29,7 @@
     .cards p { margin:0; color:var(--muted); font-size:1rem; }
     .tag { display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#4a3b00; background:#fff1c2; border-radius:.3rem; padding:.05rem .4rem; margin-left:.4rem; vertical-align:middle; }
     .price { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.35rem 1.25rem; box-shadow:var(--shadow); margin-top:2.15rem; }
+    .status + .price { margin-top:.5rem; }
     .price h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; }
     .price p { margin:0 0 .9rem; color:var(--muted); font-size:1rem; }
     .btn { display:block; width:100%; min-height:2.75rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
@@ -81,19 +82,6 @@
   <p class="lede">We&#x27;re building a way to turn marketplace payout reports into a bridge from the 1099-K gross amount to your real sales, including the December-to-January timing gap.</p>
   <p class="status">Not built yet. This page is an interest list for the 2026 tax year. Nothing is charged, and we won&#x27;t ask for payment details.</p>
 
-  <ul class="cards">
-    <li><h2>Payout and detail reports <span class="tag">Planned</span></h2><p>Bring in payout or 1099-K detail reports, starting with eBay, then other marketplaces.</p></li>
-    <li><h2>Fees, refunds, shipping, and sales tax <span class="tag">Planned</span></h2><p>Lines for fees, refunds, shipping, and sales tax.</p></li>
-    <li><h2>Year-end timing adjustment <span class="tag">Planned</span></h2><p>A December-to-January timing adjustment, so sales near year-end can be lined up with the period the form uses.</p></li>
-    <li><h2>Tie-out check <span class="tag">Planned</span></h2><p>Your work is compared with 1099-K Box 1a, and any difference is shown. It&#x27;s a check you can see, not a claim that the figures match.</p></li>
-    <li><h2>Schedule C worksheet <span class="tag">Planned</span></h2><p>A Schedule C lines 1 to 3 worksheet, plus a PDF and CSV you can keep or hand to your tax pro.</p></li>
-  </ul>
-
-  <aside class="sourced">
-    <p>As of Dec 2026, IRS Instructions for Form 1099-K (Rev. December 2026) say Box 1a is the gross amount of reportable payment card or third-party network transactions for the calendar year, without regard to fees, refunds, shipping, or other adjustments. This page is not tax advice. Source: <a href="https://www.irs.gov/instructions/i1099k" rel="noopener">IRS Instructions for Form 1099-K (Rev. December 2026)</a>.</p>
-  </aside>
-
-
   <section class="price" id="interest">
     <h2>Intended price for the 2026 tax year</h2>
     <p>$19 for the 2026 tax year, for one seller. It isn&#x27;t available yet, and nothing is charged. We&#x27;ll email you when it&#x27;s ready, and you&#x27;ll only be asked to pay then, if you still want it.</p>
@@ -112,8 +100,22 @@
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>You're on the list.</strong></p>
       <p>This isn't built yet. We'll email you when it's ready. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <a href="/payout-1099k/remove/">https://quietutilities.com/payout-1099k/remove/</a>.</p>
     </div>
   </section>
+
+  <ul class="cards">
+    <li><h2>Payout and detail reports <span class="tag">Planned</span></h2><p>Bring in payout or 1099-K detail reports, starting with eBay, then other marketplaces.</p></li>
+    <li><h2>Fees, refunds, shipping, and sales tax <span class="tag">Planned</span></h2><p>Lines for fees, refunds, shipping, and sales tax.</p></li>
+    <li><h2>Year-end timing adjustment <span class="tag">Planned</span></h2><p>A December-to-January timing adjustment, so sales near year-end can be lined up with the period the form uses.</p></li>
+    <li><h2>Tie-out check <span class="tag">Planned</span></h2><p>Your work is compared with 1099-K Box 1a, and any difference is shown. It&#x27;s a check you can see, not a claim that the figures match.</p></li>
+    <li><h2>Schedule C worksheet <span class="tag">Planned</span></h2><p>A Schedule C lines 1 to 3 worksheet, plus a PDF and CSV you can keep or hand to your tax pro.</p></li>
+  </ul>
+
+  <aside class="sourced">
+    <p>As of Dec 2026, IRS Instructions for Form 1099-K (Rev. December 2026) say Box 1a is the gross amount of reportable payment card or third-party network transactions for the calendar year, without regard to fees, refunds, shipping, or other adjustments. This page is not tax advice. Source: <a href="https://www.irs.gov/instructions/i1099k" rel="noopener">IRS Instructions for Form 1099-K (Rev. December 2026)</a>.</p>
+  </aside>
+
 
 
 </main>
