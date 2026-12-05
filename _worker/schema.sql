@@ -19,3 +19,7 @@ CREATE TABLE IF NOT EXISTS leads (
   referrer_host TEXT,
   is_test INTEGER NOT NULL DEFAULT 0
 );
+
+-- Added 2026-12-05 (applied with ALTER TABLE ... ADD COLUMN):
+-- events: utm_content TEXT, utm_term TEXT, via TEXT, first_visit INTEGER, source_class TEXT, is_dup INTEGER NOT NULL DEFAULT 0
+-- leads:  utm_content TEXT, utm_term TEXT, via TEXT, source_class TEXT
