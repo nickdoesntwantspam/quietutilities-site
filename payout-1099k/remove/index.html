@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Remove your email | 1099-K reconciliation | Quiet Utilities</title>
   <meta name="description" content="Remove your email from the 1099-K reconciliation interest list.">
-  <link rel="canonical" href="https://quietutilities.com/preview-e6b1/payout-1099k/remove/">
+  <link rel="canonical" href="https://quietutilities.com/payout-1099k/remove/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <meta name="robots" content="noindex, nofollow">
+  <meta name="robots" content="noindex">
   <style>
     :root { --bg:#f4f1ea; --card:#fffcf7; --ink:#1c1916; --muted:#524d45; --line:#e3ddd3; --accent:#1f4d3a; --accent-hover:#16382a; --focus:#0b6e4f; --shadow:0 1px 2px rgba(28,25,22,.06),0 12px 32px rgba(28,25,22,.06); }
     * { box-sizing:border-box; }
@@ -30,12 +30,14 @@
     #done p { margin:0; }
     .small { font-size:.9rem; color:var(--muted); margin:1rem 0 0; }
     a { color:var(--accent); }
+    footer { margin-top:2.5rem; padding-top:1.15rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+    footer p { margin:0; }
   </style>
 </head>
 <body>
 <main class="wrap">
   <h1>Remove your email</h1>
-  <p class="lede">If you asked to join the 1099-K reconciliation interest list, you can remove your email here.</p>
+  <p class="lede">If you asked to join the 1099-K reconciliation interest list, you can remove your email here. You'll see the same confirmation either way.</p>
   <form id="rm" novalidate>
     <label for="email">Your email address</label>
     <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required>
@@ -46,8 +48,11 @@
   <div id="done" hidden role="status" tabindex="-1">
     <p>If that email was on the list, it's been removed.</p>
   </div>
-  <p class="small"><a href="/preview-e6b1/payout-1099k/">Back to 1099-K reconciliation</a></p>
+  <p class="small"><a href="/payout-1099k/">Back to 1099-K reconciliation</a></p>
 </main>
+<footer class="wrap">
+  <p>Quiet Utilities. This page is noindex. We don't store your IP address or browser details, and this page sets no cookies.</p>
+</footer>
 <script>
 (function () {
   var API = 'https://lb-events.nick-apps.workers.dev';

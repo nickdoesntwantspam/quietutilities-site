@@ -8,9 +8,11 @@ usage:
 
 preview: /<prefix>/<slug>/ and /<prefix>/<slug>/remove/ with noindex, nofollow.
          Does not write sitemap.xml, robots.txt, or the IndexNow key.
-live:    /<slug>/ with noindex, follow; /<slug>/remove/ with noindex, follow.
-         The fake door is omitted from the sitemap. This script does not
-         rewrite sitemap.xml or robots.txt (the landlord-books build owns those).
+live:    /<slug>/ with noindex, follow; /<slug>/remove/ with noindex.
+         The privacy line's visible remove URL and href are the final path
+         (/<slug>/remove/), never a /preview-xxxx/ path. The fake door is
+         omitted from the sitemap. This script does not rewrite sitemap.xml
+         or robots.txt (the landlord-books build owns those).
 
 Configs in tests/_*.json are samples and are not built unless --config is passed
 or the slug is named on the command line and only exists in a _*.json file.
@@ -226,7 +228,7 @@ def render_test(cfg: dict, mode: str, prefix: str | None) -> tuple[str, str, str
     door_path = base_path + '/'
     remove_path = base_path + '/remove/'
     robots_door = 'noindex, nofollow' if mode == 'preview' else 'noindex, follow'
-    robots_remove = 'noindex, nofollow' if mode == 'preview' else 'noindex, follow'
+    robots_remove = 'noindex, nofollow' if mode == 'preview' else 'noindex'
 
     title = (cfg.get('title') or f'{name} | Quiet Utilities').strip()
     description = (cfg.get('description') or '').strip()
@@ -294,6 +296,12 @@ def render_test(cfg: dict, mode: str, prefix: str | None) -> tuple[str, str, str
     leftover = re.findall(r'\{\{[A-Z0-9_]+\}\}', rem)
     if leftover:
         raise SystemExit(f'unreplaced tokens in remove: {leftover}')
+
+    if mode == 'live' and ('/preview-' in door or '/preview-' in rem):
+        raise SystemExit(
+            f"{slug}: live HTML must not contain a /preview- path; "
+            f"the privacy line URL and href must be the final /{slug}/remove/ path"
+        )
 
     # Lint page text, not the raw config keys that never appear (pass_bar etc. stay off the page).
     lint(door, f'{slug} fake door', True, disclaimer)

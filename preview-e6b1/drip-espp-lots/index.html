@@ -85,7 +85,7 @@
     <li><h2>Transaction history <span class="tag">Planned</span></h2><p>Paste rows or bring in a CSV of your transaction history. Planned to run in the browser.</p></li>
     <li><h2>One lot per purchase <span class="tag">Planned</span></h2><p>Builds one lot per purchase, using the date, share count, and cost from your records. It does not claim those figures are correct.</p></li>
     <li><h2>Missing date or cost <span class="tag">Planned</span></h2><p>Flags rows with a missing date or cost, so you can see where the list is incomplete.</p></li>
-    <li><h2>Sort order <span class="tag">Planned</span></h2><p>You pick the lot method used for the sort order. This does not decide gain or loss.</p></li>
+    <li><h2>Sort order <span class="tag">Planned</span></h2><p>You pick how the list is sorted, for example by date. This does not choose a tax lot method and does not decide gain or loss.</p></li>
     <li><h2>Lot list <span class="tag">Planned</span></h2><p>A lot CSV and a printable list you can give your broker or its cost-basis team.</p></li>
   </ul>
 
@@ -93,7 +93,7 @@
 
   <section class="price" id="interest">
     <h2>Intended price</h2>
-    <p>$29 one-time. It isn&#x27;t available yet, and nothing is charged. We&#x27;ll email you when it&#x27;s ready, and you&#x27;ll only be asked to pay then, if you still want it.</p>
+    <p>$29 one-time, for a dated lot list built from your own dividend-reinvestment and stock-purchase-plan records. It isn&#x27;t available yet, and nothing is charged. We&#x27;ll email you when it&#x27;s ready, and you&#x27;ll only be asked to pay then, if you still want it.</p>
     <button type="button" class="btn intent" id="intent" data-tier="29">Join the list — $29 one-time</button>
     <p class="disc">Not tax advice; verify with your broker.</p>
 
@@ -113,11 +113,11 @@
   </section>
 
 
-  <footer>
-    <p>Not tax advice; verify with your broker. This page is general information, not tax, legal, or accounting advice. The list is organized from your own records. It does not claim a cost basis is correct, and it does not fix a broker&#x27;s records.</p>
-    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. If you submit your email, we store it.</p>
-  </footer>
 </main>
+<footer class="wrap">
+  <p>Not tax advice; verify with your broker. This page is general information, not tax, legal, or accounting advice. The list is organized from your own records. It does not claim a cost basis is correct, and it does not fix a broker&#x27;s records.</p>
+  <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. If you submit your email, we store it.</p>
+</footer>
 <script>
 (function () {
   var API = 'https://lb-events.nick-apps.workers.dev';

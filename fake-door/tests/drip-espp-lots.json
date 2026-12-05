@@ -22,7 +22,7 @@
     },
     {
       "title": "Sort order",
-      "body": "You pick the lot method used for the sort order. This does not decide gain or loss."
+      "body": "You pick how the list is sorted, for example by date. This does not choose a tax lot method and does not decide gain or loss."
     },
     {
       "title": "Lot list",
@@ -30,11 +30,11 @@
     }
   ],
   "price_heading": "Intended price",
-  "price_body": "$29 one-time. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.",
+  "price_body": "$29 one-time, for a dated lot list built from your own dividend-reinvestment and stock-purchase-plan records. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.",
   "plans": [
     {
       "id": "29",
-      "label": "Join the list \u2014 $29 one-time"
+      "label": "Join the list — $29 one-time"
     }
   ],
   "disclaimer": "Not tax advice; verify with your broker.",

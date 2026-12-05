@@ -1,7 +1,7 @@
 {
   "slug": "residency-day-count",
   "name": "Day-count reconstruction",
-  "eyebrow": "Rebuild last year's day record from your own data",
+  "eyebrow": "For people who need a day-by-day location record, for example for a state residency question.",
   "title": "Day-count reconstruction | Quiet Utilities",
   "description": "Planned: rebuild a day-by-day record of where you were last year from the card statements, flights, and calendar entries you already have. Not built yet. Join the interest list; nothing is charged.",
   "og_description": "Planned: a day-by-day record rebuilt from your own statements, flights, and calendar entries. Not built yet.",
@@ -32,11 +32,17 @@
   "price_heading": "Intended price for the 2026 tax year",
   "price_body": "$29 for the 2026 tax year. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.",
   "plans": [
-    {"id": "29", "label": "Join the list \u2014 $29 for the 2026 tax year"}
+    {
+      "id": "29",
+      "label": "Join the list — $29 for the 2026 tax year"
+    }
   ],
   "disclaimer": "Not tax advice. Check with your tax pro.",
-  "footer_legal": "Not tax advice. This page is general information, not tax, legal, or accounting advice. It does not determine residency and makes no claim about any audit or tax-agency outcome. We aren't affiliated with any tax agency. You rebuild a record from your own data, using a counting rule you choose.",
+  "footer_legal": "Not tax advice. This page is general information, not tax, legal, or accounting advice. It does not determine residency and makes no claim about any audit or tax-agency outcome. State rules vary. A tax pro should decide how to use this record. We aren't affiliated with any tax agency. You rebuild a record from your own data, using a counting rule you choose.",
   "pass_bar": ">=15 unique intent emails",
   "kill_bar": "<5 unique emails with >=500 first visits; if first visits are under 500, extend once to 2027-04-15, then park (traffic-limited, not a demand kill)",
-  "readout": "2027-03-01 (extend to 2027-04-15)"
+  "readout": "2027-03-01 (extend to 2027-04-15)",
+  "status": "parked",
+  "parked_on": "2026-12-05",
+  "parked_reason": "PM / Studio Lead 2026-12-05: no channel (SEO not cleared; community channels not cleared). Do not launch. Advance go withdrawn for this idea until a channel is cleared."
 }
