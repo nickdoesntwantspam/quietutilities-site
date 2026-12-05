@@ -1,10 +1,25 @@
-// lb-events: tiny $0 event + email-capture sink for the quietutilities.com Schedule E books test.
-// Stores: event name, page path, utm_* (5), via, referrer HOST only, source class, first_visit flag, tier, random per-pageload id.
+// lb-events: $0 event + email-capture sink for quietutilities.com tests.
+// Shared by landlord-books (legacy event names) and later fake-door tests
+// (generic event names, keyed by test_id / slug). Default test_id is
+// 'landlord-books' so existing rows and landlord pages stay valid.
+// Stores: test_id, event, page path, utm_* (5), via, referrer HOST only,
+// source class, first_visit flag, tier, random per-pageload id.
 // No IP, no user agent, no cookies, no persistent visitor id.
 const ORIGIN = 'https://quietutilities.com';
-const EVENTS = new Set(['lb_page_view', 'lb_intent_click', 'lb_email_submit', 'lb_unsubscribe', 'seo_page_view', 'seo_cta_click']);
-const FINAL = new Set(['/landlord-books/', '/landlord-books/remove/', '/rental-property-bookkeeping-software/', '/rental-property-tax-software/']);
-const okPath = (p) => typeof p === 'string' && (FINAL.has(p) || /^\/preview-5f2a\/(landlord-books(?:\/remove)?|rental-property-bookkeeping-software|rental-property-tax-software)\/$/.test(p));
+const EVENTS_E = new Set([
+  'lb_page_view', 'lb_intent_click', 'seo_page_view', 'seo_cta_click',
+  'page_view', 'intent_click',
+]);
+const LANDLORD_PATHS = new Set([
+  '/landlord-books/', '/landlord-books/remove/',
+  '/rental-property-bookkeeping-software/', '/rental-property-tax-software/',
+]);
+const LANDLORD_PREVIEW = /^\/preview-5f2a\/(landlord-books(?:\/remove)?|rental-property-bookkeeping-software|rental-property-tax-software)\/$/;
+const RESERVED = new Set([
+  'converter', 'ntfs', 'iphone-backup', 'fake-door',
+  'rental-property-bookkeeping-software', 'rental-property-tax-software',
+]);
+const GENERIC_PATH = /^\/(?:preview-[a-z0-9]{2,16}\/)?([a-z0-9][a-z0-9-]{0,38})\/(remove\/)?$/;
 const SEARCH = /^(www\.)?google\.[a-z.]{2,6}$|^(www\.)?bing\.com$|^(www\.)?duckduckgo\.com$|^(www\.|search\.)?yahoo\.com$|^(www\.)?ecosia\.org$|^(www\.)?startpage\.com$|^(www\.)?baidu\.com$|^(www\.)?yandex\.[a-z]{2,3}$|^(www\.)?qwant\.com$|^(www\.)?kagi\.com$|^search\.brave\.com$/;
 const clip = (v, n) => (typeof v === 'string' ? v.trim().slice(0, n) : '') || null;
 const cors = {
@@ -17,11 +32,22 @@ const cors = {
 const out = (obj, status = 200) =>
   new Response(JSON.stringify(obj), { status, headers: { ...cors, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
 
+function parsePath(p) {
+  if (typeof p !== 'string') return null;
+  if (LANDLORD_PATHS.has(p) || LANDLORD_PREVIEW.test(p)) return { path: p, testId: 'landlord-books' };
+  const m = p.match(GENERIC_PATH);
+  if (!m) return null;
+  if (RESERVED.has(m[1])) return null;
+  return { path: p, testId: m[1] === 'landlord-books' ? 'landlord-books' : m[1] };
+}
+
 function common(b) {
+  const parsed = parsePath(b.path);
   const ref = clip(b.ref, 100);
   const via = clip(b.via, 20);
   const c = {
-    path: okPath(b.path) ? b.path : null,
+    path: parsed ? parsed.path : null,
+    testId: parsed ? parsed.testId : null,
     utm_source: clip(b.utm_source, 80),
     utm_medium: clip(b.utm_medium, 80),
     utm_campaign: clip(b.utm_campaign, 120),
@@ -38,10 +64,14 @@ function common(b) {
     : c.ref && SEARCH.test(c.ref) ? 'organic'
     : c.ref ? 'referral' : 'direct';
   c.isTest = c.utm_source === 'qa' || (c.path && c.path.startsWith('/preview-')) ? 1 : 0;
+  const tier = clip(b.tier, 20);
+  c.tier = tier && /^[a-z0-9][a-z0-9_-]{0,19}$/i.test(tier) ? tier : null;
   return c;
 }
 
-const EV_SQL = 'INSERT INTO events (event, path, utm_source, utm_medium, utm_campaign, utm_content, utm_term, via, referrer_host, source_class, first_visit, tier, pv_id, is_test, is_dup) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
+const isLandlord = (testId) => testId === 'landlord-books';
+
+const EV_SQL = 'INSERT INTO events (event, path, utm_source, utm_medium, utm_campaign, utm_content, utm_term, via, referrer_host, source_class, first_visit, tier, pv_id, is_test, is_dup, test_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
 export default {
   async fetch(request, env) {
@@ -60,10 +90,9 @@ export default {
     if (!c.path) return out({ ok: false }, 400);
 
     if (url.pathname === '/e') {
-      if (!EVENTS.has(b.event) || b.event === 'lb_email_submit' || b.event === 'lb_unsubscribe') return out({ ok: false }, 400);
-      const tier = b.tier === '49' ? '49' : null;
-      const first = b.event.endsWith('_page_view') ? c.first : null;
-      await env.DB.prepare(EV_SQL).bind(b.event, c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, first, tier, c.pv, c.isTest, 0).run();
+      if (!EVENTS_E.has(b.event)) return out({ ok: false }, 400);
+      const first = String(b.event).endsWith('_page_view') || b.event === 'page_view' ? c.first : null;
+      await env.DB.prepare(EV_SQL).bind(b.event, c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, first, c.tier, c.pv, c.isTest, 0, c.testId).run();
       return out({ ok: true });
     }
 
@@ -74,14 +103,16 @@ export default {
       const lower = email.toLowerCase();
       const isTest = c.isTest || lower.endsWith('@example.com') ? 1 : 0;
       if (!isTest) { // crude spam brake without storing IPs: at most 300 real submits per hour overall
-        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE event='lb_email_submit' AND is_test=0 AND is_dup=0 AND ts > datetime('now','-1 hour')").first();
+        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE event IN ('lb_email_submit','email_submit') AND is_test=0 AND is_dup=0 AND ts > datetime('now','-1 hour')").first();
         if (r && r.n > 300) return out({ ok: false, error: 'busy' }, 429);
       }
-      // Dedupe: leads.email is UNIQUE. A repeat email inserts no new lead and its submit event is flagged is_dup=1 (excluded from every readout query).
-      const ins = await env.DB.prepare('INSERT OR IGNORE INTO leads (email, tier, utm_source, utm_medium, utm_campaign, utm_content, utm_term, via, referrer_host, source_class, is_test) VALUES (?,?,?,?,?,?,?,?,?,?,?)')
-        .bind(lower, '49', c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, isTest).run();
+      const evName = isLandlord(c.testId) ? 'lb_email_submit' : 'email_submit';
+      const tier = c.tier || (isLandlord(c.testId) ? '49' : null);
+      // Dedupe: leads is UNIQUE(email, test_id). A repeat email for the same test inserts no new lead and its submit event is flagged is_dup=1.
+      const ins = await env.DB.prepare('INSERT OR IGNORE INTO leads (email, tier, utm_source, utm_medium, utm_campaign, utm_content, utm_term, via, referrer_host, source_class, is_test, test_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
+        .bind(lower, tier, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, isTest, c.testId).run();
       const dup = ins.meta && ins.meta.changes === 0 ? 1 : 0;
-      await env.DB.prepare(EV_SQL).bind('lb_email_submit', c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, null, '49', c.pv, isTest, dup).run();
+      await env.DB.prepare(EV_SQL).bind(evName, c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, null, tier, c.pv, isTest, dup, c.testId).run();
       return out({ ok: true });
     }
     if (url.pathname === '/u') {
@@ -91,17 +122,17 @@ export default {
       const lower = email.toLowerCase();
       const isTest = c.isTest || lower.endsWith('@example.com') ? 1 : 0;
       if (!isTest) {
-        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE event='lb_unsubscribe' AND is_test=0 AND ts > datetime('now','-1 hour')").first();
+        const r = await env.DB.prepare("SELECT count(*) AS n FROM events WHERE event IN ('lb_unsubscribe','unsubscribe') AND is_test=0 AND ts > datetime('now','-1 hour')").first();
         if (r && r.n > 300) return out({ ok: false, error: 'busy' }, 429);
       }
-      // Delete 0 or 1 lead rows. The event never stores the email. Same {ok:true} either way.
+      const evName = isLandlord(c.testId) ? 'lb_unsubscribe' : 'unsubscribe';
+      // Delete 0 or 1 lead rows for this test only. The event never stores the email. Same {ok:true} either way.
       await env.DB.batch([
-        env.DB.prepare('DELETE FROM leads WHERE email = ?').bind(lower),
-        env.DB.prepare(EV_SQL).bind('lb_unsubscribe', c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, null, null, c.pv, isTest, 0),
+        env.DB.prepare('DELETE FROM leads WHERE email = ? AND test_id = ?').bind(lower, c.testId),
+        env.DB.prepare(EV_SQL).bind(evName, c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, null, null, c.pv, isTest, 0, c.testId),
       ]);
       return out({ ok: true });
     }
     return out({ ok: false }, 404);
   },
 };
-

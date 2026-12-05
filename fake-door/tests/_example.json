@@ -1,0 +1,44 @@
+{
+  "slug": "template-check",
+  "name": "Quiet Year Ledger",
+  "eyebrow": "A template check, not a real product",
+  "title": "Quiet Year Ledger | Quiet Utilities",
+  "description": "Planned: a simple yearly spending list you can check before you hand it to your tax pro. Not built yet. Join the interest list; nothing is charged.",
+  "og_description": "Planned: a simple yearly spending list you can check before you hand it to your tax pro. Not built yet.",
+  "promise": "We're building a yearly spending list that starts from the statements you already have. You tag each line with a category you choose, then see whether the totals add up before you hand the list to your tax pro.",
+  "status_mid": "This page is an interest list for a template check.",
+  "features": [
+    {
+      "title": "Statement list",
+      "body": "Bring in your bank and card statements as CSV or PDF files and keep them in one list for the year."
+    },
+    {
+      "title": "Category tags",
+      "body": "You tag each line with a category you choose, so each column adds up."
+    },
+    {
+      "title": "Tie-out check",
+      "body": "Category totals are compared with the list, and any difference is shown. It's a check you can see, not a guarantee that the totals are accurate."
+    }
+  ],
+  "price_heading": "Intended price",
+  "price_body": "$29 for one year. It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it.",
+  "plans": [
+    {"id": "29", "label": "Join the list — $29 for the year"}
+  ],
+  "disclaimer": "Not tax advice. Check with your tax pro.",
+  "footer_legal": "This page is general information, not tax, legal, or accounting advice. We don't prepare or file tax returns.",
+  "comparison": {
+    "heading": "Sample comparison (template check only, not a real product)",
+    "as_of": "2026-12-05",
+    "source": "Sample Books Co is a made-up row used to check the template table. It is not a real product or a real price.",
+    "columns": ["What", "Sample Books Co", "This plan"],
+    "rows": [
+      ["Yearly price listed", "$48, as of 2026-12-05", "$29 intended"],
+      ["What you start with", "A monthly subscription", "One price for the year"]
+    ]
+  },
+  "pass_bar": "Template check only; not a real test. A real test would set a pass bar here.",
+  "kill_bar": "Template check only; not a real test. A real test would set a kill bar here.",
+  "readout": "2026-12-05"
+}
