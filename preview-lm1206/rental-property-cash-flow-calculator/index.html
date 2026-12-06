@@ -34,8 +34,8 @@
       .sticky-bar[hidden] { display: none !important; }
       .sticky-bar .fig { font-weight: 700; }
       .sticky-bar a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 700; }
-      html { scroll-padding-bottom: 5.5rem; }
-      body.has-sticky { padding-bottom: 5.5rem; }
+      html { scroll-padding-bottom: 7rem; }
+      body.has-sticky { padding-bottom: 7rem; }
     }
     @media (min-width: 800px) {
       .wrap.wide.lm-a { width: min(70rem, calc(100% - 2rem)); }
@@ -169,52 +169,52 @@
     <form id="calc" novalidate>
       <div class="grid2">
         <div class="field"><label for="rent">Monthly rent ($ / month)</label>
-          <input type="text" id="rent" class="num" inputmode="decimal" autocomplete="off" placeholder="2,500" aria-describedby="rent-h">
+          <input type="text" id="rent" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 2,500" aria-describedby="rent-h">
           <p class="hint" id="rent-h">Gross scheduled rent for the property, before vacancy.</p>
           <p class="field-err" id="rent-err" hidden></p></div>
 
         <div class="field"><label for="vacancy">Vacancy (% of monthly rent)</label>
-          <input type="text" id="vacancy" class="num" inputmode="decimal" autocomplete="off" placeholder="5" aria-describedby="vacancy-h">
+          <input type="text" id="vacancy" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 5" aria-describedby="vacancy-h">
           <p class="hint" id="vacancy-h">Allowed empty weeks and unpaid rent, as a percent of monthly rent.</p>
           <p class="field-err" id="vacancy-err" hidden></p></div>
 
       </div>
         <div class="field"><label for="mortgage">Mortgage principal and interest ($ / month)</label>
-          <input type="text" id="mortgage" class="num" inputmode="decimal" autocomplete="off" placeholder="1,200" aria-describedby="mortgage-h">
+          <input type="text" id="mortgage" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,200" aria-describedby="mortgage-h">
           <p class="hint" id="mortgage-h">Principal and interest only. Do not include escrow (taxes or insurance) here; enter those on their own lines. Use 0 if you have no loan.</p>
           <p class="field-err" id="mortgage-err" hidden></p></div>
 
       <div class="grid2">
         <div class="field"><label for="tax">Property tax ($ / month)</label>
-          <input type="text" id="tax" class="num" inputmode="decimal" autocomplete="off" placeholder="400" aria-describedby="tax-h">
+          <input type="text" id="tax" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 400" aria-describedby="tax-h">
           <p class="hint" id="tax-h">If you only have the yearly bill, divide by 12.</p>
           <p class="field-err" id="tax-err" hidden></p></div>
 
         <div class="field"><label for="insurance">Insurance ($ / month)</label>
-          <input type="text" id="insurance" class="num" inputmode="decimal" autocomplete="off" placeholder="150" aria-describedby="insurance-h">
+          <input type="text" id="insurance" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 150" aria-describedby="insurance-h">
           <p class="hint" id="insurance-h">If you only have the yearly premium, divide by 12.</p>
           <p class="field-err" id="insurance-err" hidden></p></div>
 
       </div>
         <div class="field"><label for="hoa">HOA or condo fees ($ / month)</label>
-          <input type="text" id="hoa" class="num" inputmode="decimal" autocomplete="off" placeholder="50" aria-describedby="hoa-h">
+          <input type="text" id="hoa" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 50" aria-describedby="hoa-h">
           <p class="hint" id="hoa-h">Use 0 if there is no HOA.</p>
           <p class="field-err" id="hoa-err" hidden></p></div>
 
       <div class="grid2">
         <div class="field"><label for="maintenance">Maintenance (% of effective gross income)</label>
-          <input type="text" id="maintenance" class="num" inputmode="decimal" autocomplete="off" placeholder="5" aria-describedby="maintenance-h">
+          <input type="text" id="maintenance" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 5" aria-describedby="maintenance-h">
           <p class="hint" id="maintenance-h">Applied to rent after vacancy, not to the mortgage.</p>
           <p class="field-err" id="maintenance-err" hidden></p></div>
 
         <div class="field"><label for="management">Management (% of effective gross income)</label>
-          <input type="text" id="management" class="num" inputmode="decimal" autocomplete="off" placeholder="8" aria-describedby="management-h">
+          <input type="text" id="management" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 8" aria-describedby="management-h">
           <p class="hint" id="management-h">Applied to rent after vacancy. Use 0 if you manage it yourself.</p>
           <p class="field-err" id="management-err" hidden></p></div>
 
       </div>
         <div class="field"><label for="capex">Capex, capital expenditures (% of effective gross income)</label>
-          <input type="text" id="capex" class="num" inputmode="decimal" autocomplete="off" placeholder="5" aria-describedby="capex-h">
+          <input type="text" id="capex" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 5" aria-describedby="capex-h">
           <p class="hint" id="capex-h">A planning allowance for replacements, applied to rent after vacancy. This is not a tax depreciation figure. Use 0 to leave it out.</p>
           <p class="field-err" id="capex-err" hidden></p></div>
 
@@ -222,18 +222,18 @@
         <summary>Optional: purchase price and cash invested</summary>
         <div class="grid2" style="margin-top:.6rem">
         <div class="field"><label for="price">Purchase price ($ one-time, optional)</label>
-          <input type="text" id="price" class="num" inputmode="decimal" autocomplete="off" placeholder="400,000" aria-describedby="price-h">
+          <input type="text" id="price" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 400,000" aria-describedby="price-h">
           <p class="hint" id="price-h">Needed for cap rate. Leave blank to hide cap rate.</p>
           <p class="field-err" id="price-err" hidden></p></div>
 
         <div class="field"><label for="down">Down payment ($ one-time, optional)</label>
-          <input type="text" id="down" class="num" inputmode="decimal" autocomplete="off" placeholder="80,000" aria-describedby="down-h">
+          <input type="text" id="down" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 80,000" aria-describedby="down-h">
           <p class="hint" id="down-h">Needed, with closing costs, for cash-on-cash.</p>
           <p class="field-err" id="down-err" hidden></p></div>
 
         </div>
         <div class="field"><label for="closing">Closing costs ($ one-time, optional)</label>
-          <input type="text" id="closing" class="num" inputmode="decimal" autocomplete="off" placeholder="8,000" aria-describedby="closing-h">
+          <input type="text" id="closing" class="num" inputmode="decimal" autocomplete="off" placeholder="e.g. 8,000" aria-describedby="closing-h">
           <p class="hint" id="closing-h">Cash you pay at purchase, other than the down payment. Use 0 if none.</p>
           <p class="field-err" id="closing-err" hidden></p></div>
 
@@ -251,7 +251,7 @@
     <div id="results" class="result" role="status" aria-live="polite" tabindex="-1">
       <div id="sum"></div>
       <h3>Line by line</h3>
-      <div class="tablewrap" id="breakdown-wrap">
+      <div class="tablewrap" id="breakdown-wrap" hidden>
         <table class="stack data" id="lines">
           <thead><tr><th scope="col">Line</th><th class="r" scope="col">Per month</th><th class="r" scope="col">Per year</th></tr></thead>
           <tbody></tbody>
@@ -411,7 +411,7 @@ function readInputs() {
       if (n < 0 || n > 100) { out.ok = false; out.errors[id] = 'Enter a percentage from 0 to 100.'; return; }
     } else {
       if (id === 'price') {
-        if (n <= 0) { out.ok = false; out.errors[id] = 'Enter 0 or a positive amount.'; return; }
+        if (n <= 0) { out.ok = false; out.errors[id] = 'Enter a purchase price greater than 0.'; return; }
       } else if (n < 0) { out.ok = false; out.errors[id] = 'Enter 0 or a positive amount.'; return; }
       if (n > HUGE) { out.huge = true; }
     }
@@ -585,11 +585,8 @@ document.getElementById('clear').addEventListener('click', function () { setValu
   if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
 })();
 
-document.querySelectorAll('.offer-cta, a[href^="/rental-property-"]').forEach(function (c) {
-  var href = c.getAttribute('href');
-  c.setAttribute('href', QU.hop(href, VIA));
-});
 document.querySelectorAll('.offer-cta').forEach(function (c) {
+  c.setAttribute('href', QU.hop(c.getAttribute('href'), VIA));
   c.addEventListener('click', function () { QU.track('cta_click', c.getAttribute('data-placement')); });
 });
 

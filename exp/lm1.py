@@ -37,8 +37,8 @@ EXTRA_CSS = r'''
       .sticky-bar[hidden] { display: none !important; }
       .sticky-bar .fig { font-weight: 700; }
       .sticky-bar a { min-height: 2.75rem; display: inline-flex; align-items: center; font-weight: 700; }
-      html { scroll-padding-bottom: 5.5rem; }
-      body.has-sticky { padding-bottom: 5.5rem; }
+      html { scroll-padding-bottom: 7rem; }
+      body.has-sticky { padding-bottom: 7rem; }
     }
     @media (min-width: 800px) {
       .wrap.wide.lm-a { width: min(70rem, calc(100% - 2rem)); }
@@ -99,27 +99,27 @@ def build(base='', robots='index, follow'):
     <h2>Example figures — replace with your own.</h2>
     <form id="calc" novalidate>
       <div class="grid2">
-{field('rent', 'Monthly rent ($ / month)', '2,500', 'Gross scheduled rent for the property, before vacancy.')}
-{field('vacancy', 'Vacancy (% of monthly rent)', '5', 'Allowed empty weeks and unpaid rent, as a percent of monthly rent.')}
+{field('rent', 'Monthly rent ($ / month)', 'e.g. 2,500', 'Gross scheduled rent for the property, before vacancy.')}
+{field('vacancy', 'Vacancy (% of monthly rent)', 'e.g. 5', 'Allowed empty weeks and unpaid rent, as a percent of monthly rent.')}
       </div>
-{field('mortgage', 'Mortgage principal and interest ($ / month)', '1,200', 'Principal and interest only. Do not include escrow (taxes or insurance) here; enter those on their own lines. Use 0 if you have no loan.')}
+{field('mortgage', 'Mortgage principal and interest ($ / month)', 'e.g. 1,200', 'Principal and interest only. Do not include escrow (taxes or insurance) here; enter those on their own lines. Use 0 if you have no loan.')}
       <div class="grid2">
-{field('tax', 'Property tax ($ / month)', '400', 'If you only have the yearly bill, divide by 12.')}
-{field('insurance', 'Insurance ($ / month)', '150', 'If you only have the yearly premium, divide by 12.')}
+{field('tax', 'Property tax ($ / month)', 'e.g. 400', 'If you only have the yearly bill, divide by 12.')}
+{field('insurance', 'Insurance ($ / month)', 'e.g. 150', 'If you only have the yearly premium, divide by 12.')}
       </div>
-{field('hoa', 'HOA or condo fees ($ / month)', '50', 'Use 0 if there is no HOA.')}
+{field('hoa', 'HOA or condo fees ($ / month)', 'e.g. 50', 'Use 0 if there is no HOA.')}
       <div class="grid2">
-{field('maintenance', 'Maintenance (% of effective gross income)', '5', 'Applied to rent after vacancy, not to the mortgage.')}
-{field('management', 'Management (% of effective gross income)', '8', 'Applied to rent after vacancy. Use 0 if you manage it yourself.')}
+{field('maintenance', 'Maintenance (% of effective gross income)', 'e.g. 5', 'Applied to rent after vacancy, not to the mortgage.')}
+{field('management', 'Management (% of effective gross income)', 'e.g. 8', 'Applied to rent after vacancy. Use 0 if you manage it yourself.')}
       </div>
-{field('capex', 'Capex, capital expenditures (% of effective gross income)', '5', 'A planning allowance for replacements, applied to rent after vacancy. This is not a tax depreciation figure. Use 0 to leave it out.')}
+{field('capex', 'Capex, capital expenditures (% of effective gross income)', 'e.g. 5', 'A planning allowance for replacements, applied to rent after vacancy. This is not a tax depreciation figure. Use 0 to leave it out.')}
       <details id="purchase-details">
         <summary>Optional: purchase price and cash invested</summary>
         <div class="grid2" style="margin-top:.6rem">
-{field('price', 'Purchase price ($ one-time, optional)', '400,000', 'Needed for cap rate. Leave blank to hide cap rate.')}
-{field('down', 'Down payment ($ one-time, optional)', '80,000', 'Needed, with closing costs, for cash-on-cash.')}
+{field('price', 'Purchase price ($ one-time, optional)', 'e.g. 400,000', 'Needed for cap rate. Leave blank to hide cap rate.')}
+{field('down', 'Down payment ($ one-time, optional)', 'e.g. 80,000', 'Needed, with closing costs, for cash-on-cash.')}
         </div>
-{field('closing', 'Closing costs ($ one-time, optional)', '8,000', 'Cash you pay at purchase, other than the down payment. Use 0 if none.')}
+{field('closing', 'Closing costs ($ one-time, optional)', 'e.g. 8,000', 'Cash you pay at purchase, other than the down payment. Use 0 if none.')}
       </details>
       <div class="textbtns">
         <button type="button" id="reset">Reset to example</button>
@@ -134,7 +134,7 @@ def build(base='', robots='index, follow'):
     <div id="results" class="result" role="status" aria-live="polite" tabindex="-1">
       <div id="sum"></div>
       <h3>Line by line</h3>
-      <div class="tablewrap" id="breakdown-wrap">
+      <div class="tablewrap" id="breakdown-wrap" hidden>
         <table class="stack data" id="lines">
           <thead><tr><th scope="col">Line</th><th class="r" scope="col">Per month</th><th class="r" scope="col">Per year</th></tr></thead>
           <tbody></tbody>
@@ -263,7 +263,7 @@ function readInputs() {
       if (n < 0 || n > 100) { out.ok = false; out.errors[id] = 'Enter a percentage from 0 to 100.'; return; }
     } else {
       if (id === 'price') {
-        if (n <= 0) { out.ok = false; out.errors[id] = 'Enter 0 or a positive amount.'; return; }
+        if (n <= 0) { out.ok = false; out.errors[id] = 'Enter a purchase price greater than 0.'; return; }
       } else if (n < 0) { out.ok = false; out.errors[id] = 'Enter 0 or a positive amount.'; return; }
       if (n > HUGE) { out.huge = true; }
     }
@@ -437,11 +437,8 @@ document.getElementById('clear').addEventListener('click', function () { setValu
   if (mq.addEventListener) mq.addEventListener('change', sync); else mq.addListener(sync);
 })();
 
-document.querySelectorAll('.offer-cta, a[href^="/rental-property-"]').forEach(function (c) {
-  var href = c.getAttribute('href');
-  c.setAttribute('href', QU.hop(href, VIA));
-});
 document.querySelectorAll('.offer-cta').forEach(function (c) {
+  c.setAttribute('href', QU.hop(c.getAttribute('href'), VIA));
   c.addEventListener('click', function () { QU.track('cta_click', c.getAttribute('data-placement')); });
 });
 
