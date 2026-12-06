@@ -1,7 +1,15 @@
 {
+  "drip-espp-cost-basis": {
+    "hash": "4b78ad33865131a6959411f29213ef77f374b0fd88f5f950eee2df0e8c90387e",
+    "lastmod": "2026-12-06"
+  },
   "landlord-software-comparison": {
     "hash": "5babcd9ed18a10369ddf035f601d2fce66dba19985b0e24f05cacae573d13c3c",
     "lastmod": "2026-12-05"
+  },
+  "rental-property-cash-flow-calculator": {
+    "hash": "110bfb5c64187a7b16ded5dbadd768334617c6a0f2faefbe39e85190e743e0cd",
+    "lastmod": "2026-12-06"
   },
   "rental-property-depreciation-calculator": {
     "hash": "6836206b672b8c4586ec017df69bfeb759db0d0f68b54be3e5ac5511fe1279d2",
