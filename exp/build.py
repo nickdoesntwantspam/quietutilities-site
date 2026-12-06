@@ -8,16 +8,16 @@ usage:
 preview: /<prefix>/<slug>/ and /<prefix>/<slug>/remove/, noindex, nofollow. Writes no sitemap, robots, or key file.
 live:    indexable pages (index, follow) and their remove pages (noindex, follow); adds the indexable pages to sitemap.xml
          (existing entries are kept; lastmod changes only when the page's content hash changes, see exp/lastmod.json).
-Pages: le1 le8 le4   (le3 le4 are added as they are built)
+Pages: le1 le8 le4 le3 lm1 lm2   (lm1/lm2 = lead-magnet pages, indexable by Studio Lead's call 2026-12-06; name pages explicitly)
 """
 import sys, os, re, json, hashlib, datetime, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import le1, le8, le4, le3
+import le1, le8, le4, le3, lm1, lm2
 from lib import ORIGIN
 import subprocess
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-PAGES = {'le1': le1, 'le8': le8, 'le4': le4, 'le3': le3}
+PAGES = {'le1': le1, 'le8': le8, 'le4': le4, 'le3': le3, 'lm1': lm1, 'lm2': lm2}
 PREFIX_RE = re.compile(r'^preview-[a-z0-9]{2,16}$')
 
 ap = argparse.ArgumentParser()

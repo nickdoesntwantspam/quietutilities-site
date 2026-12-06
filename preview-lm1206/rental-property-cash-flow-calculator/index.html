@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rental Property Cash Flow Calculator: Monthly and Annual Cash Flow</title>
+  <meta name="description" content="Rental property cash flow calculator: enter rent, vacancy, mortgage, taxes, insurance, HOA, repairs and management to see monthly and annual cash flow and cash-on-cash return. Runs in your browser, no sign-up.">
+  <link rel="canonical" href="https://quietutilities.com/preview-lm1206/rental-property-cash-flow-calculator/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Rental Property Cash Flow Calculator: Monthly and Annual Cash Flow">
+  <meta property="og:description" content="Rental property cash flow calculator: enter rent, vacancy, mortgage, taxes, insurance, HOA, repairs and management to see monthly and annual cash flow and cash-on-cash return. Runs in your browser, no sign-up.">
+  <meta property="og:url" content="https://quietutilities.com/preview-lm1206/rental-property-cash-flow-calculator/">
+  <meta property="og:type" content="article">
+  <style>
+    :root { --bg:#f4f1ea; --card:#fffcf7; --ink:#1c1916; --muted:#524d45; --line:#e3ddd3; --accent:#1f4d3a; --accent-hover:#16382a; --focus:#0b6e4f; --shadow:0 1px 2px rgba(28,25,22,.06),0 12px 32px rgba(28,25,22,.06); }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html,body { margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; font-size:1.0625rem; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+    .wrap { width:min(42rem,calc(100% - 2rem)); margin:0 auto; padding:2.25rem 0 3.5rem; }
+    .eyebrow { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 .85rem; }
+    h1 { font-size:clamp(1.85rem,6vw,2.55rem); line-height:1.15; letter-spacing:-.03em; font-weight:700; margin:0 0 .9rem; }
+    .lede { font-size:1.125rem; color:var(--muted); margin:0; }
+    .status { margin:1.25rem 0 0; padding:.7rem .9rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; font-size:1rem; color:#4a3b00; }
+    .cards { list-style:none; margin:2rem 0 0; padding:0; display:grid; gap:1rem; }
+    .cards li { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:1rem 1.1rem 1.05rem; box-shadow:var(--shadow); }
+    .cards h2 { font-size:1.05rem; letter-spacing:-.02em; margin:0 0 .3rem; }
+    .cards p { margin:0; color:var(--muted); font-size:1rem; }
+    .tag { display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#4a3b00; background:#fff1c2; border-radius:.3rem; padding:.05rem .4rem; margin-left:.4rem; vertical-align:middle; }
+    .price { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.35rem 1.25rem; box-shadow:var(--shadow); margin-top:2.15rem; }
+    .price h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; }
+    .price p { margin:0 0 .9rem; color:var(--muted); font-size:1rem; }
+    .btn { display:block; width:100%; min-height:2.75rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
+    .btn + .btn { margin-top:.65rem; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn[disabled] { opacity:.7; cursor:default; }
+    .btn:focus,input:focus,a:focus { outline:2px solid var(--focus); outline-offset:2px; }
+    .disc { margin:.8rem 0 0; font-size:1rem; color:var(--ink); }
+    .price .disc { color: var(--ink); }
+    #capture { margin-top:1.1rem; padding-top:1.1rem; border-top:1px solid var(--line); }
+    #capture[hidden], #done[hidden], .err[hidden] { display:none; }
+    .notyet { margin:0 0 1rem; padding:.7rem .9rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; color:#4a3b00; font-size:1rem; }
+    label { display:block; font-size:1rem; font-weight:700; margin-bottom:.35rem; }
+    input[type="email"] { width:100%; min-height:2.75rem; font:inherit; color:var(--ink); background:#fff; border:1px solid #8a8378; border-radius:.6rem; padding:.7rem .85rem; margin-bottom:.75rem; }
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .err { margin:.2rem 0 .75rem; font-size:1rem; color:#a3261b; }
+    .small { font-size:1rem; color:var(--muted); margin:.8rem 0 0; }
+    #done { margin-top:1.1rem; padding:1rem; background:#e8f3ec; border:1px solid #9cc7ac; border-radius:.6rem; }
+    #done p { margin:0 0 .5rem; color:var(--ink); }
+    #done p:last-child { margin:0; }
+    a { color:var(--accent); }
+    .more { display:inline-block; padding:.7rem 0; min-height:2.75rem; }
+    .compare { margin-top:2.15rem; }
+    .compare h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; }
+    .asof { margin:0 0 .6rem; font-size:.9rem; color:var(--muted); }
+    .sourced { margin:1.5rem 0 0; padding:.8rem .95rem; background:var(--card); border:1px solid var(--line); border-radius:.7rem; font-size:.95rem; color:var(--muted); }
+    .sourced p { margin:0 0 .55rem; }
+    .sourced p:last-child { margin:0; }
+    .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:.7rem; background:var(--card); margin:.6rem 0; -webkit-overflow-scrolling:touch; }
+    table.stack { border-collapse:collapse; width:100%; font-size:.9rem; overflow-wrap:break-word; }
+    table.stack th, table.stack td { border-top:1px solid var(--line); padding:.55rem .7rem; text-align:left; vertical-align:top; }
+    table.stack thead th { border-top:0; font-size:.8rem; }
+    @media (max-width: 600px) {
+      table.stack thead { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+      table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display:block; width:100%; }
+      table.stack tr { border:1px solid var(--line); border-radius:.7rem; margin:0 0 .85rem; padding:.75rem .85rem; background:var(--card); }
+      table.stack td { border:0; padding:.3rem 0; }
+      table.stack td:first-child { font-size:1.05rem; padding-top:0; }
+      table.stack td[data-label]::before { content:attr(data-label); display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:.1rem; }
+      .tablewrap { overflow:visible; border:0; background:transparent; }
+    }
+    footer { margin-top:2.5rem; padding-top:1.15rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+    footer p { margin:0 0 .6rem; }
+  
+    /* experiment pages */
+    .wrap.wide { width:min(46rem,calc(100% - 2rem)); }
+    h2 { font-size:1.3rem; letter-spacing:-.02em; margin:2.2rem 0 .5rem; line-height:1.25; }
+    h3 { font-size:1.05rem; margin:1.4rem 0 .3rem; }
+    p { margin:0 0 .85rem; }
+    .answer { background:var(--card); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:.6rem; padding:.85rem 1rem; margin:1.1rem 0; font-size:1.08rem; }
+    .answer p { margin:0; }
+    .verified { font-size:.95rem; color:var(--muted); margin:.4rem 0 1rem; }
+    .box { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.25rem 1.2rem; box-shadow:var(--shadow); margin:1.4rem 0; }
+    .box h2 { margin-top:0; }
+    .field { margin:0 0 .8rem; }
+    select,input[type="number"],input[type="text"].num { width:100%; min-height:2.75rem; font:inherit; color:var(--ink); background:#fff; border:1px solid #8a8378; border-radius:.6rem; padding:.55rem .75rem; }
+    select:focus,input:focus,button:focus { outline:2px solid var(--focus); outline-offset:2px; }
+    .grid2 { display:grid; gap:.8rem; grid-template-columns:1fr 1fr; }
+    @media (max-width:520px) { .grid2 { grid-template-columns:1fr; } }
+    .hint { font-size:.92rem; color:var(--muted); margin:.25rem 0 .9rem; }
+    .field .hint { margin-bottom:0; }
+    .result { margin-top:1rem; padding:1rem; background:#e8f3ec; border:1px solid #9cc7ac; border-radius:.6rem; }
+    .result p { margin:0 0 .5rem; }
+    .result p:last-child { margin:0; }
+    .bad { background:#fdeceb; border-color:#e3a5a0; }
+    .big { font-size:1.35rem; font-weight:700; letter-spacing:-.02em; }
+    .linkbtn { display:flex; align-items:center; justify-content:center; min-height:2.75rem; margin:.4rem 0; background:var(--accent); color:#fff !important; text-decoration:none; font-weight:700; padding:.7rem 1.1rem; border-radius:.6rem; text-align:center; }
+    .linkbtn:hover { background:var(--accent-hover); }
+    .linkbtn.alt { background:#fff; color:var(--accent) !important; border:2px solid var(--accent); }
+    ul.tight { margin:.3rem 0 1rem; padding-left:1.2rem; } ul.tight li { margin:.15rem 0; }
+    .src a, .faq a, article p a, article li a, td a { line-height:1.75; }
+    .faq details { background:var(--card); border:1px solid var(--line); border-radius:.6rem; padding:0 .9rem; margin:.5rem 0; }
+    .faq summary { cursor:pointer; font-weight:700; min-height:2.75rem; display:flex; align-items:center; padding:.3rem 0; }
+    .faq details[open] summary { border-bottom:1px solid var(--line); margin-bottom:.5rem; }
+    .faq p { margin:.4rem 0 .8rem; }
+    table.data { border-collapse:collapse; width:100%; font-size:.92rem; }
+    table.data th, table.data td { text-align:left; padding:.45rem .55rem; border-bottom:1px solid var(--line); vertical-align:top; }
+    table.data th { background:#efe9dd; font-size:.82rem; }
+    table.data td.r, table.data th.r { text-align:right; font-variant-numeric:tabular-nums; }
+    .tablewrap.scroll { max-height:26rem; overflow:auto; }
+    .legalnote { font-size:.95rem; color:var(--muted); }
+    ul.src a { display:inline-block; padding:.55rem 0; min-height:2.75rem; line-height:1.4; }
+    ul.src li { margin:0; }
+    tr.cur td { font-weight:700; background:#fff7e0; }
+
+    .cta-early { margin: .75rem 0 1rem; }
+    .cta-early .btn, .cta-early .linkbtn { margin: 0; }
+  </style>
+</head>
+<body>
+<main class="wrap wide">
+  <p class="eyebrow">For landlords</p>
+  <h1>Rental property cash flow calculator</h1>
+  <div class="answer"><p>This rental property cash flow calculator takes rent, vacancy, your mortgage payment, taxes, insurance, HOA, repairs and capex, and management, and shows monthly and annual cash flow. Add a purchase price for cap rate and the cash you put in for cash-on-cash return. It runs in your browser and asks for no sign-up.</p></div>
+  <p class="verified">Your numbers stay in your browser. Last updated: December 6, 2026.</p>
+
+  <section class="box" id="calc-box">
+    <h2>Your rental's cash flow</h2>
+    <form id="calc" novalidate>
+      <div class="grid2">
+        <div class="field"><label for="rent">Monthly rent ($)</label>
+          <input type="number" id="rent" inputmode="decimal" min="0" step="any" placeholder="2000"></div>
+        <div class="field"><label for="vac">Vacancy (% of rent)</label>
+          <input type="number" id="vac" inputmode="decimal" min="0" max="100" step="any" placeholder="enter your own, e.g. 5"></div>
+      </div>
+      <div class="field"><label for="pi">Mortgage principal and interest ($ per month)</label>
+        <input type="number" id="pi" inputmode="decimal" min="0" step="any" placeholder="1100" aria-describedby="pi-h">
+        <p class="hint" id="pi-h">Principal and interest only. Leave out escrow for taxes and insurance, since those have their own fields. Leave blank if there is no mortgage.</p></div>
+      <div class="grid2">
+        <div class="field"><label for="tax">Property taxes ($ per year)</label>
+          <input type="number" id="tax" inputmode="decimal" min="0" step="any" placeholder="2400"></div>
+        <div class="field"><label for="ins">Insurance ($ per year)</label>
+          <input type="number" id="ins" inputmode="decimal" min="0" step="any" placeholder="1200"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="hoa">HOA dues ($ per month)</label>
+          <input type="number" id="hoa" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+        <div class="field"><label for="other">Other costs ($ per month)</label>
+          <input type="number" id="other" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="rep">Repairs and capex (% of rent)</label>
+          <input type="number" id="rep" inputmode="decimal" min="0" max="100" step="any" placeholder="enter your own, e.g. 8" aria-describedby="rep-h"></div>
+        <div class="field"><label for="mgmt">Management (% of rent collected)</label>
+          <input type="number" id="mgmt" inputmode="decimal" min="0" max="100" step="any" placeholder="0 if you self-manage"></div>
+      </div>
+      <p class="hint" id="rep-h">The example percentages only show the format. Use your own figures; allowances people use for vacancy, repairs and management vary a lot by property.</p>
+      <div class="grid2">
+        <div class="field"><label for="price">Purchase price ($, optional)</label>
+          <input type="number" id="price" inputmode="decimal" min="0" step="any" placeholder="300000" aria-describedby="price-h">
+          <p class="hint" id="price-h">Adds the cap rate.</p></div>
+        <div class="field"><label for="cash">Cash invested ($, optional)</label>
+          <input type="number" id="cash" inputmode="decimal" min="0" step="any" placeholder="75000" aria-describedby="cash-h">
+          <p class="hint" id="cash-h">Down payment, closing costs, and up-front repairs. Adds cash-on-cash return.</p></div>
+      </div>
+      <p class="err" id="calc-err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="calc-btn">Show cash flow</button>
+    </form>
+    <div id="out" hidden role="status" aria-live="polite" tabindex="-1">
+      <div class="result" id="sum"></div>
+      <h3>Line by line</h3>
+      <div class="tablewrap"><table class="data" id="lines"><thead><tr><th scope="col">Line</th><th class="r" scope="col">Per month</th><th class="r" scope="col">Per year</th></tr></thead><tbody></tbody></table></div>
+      <p class="hint">Dollar amounts are rounded to the nearest dollar and percentages to one decimal place. Estimates from the numbers you entered.</p>
+      <a class="linkbtn alt offer-cta" id="cta-result" href="/landlord-books/?utm_source=qa&amp;utm_campaign=lm-rental">Planned: Schedule E books for small landlords (not built yet)</a>
+    </div>
+  </section>
+
+  <h2>How this rental cash flow calculator works</h2>
+  <ul class="tight">
+    <li>Rent collected = monthly rent × (1 − vacancy %).</li>
+    <li>Management = management % × rent collected. Repairs and capex = repairs % × monthly rent.</li>
+    <li>Property taxes and insurance are entered per year and divided by 12 for the monthly column.</li>
+    <li>Operating costs = management + repairs and capex + taxes + insurance + HOA + other.</li>
+    <li>Net operating income (NOI) = rent collected − operating costs.</li>
+    <li>Cash flow = NOI − mortgage principal and interest. The yearly column is the monthly figure × 12.</li>
+    <li>Cap rate = yearly NOI ÷ purchase price. Cash-on-cash return = yearly cash flow ÷ cash invested.</li>
+  </ul>
+  <p>Worked example: $2,000 rent, 5% vacancy, 8% repairs and capex, 10% management, $2,400 taxes and $1,200 insurance per year, $100 HOA, and a $1,100 mortgage payment. Rent collected is $1,900. Management is $190, repairs are $160, taxes $200, insurance $100, and HOA $100, so operating costs are $750 and NOI is $1,150. Cash flow is $1,150 − $1,100 = $50 per month, or $600 per year. These numbers only show the arithmetic.</p>
+
+  <h2>Questions</h2>
+  <div class="faq"><h3>What is rental property cash flow?</h3><p>Cash flow is the money left each month after the rent you actually collect pays the operating costs and the mortgage payment. Rent collected is scheduled rent minus vacancy. Operating costs here are management, repairs and capex, property taxes, insurance, HOA dues, and anything else you add. The mortgage payment is principal and interest.</p><h3>What is the difference between NOI and cash flow?</h3><p>Net operating income (NOI) is rent collected minus operating costs, before any mortgage payment. Cash flow is NOI minus the mortgage principal and interest. This calculator shows both so you can see each step.</p><h3>How is the cap rate figured?</h3><p>Cap rate is annual NOI divided by the purchase price. It leaves the mortgage out, so it compares properties without regard to how each was financed. It only shows if you enter a purchase price.</p><h3>How is cash-on-cash return figured?</h3><p>Cash-on-cash return is annual cash flow divided by the cash you put in, such as the down payment, closing costs, and any up-front repairs. It only shows if you enter that amount. A negative cash flow gives a negative percentage.</p><h3>What goes in the mortgage field?</h3><p>Principal and interest only. If your monthly mortgage payment also includes taxes or insurance held in escrow, leave those out of this field and enter them in the tax and insurance fields, so they are not counted twice.</p><h3>What does this leave out?</h3><p>Income taxes and depreciation, loan closing costs, rent growth, appreciation, utilities you pay, and your own labor. It is a one-year snapshot from the numbers you enter, not a forecast.</p></div>
+
+  <section class="box">
+    <h2>Tracking the rental's real numbers?</h2>
+    <p>This calculator works from the figures you type in. Schedule E books for small landlords is planned as bookkeeping that works from your bank statements. It is not built yet, the page is an interest list, nothing is charged, and we won't ask for payment details.</p>
+    <a class="linkbtn offer-cta" id="cta-bottom" href="/landlord-books/?utm_source=qa&amp;utm_campaign=lm-rental">See the plan and join the list</a>
+  </section>
+  <footer>
+    <p>Not tax advice; verify with your broker/CPA. This calculator is general information and education only, not tax, legal, accounting, or financial advice. It shows arithmetic on the numbers you enter and does not predict results.</p>
+    
+    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. Anything you type into the calculator stays in your browser.</p>
+  </footer>
+</main>
+<script>
+var QU = (function () {
+  var API = 'https://lb-events.nick-apps.workers.dev', PATH = location.pathname, SLUG = 'rental-property-cash-flow-calculator', PFX = '';
+  var q = new URLSearchParams(location.search), ref = '';
+  try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+  var pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36), first = null;
+  try { var k = 'qu_seen_' + SLUG; first = localStorage.getItem(k) ? 0 : 1; if (first) localStorage.setItem(k, '1'); } catch (e) { first = null; }
+  var UTM_LEN = { utm_source: 80, utm_medium: 80, utm_campaign: 80, utm_content: 120, utm_term: 120 };
+  function clip(v, n) { v = (v || '').trim(); return v ? v.slice(0, n) : ''; }
+  function base() {
+    var o = { path: PATH, test_id: SLUG, via: clip(q.get('via'), 20), ref: ref, pv: pv };
+    Object.keys(UTM_LEN).forEach(function (k) { o[k] = clip(q.get(k), UTM_LEN[k]); });
+    return o;
+  }
+  function send(url, obj) { return fetch(API + url, { method: 'POST', body: JSON.stringify(obj), headers: { 'Content-Type': 'text/plain' }, keepalive: true, credentials: 'omit' }); }
+  var once = {};
+  function track(name, tier, firstVisit, onlyOnce) {
+    if (onlyOnce) { if (once[name]) return; once[name] = 1; }
+    var o = base(); o.event = PFX + name; if (tier) o.tier = tier;
+    if (firstVisit !== undefined && firstVisit !== null) o.first_visit = firstVisit;
+    try { send('/e', o).catch(function () {}); } catch (e) {}
+  }
+  // Link to another quietutilities page: keep incoming utm_* and add via=<code>.
+  function hop(href, via) {
+    var u = new URL(href, location.href);
+    Object.keys(UTM_LEN).forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), UTM_LEN[n])); });
+    ['gclid', 'gbraid', 'wbraid'].forEach(function (n) { if (q.get(n)) u.searchParams.set(n, clip(q.get(n), 200)); });
+    u.searchParams.set('via', via);
+    return u.pathname + u.search;
+  }
+  return { track: track, base: base, send: send, first: first, hop: hop, clip: clip };
+})();
+
+QU.track('page_view', null, QU.first);
+function money(n) { var r = Math.round(n); if (r === 0) r = 0; return (r < 0 ? '-' : '') + '$' + Math.abs(r).toLocaleString('en-US'); }
+function pct(n) { return (Math.round(n * 10) / 10).toFixed(1) + '%'; }
+function cashflow(i) {
+  var coll = i.rent * (1 - i.vac / 100), mg = coll * i.mgmt / 100, rp = i.rent * i.rep / 100,
+      tx = i.tax / 12, ins = i.ins / 12;
+  var opex = mg + rp + tx + ins + i.hoa + i.other, noi = coll - opex, cf = noi - i.pi;
+  var o = { collected: coll, vacLoss: i.rent - coll, mgmt: mg, repairs: rp, tax: tx, ins: ins, hoa: i.hoa, other: i.other,
+            opex: opex, noi: noi, pi: i.pi, cf: cf, cfYear: cf * 12, noiYear: noi * 12, cap: null, coc: null };
+  if (i.price > 0) o.cap = noi * 12 / i.price * 100;
+  if (i.cash > 0) o.coc = cf * 12 / i.cash * 100;
+  return o;
+}
+window.__cashflow = cashflow;
+var calc = document.getElementById('calc'), cerr = document.getElementById('calc-err'), out = document.getElementById('out');
+function num(id) { var v = document.getElementById(id).value.trim(); return v === '' ? 0 : Number(v); }
+var IDS = ['rent', 'vac', 'pi', 'tax', 'ins', 'hoa', 'other', 'rep', 'mgmt', 'price', 'cash'];
+var LABEL = { rent: 'Monthly rent', vac: 'Vacancy', pi: 'Mortgage principal and interest', tax: 'Property taxes', ins: 'Insurance', hoa: 'HOA dues',
+              other: 'Other costs', rep: 'Repairs and capex', mgmt: 'Management', price: 'Purchase price', cash: 'Cash invested' };
+var PCT = { vac: 1, rep: 1, mgmt: 1 };
+calc.addEventListener('submit', function (ev) {
+  ev.preventDefault();
+  cerr.hidden = true;
+  IDS.forEach(function (id) { document.getElementById(id).removeAttribute('aria-invalid'); });
+  var msg = null, bad = null, i = {};
+  IDS.forEach(function (id) { i[id] = num(id); });
+  for (var k = 0; k < IDS.length && !msg; k++) {
+    var id = IDS[k], v = i[id];
+    if (isNaN(v) || !isFinite(v)) { msg = LABEL[id] + ' must be a number.'; bad = id; }
+    else if (v < 0) { msg = LABEL[id] + ' can\u2019t be negative.'; bad = id; }
+    else if (PCT[id] && v > 100) { msg = LABEL[id] + ' can\u2019t be more than 100%.'; bad = id; }
+  }
+  if (!msg && !(i.rent > 0)) { msg = 'Enter the monthly rent as a number above zero.'; bad = 'rent'; }
+  if (msg) {
+    out.hidden = true; cerr.textContent = msg; cerr.hidden = false;
+    var el = document.getElementById(bad); el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'calc-err'); el.focus(); return;
+  }
+  var r = cashflow(i), sum = document.getElementById('sum'); sum.innerHTML = '';
+  function line(t, big) { var p = document.createElement('p'); if (big) p.className = 'big'; p.textContent = t; sum.appendChild(p); }
+  line('Cash flow: ' + money(r.cf) + ' per month, ' + money(r.cfYear) + ' per year', true);
+  line('Net operating income: ' + money(r.noi) + ' per month, ' + money(r.noiYear) + ' per year.');
+  if (r.coc !== null) line('Cash-on-cash return: ' + pct(r.coc) + ' (yearly cash flow ' + money(r.cfYear) + ' on ' + money(i.cash) + ' invested).');
+  else line('Add the cash you invested to see cash-on-cash return.');
+  if (r.cap !== null) line('Cap rate: ' + pct(r.cap) + ' (yearly NOI on a ' + money(i.price) + ' purchase price).');
+  else line('Add a purchase price to see the cap rate.');
+  if (r.cf < 0) line('This is negative: rent collected does not cover the operating costs and mortgage you entered.');
+  var rows = [
+    ['Scheduled rent', i.rent], ['Vacancy', -r.vacLoss], ['Rent collected', r.collected], ['Management', -r.mgmt], ['Repairs and capex', -r.repairs],
+    ['Property taxes', -r.tax], ['Insurance', -r.ins], ['HOA dues', -r.hoa], ['Other costs', -r.other], ['Operating costs (total)', -r.opex],
+    ['Net operating income (NOI)', r.noi], ['Mortgage principal and interest', -r.pi], ['Cash flow', r.cf]
+  ];
+  var strong = { 'Rent collected': 1, 'Operating costs (total)': 1, 'Net operating income (NOI)': 1, 'Cash flow': 1 };
+  var tb = document.querySelector('#lines tbody'); tb.innerHTML = '';
+  rows.forEach(function (x) {
+    var tr = document.createElement('tr'); if (x[0] === 'Cash flow') tr.className = 'cur';
+    [x[0], money(x[1]), money(x[1] * 12)].forEach(function (t, c) {
+      var td = document.createElement('td'); td.textContent = t; if (c) td.className = 'r';
+      if (strong[x[0]] && c === 0) td.style.fontWeight = '700';
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  out.hidden = false; out.focus();
+});
+document.querySelectorAll('.offer-cta').forEach(function (c) {
+  c.addEventListener('click', function () { QU.track('intent_click', 'offer'); });
+});
+</script>
+</body>
+</html>

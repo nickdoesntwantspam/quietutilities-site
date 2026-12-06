@@ -42,6 +42,7 @@ RESERVED = {
     'landlord-books',  # stays on the dedicated landlord-books build
     'rental-property-spreadsheet', 'rental-property-depreciation-calculator',  # exp/ channel-experiment pages
     'landlord-software-comparison', 'schedule-e-expense-categories',
+    'rental-property-cash-flow-calculator', 'how-to-figure-cost-basis',  # exp/ lead-magnet pages (lm1, lm2)
 }
 
 def esc(s: str) -> str:
