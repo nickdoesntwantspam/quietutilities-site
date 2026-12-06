@@ -1,148 +1,193 @@
 """LM-COSTBASIS: 'How to figure cost basis' guide, DRIP/ESPP angle (lead magnet for /drip-espp-lots/).
 
 INDEXABLE BY STUDIO LEAD'S CALL (2026-12-06 2:54 PM PT). This is an explicit exception to the default noindex rule for
-studio test pages. Live builds use 'index, follow' and the page is added to sitemap.xml. Preview builds stay noindex.
+studio test pages. Live builds use 'index, follow' and the page is added to sitemap.xml. Preview builds stay noindex, nofollow.
 
-Scope (PM spec): purchase price plus fees, reinvested dividends (DRIP) and ESPP shares as separate lots, where to find old broker
-records, and 'how to determine cost basis of stock without records'. Skips inherited stock, gifted stock, and wash-sale determinations.
-Factual wording only, sourced to IRS Publications 550 and 525. No tax advice, no correctness claims, no filing promises.
-Events use the shared lb-events sink with generic event names (page_view, intent_click with tier=offer), test_id = slug.
-The offer link carries utm_source=qu&utm_campaign=lm-costbasis (preview uses utm_source=qa so test clicks are flagged is_test).
+Path (UX layout spec, 2026-12-06): /drip-espp-cost-basis/. Title and H1 keep PM's target phrase 'How to figure cost basis'.
+Scope (PM + UX): purchase price plus fees, reinvested dividends (DRIP) and ESPP shares as separate lots, where to find
+old broker records, and 'how to determine cost basis of stock without records'. Skips inherited stock, gifted stock,
+and wash-sale determinations. Citations are only IRS Publication 550, Form 3922, and Form 8949. No tax advice, no
+correctness claims, no filing promises. Events: page_view and cta_click (cta_click needs a Worker allowlist or prefix
+before it is stored). Offer href carries utm_source, utm_campaign=lm-costbasis, and via=guide.
+Preview hrefs use utm_source=qa so review clicks are flagged is_test on the offer page.
 """
 from lib import *
 
-SLUG = 'how-to-figure-cost-basis'
+SLUG = 'drip-espp-cost-basis'
 PFX = ''
 OFFER = '/drip-espp-lots/'
-NOT_TAX = 'Not tax advice; verify with your broker/CPA.'
+VIA = 'guide'
+CAMPAIGN = 'lm-costbasis'
 P550 = 'https://www.irs.gov/publications/p550'
-P525 = 'https://www.irs.gov/publications/p525'
 F3922 = 'https://www.irs.gov/forms-pubs/about-form-3922'
-F1099B = 'https://www.irs.gov/forms-pubs/about-form-1099-b'
 F8949 = 'https://www.irs.gov/forms-pubs/about-form-8949'
 
-FAQ = [
- ('Is the cost basis my broker shows always the full number?',
-  f'Not always. <a href="{P525}">Publication 525</a> says that for employee stock options granted on or after January 1, 2014, the basis on Form 1099-B does not reflect any amount you included in income when you got or exercised the option. '
-  f'<a href="{P550}">Publication 550</a> says brokers report basis for covered securities, generally those you acquired after 2010, so older shares may not have basis reported. Compare the broker\'s figure with your own lot records.'),
- ('Do reinvested dividends have their own cost basis?',
-  f'Yes. Publication 550 says the basis of shares you get by reinvesting distributions is the amount of the distribution used to buy each full or fractional share. Each reinvestment is its own lot with its own date.'),
- ('Does a lot list change what I owe?',
-  'No. A list of lots only organizes the dates, share counts, and costs you already have. What a figure means for your tax return depends on your situation, so check with a tax professional.'),
- ('What does this guide leave out?',
-  'Shares you inherited or were given as a gift, wash sales, and stock options other than the employee stock purchase plan shares described here. Those have their own rules in IRS publications; ask your broker or a tax professional.'),
-]
+EXTRA_CSS = r'''
+    .wrap.wide.lm-b { padding-top: 1rem; }
+    .lm-b .eyebrow { margin: 0 0 .45rem; }
+    .lm-b h1 { font-size: clamp(1.55rem, 5.6vw, 2.55rem); margin: 0 0 .5rem; }
+    .lm-b .answer { margin: .45rem 0 .35rem; padding: .7rem .85rem; font-size: 1.02rem; }
+    .lm-b .verified { margin: .15rem 0 .45rem; }
+    .lm-b .cta-early { margin: 0 0 .35rem; }
+    .lm-b .cta-early .disc, .lm-b .offer-box .disc, .lm-b footer .disc { margin: .4rem 0 0; font-size: 1rem; }
+    .toc { background: var(--card); border: 1px solid var(--line); border-radius: .7rem; padding: .9rem 1.1rem; margin: 1.2rem 0; }
+    .toc strong { display: block; margin-bottom: .3rem; }
+    .toc ul { margin: 0; padding-left: 1.1rem; }
+    .toc li { margin: 0; }
+    .toc a { display: inline-block; padding: .45rem 0; min-height: 2.75rem; line-height: 1.4; }
+    .example-badge { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #4a3b00; background: #fff1c2; border-radius: .3rem; padding: .15rem .45rem; margin: 0 0 .5rem; }
+    .offer-box { background: var(--card); border: 1px solid var(--line); border-radius: 1rem; padding: 1.25rem 1.2rem; box-shadow: var(--shadow); margin: 1.6rem 0; }
+    .offer-box h2 { margin-top: 0; }
+    footer a { display:inline-block; min-height:2.75rem; padding:.55rem 0; line-height:1.4; vertical-align:middle; }
+    .cover-links a { display:inline-block; min-height:2.75rem; padding:.55rem 0; line-height:1.4; vertical-align:middle; }
+    .src a { display: inline-block; padding: .55rem 0; min-height: 2.75rem; line-height: 1.4; }
+'''
+
+LINE_29 = '$29 one-time, for a dated lot list built from your own dividend-reinvestment and stock-purchase-plan records.'
+LINE_SORT = 'You pick how the list is sorted, for example by date. This does not choose a tax lot method and does not decide gain or loss.'
+HONEST = "It isn't available yet, and nothing is charged. We'll email you when it's ready, and you'll only be asked to pay then, if you still want it."
+FOOTER_LIVE = ('Not tax advice; verify with your broker/CPA. This page is general information, not tax, legal, or accounting advice. '
+               'The list is organized from your own records. It does not claim a cost basis is correct, and it does not fix a broker\'s records.')
 
 def build(base='', robots='index, follow'):
     path = f'{base}/{SLUG}/'
     canon = ORIGIN + path
     src = 'qa' if base else 'qu'
-    offer_href = f'{OFFER}?utm_source={src}&utm_campaign=lm-costbasis'
-    title = 'How to Figure Cost Basis: Purchases, Reinvested Dividends and ESPP Shares'
-    desc = ('How to figure cost basis for stock: purchase price plus fees, reinvested dividends (DRIP) and ESPP shares as separate lots, '
-            'where to find old broker records, and what to do without records. Sourced to IRS Publications 550 and 525.')
-    answer = ('To figure cost basis, start with what you paid for the shares plus purchase costs such as commissions, then track each purchase as its own lot. '
-              'Reinvested dividends are separate lots whose basis is the amount reinvested, and employee stock purchase plan shares carry extra figures from your plan paperwork. '
-              'The IRS sources are Publications 550 and 525.')
-    faq = ''.join(f'<h3>{esc(q)}</h3><p>{a}</p>' for q, a in FAQ)
-    h = head(title, desc, canon, robots)
-    h += f'''<main class="wrap wide">
-  <p class="eyebrow">For investors with dividend reinvestment or stock plan shares</p>
+    offer_href = f'{OFFER}?utm_source={src}&utm_campaign={CAMPAIGN}&via={VIA}'
+    remove_href = '/drip-espp-lots/remove/'
+    remove_url = ORIGIN + remove_href
+    title = 'How to Figure Cost Basis for DRIP and ESPP Shares'
+    desc = ('How to figure cost basis for dividend-reinvestment and employee stock-purchase shares: purchase records, reinvested dividends, '
+            'and Form 3922, plus where to find old broker records. Sourced to IRS Publication 550, Form 3922, and Form 8949.')
+    answer = ('Cost basis is the amount you use, with the sale price, when you report a sale of shares. Dividend-reinvestment and employee stock-purchase plans often create many small purchases, each with its own date and cost. This page is about keeping those records and points to IRS Publication 550, Form 3922, and Form 8949. Education only, not tax or financial advice.')
+    disc = 'Not tax advice; verify with your broker/CPA.'
+    h = head(title, desc, canon, robots, extra_head=f'  <style>\n{EXTRA_CSS}  </style>\n')
+    offer_block = f'''    <p>{esc(LINE_29)}</p>
+    <p>{esc(LINE_SORT)}</p>
+    <p>{esc(HONEST)}</p>
+    <a class="linkbtn offer-cta" data-placement="{{placement}}" href="{esc(offer_href)}">See the plan and join the list</a>
+    <p class="disc">{esc(disc)}</p>'''
+    h += f'''<main class="wrap wide lm-b">
+  <p class="eyebrow">From your own purchase records</p>
   <h1>How to figure cost basis</h1>
   <div class="answer"><p>{esc(answer)}</p></div>
-  <p class="verified">Last verified: December 6, 2026, against IRS Publication 550 (2025) and Publication 525 (2025). {esc(NOT_TAX)}</p>
-  <p class="cta-early"><a class="linkbtn alt offer-cta" id="cta-top" href="{esc(offer_href)}">Planned: a DRIP and ESPP lot list (not built yet)</a></p>
+  <p class="verified">Last verified: December 6, 2026, against IRS Publication 550 (2025), About Form 3922, and About Form 8949. {esc(disc)}</p>
+  <p class="cta-early"><a class="linkbtn alt offer-cta" id="cta-top" data-placement="top" href="{esc(offer_href)}">See the plan and join the list</a>
+  <span class="disc">{esc(disc)}</span></p>
 
-  <h2>Cost basis starts with what you paid</h2>
-  <p>Publication 550 says the basis of stock you buy is generally the purchase price plus the costs of purchase, such as commissions and recording or transfer fees (<a href="{P550}">IRS Publication 550</a>). Divide the total by the number of shares to get a cost per share.</p>
-  <p>Arithmetic example: 100 shares at $50.00 plus a $10 commission is $5,010 in total, or $50.10 per share. If a later sale covers 40 of those shares, the basis of those 40 shares is 40 × $50.10 = $2,004.</p>
+  <nav class="toc" aria-label="On this page">
+    <strong>On this page</strong>
+    <ul>
+      <li><a href="#what-for">What this page is for</a></li>
+      <li><a href="#records">Where to find the records</a></li>
+      <li><a href="#without-records">How to determine cost basis of stock without records</a></li>
+      <li><a href="#drip">Dividend reinvestment (DRIP)</a></li>
+      <li><a href="#espp">Employee stock purchase plans and Form 3922</a></li>
+      <li><a href="#form-8949">Selling shares and Form 8949</a></li>
+      <li><a href="#example">A worked example</a></li>
+      <li><a href="#does-not">What this guide does not do</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </nav>
 
-  <h2>Treat each purchase as its own lot</h2>
-  <p>A lot is one purchase: a date, a share count, and a total cost. Keeping lots separate matters because shares bought on different dates have different costs and different holding periods. Publication 550 says that if you can adequately identify the shares you sold, their basis is the cost of those particular shares. If you cannot, the basis is that of the shares you acquired first.</p>
-  <p>Which lots a broker treats as sold by default can vary by broker and by account settings. Ask your broker what its default is and whether you can choose.</p>
+  <h2 id="what-for">What this page is for</h2>
+  <p>This page is about record-keeping: dates, share counts, and amounts from your own statements. It does not decide a cost basis and does not replace a broker or a tax professional.</p>
+  <p>Publication 550 says the basis of stock you buy is generally the purchase price plus the costs of purchase, such as commissions and recording or transfer fees (<a href="{P550}">IRS Publication 550</a>).</p>
 
-  <h2>Reinvested dividends (DRIP) are separate lots</h2>
-  <p>When dividends buy more shares, each reinvestment is a new purchase. Publication 550 says the basis of shares acquired by reinvesting distributions is the amount of the distribution used to buy each full or fractional share. The holding period of each new share starts the day after it was purchased.</p>
-  <p>Arithmetic example: a $300 dividend that buys 6 shares at $50.00 creates a lot of 6 shares with a $300 basis ($50.00 per share). A quarterly dividend plan can create a new lot four times a year, plus fractional shares.</p>
-  <p>If a dividend reinvestment plan lets you buy shares at a discount from market value, Publication 550 says your basis is the full fair market value on the dividend payment date, and the discount counts as dividend income.</p>
-
-  <h2>ESPP shares: a lot plus extra figures</h2>
-  <p>Employee stock purchase plan (ESPP) shares are also lots, and the paperwork from the plan adds figures to keep with each one: the grant date, the purchase (exercise) date, the option price you paid, and the market price on each of those dates. For shares you sold that you bought under a discount plan, the company should send Form 3922 (<a href="{F3922}">About Form 3922</a>), and Publication 525 says to keep it for your records.</p>
-  <p>Publication 525 describes two cases, based on a holding period requirement: you meet it if you sell no earlier than the end of the later of 1 year after the shares were transferred to you or 2 years after the option was granted.</p>
-  <div class="tablewrap"><table class="data">
-    <caption class="hint" style="text-align:left;caption-side:top">Publication 525's example (100 shares; option price $20; $22 on the grant date; $23 on the purchase date; sold at $30)</caption>
-    <thead><tr><th scope="col">Case</th><th class="r" scope="col">Shown as wages</th><th class="r" scope="col">Basis used for the gain</th><th class="r" scope="col">Capital gain</th></tr></thead>
-    <tbody>
-      <tr><td>Holding period met (sold 14 months after purchase)</td><td class="r">$200</td><td class="r">$2,000</td><td class="r">$800</td></tr>
-      <tr><td>Holding period not met (sold 6 months after purchase)</td><td class="r">$300</td><td class="r">$2,300</td><td class="r">$700</td></tr>
-    </tbody></table></div>
-  <p>As Publication 525 explains it: when the holding period is not met, the ordinary income is the amount by which the market price on the purchase date exceeded the option price ($23 − $20 = $3 per share), and your basis goes up by that amount ($2,000 + $300 = $2,300). When it is met and the option was granted at a discount, the amount shown as wages is the lesser of two figures defined in the publication, and the rest of the gain is capital gain. Your plan's terms decide which case applies to each lot.</p>
-
-  <h2>Why the broker's number can differ from yours</h2>
+  <h2 id="records">Where to find the records</h2>
+  <p>These are places people often look. This is a “where to look” list, not a claim that any of these documents is complete:</p>
   <ul class="tight">
-    <li>For options granted on or after January 1, 2014, Publication 525 says the basis on Form 1099-B won't reflect any amount you included in income when you got or exercised the option. For older options it may or may not.</li>
-    <li>Publication 550 says brokers report basis for covered securities, generally those acquired after 2010.</li>
-    <li>Shares that moved between brokers or came from a plan administrator can arrive with missing dates or costs.</li>
-  </ul>
-  <p>Form 8949 (<a href="{F8949}">About Form 8949</a>) has a column for adjustments to the basis reported on Form 1099-B (<a href="{F1099B}">About Form 1099-B</a>). What to enter is a question for a tax professional.</p>
-
-  <h2>Where to find old broker records</h2>
-  <ul class="tight">
-    <li>Your broker's cost basis or lots page, and its trade confirmations and monthly or annual statements.</li>
-    <li>Form 1099-B and Form 1099-DIV for each year you sold shares or received dividends.</li>
-    <li>A previous broker, if the shares were transferred in. Ask whether the dates and costs came across.</li>
-    <li>The transfer agent or plan administrator for a dividend reinvestment plan, which keeps its own purchase history.</li>
-    <li>Your employer's stock plan portal and Form 3922 for ESPP purchases, plus pay statements and Form W-2 for income reported on those purchases.</li>
-    <li>Prior years' tax returns, including Form 8949 and Schedule D, and bank or card statements that show what you paid.</li>
+    <li>Broker monthly or annual statements, trade confirmations, and the broker's cost-basis or lots page.</li>
+    <li>Dividend-reinvestment confirmations and statements from a transfer agent or plan administrator.</li>
+    <li>Employee stock-plan statements from your employer's plan portal.</li>
+    <li>Any Form 3922 the employer sent for employee stock purchase plan shares (<a href="{F3922}">About Form 3922</a>).</li>
+    <li>Prior-year tax returns that already list a sale, including any Form 8949 you filed.</li>
   </ul>
 
-  <h2>How to determine cost basis of stock without records</h2>
-  <p>Start by asking the places above, since a broker, transfer agent, or plan administrator often can reissue history that you no longer have. If gaps remain, these are the facts you generally need to rebuild one lot:</p>
-  <ul class="tight">
-    <li>The purchase date, the number of shares, and what you paid, including commissions.</li>
-    <li>Any stock splits since the purchase. Publication 550 says to figure basis for splits the same way as stock dividends, so the share count changes and the total cost is spread across the new shares.</li>
-    <li>For reinvested dividends, the dividend dates and amounts, which usually appear on statements and Form 1099-DIV.</li>
-  </ul>
-  <p>Public price histories can show what a share traded for on a given date, but a price history is not a record of what you paid. This guide can't tell you whether a rebuilt figure will be accepted by your broker or the IRS. Publication 550 says that if you can't adequately identify the shares you sold, the basis is that of the shares you acquired first. A tax professional can tell you what applies in your case.</p>
+  <h2 id="without-records">How to determine cost basis of stock without records</h2>
+  <p>Start by asking the places listed above. A broker, transfer agent, or plan administrator can often reissue history that you no longer have.</p>
+  <p>If gaps remain, the facts you generally need to rebuild one lot from any records you can still get are the purchase date, the number of shares, and what you paid, including commissions. For reinvested dividends, the dividend dates and amounts usually appear on statements.</p>
+  <p>A public price history can show what a share traded for on a given date, but it is not a record of what you paid. This guide cannot tell you whether a rebuilt figure will be accepted by your broker or the IRS. {esc(disc)}</p>
 
-  <h2>Keep one row per lot</h2>
-  <div class="tablewrap"><table class="data">
-    <caption class="hint" style="text-align:left;caption-side:top">Layout example with the arithmetic from above (illustration only)</caption>
-    <thead><tr><th scope="col">Lot</th><th scope="col">How acquired</th><th class="r" scope="col">Shares</th><th class="r" scope="col">Cost per share</th><th class="r" scope="col">Total basis</th><th scope="col">Source document</th></tr></thead>
-    <tbody>
-      <tr><td>1</td><td>Purchase, $10 commission included</td><td class="r">100</td><td class="r">$50.10</td><td class="r">$5,010</td><td>Trade confirmation</td></tr>
-      <tr><td>2</td><td>Dividend reinvestment</td><td class="r">6</td><td class="r">$50.00</td><td class="r">$300</td><td>Plan statement</td></tr>
-      <tr><td>3</td><td>ESPP, holding period not met (Publication 525 example, 100 shares)</td><td class="r">100</td><td class="r">$23.00</td><td class="r">$2,300</td><td>Form 3922, pay statement</td></tr>
-    </tbody></table></div>
-  <p>Add the acquisition date, any adjustments, and where you found each figure, so you can show where a number came from.</p>
+  <h2 id="drip">Dividend reinvestment (DRIP)</h2>
+  <p>When dividends buy more shares, each reinvestment is a new purchase with its own date and cost. Publication 550 says the basis of shares acquired by reinvesting distributions is the amount of the distribution used to buy each full or fractional share, and that the holding period of each new share starts the day after it was purchased (<a href="{P550}">IRS Publication 550</a>).</p>
+  <p>If a dividend reinvestment plan lets you buy shares at a discount from market value, Publication 550 says your basis is the full fair market value on the dividend payment date, and the discount is included in dividend income.</p>
 
-  <h2>Questions</h2>
-  <div class="faq">{faq}</div>
+  <h2 id="espp">Employee stock purchase plans and Form 3922</h2>
+  <p>Employee stock purchase plan shares are also lots. Form 3922 is an information form about shares from an employee stock purchase plan. It reports grant and purchase dates and the values the form lists. Keep the form with your records, and use the form and <a href="{P550}">Publication 550</a> for what the figures mean (<a href="{F3922}">About Form 3922</a>).</p>
+  <p>This page does not compute compensation income, capital gain, or a holding period.</p>
 
-  <section class="box">
-    <h2>Want the lots organized for you?</h2>
-    <p>A DRIP and ESPP lot list is planned: it would organize your own purchase and reinvestment records into a dated list. It is not built yet, the page is an interest list, nothing is charged, and we won't ask for payment details. It would not claim that any figure is correct.</p>
-    <a class="linkbtn offer-cta" id="cta-bottom" href="{esc(offer_href)}">See the plan and join the list</a>
+  <h2 id="form-8949">Selling shares and Form 8949</h2>
+  <p>Form 8949 is used to report sales of capital assets. The form has spaces for the date acquired, the date sold, the proceeds, and the cost or other basis. See <a href="{F8949}">About Form 8949</a> and the form instructions for how the IRS describes those columns.</p>
+  <p>This guide does not fill Form 8949 and does not file it, and it does not promise a filing.</p>
+
+  <section id="example">
+    <h2>Example: organizing a few purchases into a lot list</h2>
+    <p class="example-badge">Example only</p>
+    <p>Example only. These are made-up round figures, not a real account. This is not tax advice, and it does not calculate cost basis, gain, loss, or tax due.</p>
+    <h3>What the statements show</h3>
+    <div class="tablewrap">
+      <table class="stack">
+        <thead><tr><th scope="col">Date</th><th scope="col">What the statement shows</th><th scope="col">Shares</th><th scope="col">Amount on the record</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Date">15 Mar 2024</td><td data-label="What the statement shows">Dividend reinvestment</td><td data-label="Shares">2.50</td><td data-label="Amount on the record">$425</td></tr>
+          <tr><td data-label="Date">15 Jun 2024</td><td data-label="What the statement shows">Dividend reinvestment</td><td data-label="Shares">2.40</td><td data-label="Amount on the record">$432</td></tr>
+          <tr><td data-label="Date">15 Sep 2024</td><td data-label="What the statement shows">Dividend reinvestment</td><td data-label="Shares">2.35</td><td data-label="Amount on the record">$428</td></tr>
+          <tr><td data-label="Date">31 Mar 2024</td><td data-label="What the statement shows">Employee stock purchase (see Form 3922 for the dates and values the form reports)</td><td data-label="Shares">50</td><td data-label="Amount on the record">$1,500 (the amount paid in this example)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>The same rows as a lot list</h3>
+    <div class="tablewrap">
+      <table class="stack">
+        <thead><tr><th scope="col">Lot</th><th scope="col">Date acquired (from the record)</th><th scope="col">Shares</th><th scope="col">Recorded cost</th></tr></thead>
+        <tbody>
+          <tr><td data-label="Lot">1</td><td data-label="Date acquired (from the record)">15 Mar 2024</td><td data-label="Shares">2.50</td><td data-label="Recorded cost">$425</td></tr>
+          <tr><td data-label="Lot">2</td><td data-label="Date acquired (from the record)">31 Mar 2024</td><td data-label="Shares">50</td><td data-label="Recorded cost">$1,500</td></tr>
+          <tr><td data-label="Lot">3</td><td data-label="Date acquired (from the record)">15 Jun 2024</td><td data-label="Shares">2.40</td><td data-label="Recorded cost">$432</td></tr>
+          <tr><td data-label="Lot">4</td><td data-label="Date acquired (from the record)">15 Sep 2024</td><td data-label="Shares">2.35</td><td data-label="Recorded cost">$428</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>This table only organizes the records. It does not choose a tax lot method and does not decide gain or loss.</p>
+    {offer_block.format(placement="example").replace('class="linkbtn offer-cta"', 'class="linkbtn offer-cta" id="cta-example"')}
   </section>
 
-  <h2>Sources</h2>
+  <h2 id="does-not">What this guide does not do</h2>
+  <ul class="tight">
+    <li>It is not tax advice.</li>
+    <li>It does not choose a lot method, such as first-in first-out or specific identification.</li>
+    <li>It does not figure gain or loss.</li>
+    <li>It does not correct a broker's records.</li>
+    <li>It does not claim that a figure is the correct basis.</li>
+    <li>It does not cover inherited stock or stock received as a gift.</li>
+    <li>It does not cover wash-sale determinations.</li>
+  </ul>
+
+  <h2 id="sources">Sources</h2>
   <ul class="tight src">
     <li><a href="{P550}">Publication 550, Investment Income and Expenses (2025), IRS</a></li>
-    <li><a href="{P525}">Publication 525, Taxable and Nontaxable Income (2025), IRS</a></li>
     <li><a href="{F3922}">About Form 3922, Transfer of Stock Acquired Through an Employee Stock Purchase Plan, IRS</a></li>
-    <li><a href="{F1099B}">About Form 1099-B, IRS</a></li>
-    <li><a href="{F8949}">About Form 8949, IRS</a></li>
+    <li><a href="{F8949}">About Form 8949, Sales and Other Dispositions of Capital Assets, IRS</a></li>
   </ul>
   <p class="verified">Last verified: December 6, 2026.</p>
+
+  <section class="offer-box" id="cta-bottom-box">
+    <h2>Want a dated lot list?</h2>
+    {offer_block.format(placement='bottom').replace('class="linkbtn offer-cta"', 'class="linkbtn offer-cta" id="cta-bottom"')}
+  </section>
+</main>
+  <footer>
+    <p class="disc">{esc(FOOTER_LIVE)} Education only, not tax or financial advice. We are not affiliated with the IRS.</p>
+    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. You can ask to be removed anytime at <a href="{esc(remove_href)}">{esc(remove_url)}</a>.</p>
+  </footer>
 '''
-    h += footer(NOT_TAX + ' This page is general information and education only, not tax, legal, accounting, or financial advice. '
-                'It does not decide a cost basis, and it does not claim that any figure is correct. We are not affiliated with the IRS.', None, None, tracking=False)
-    h = h.replace('  </footer>\n', '''    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits.</p>
-  </footer>\n''')
     js = r'''
 QU.track('page_view', null, QU.first);
+var VIA = 'guide';
 document.querySelectorAll('.offer-cta').forEach(function (c) {
-  c.addEventListener('click', function () { QU.track('intent_click', 'offer'); });
+  c.setAttribute('href', QU.hop(c.getAttribute('href'), VIA));
+  c.addEventListener('click', function () { QU.track('cta_click', c.getAttribute('data-placement')); });
 });
 '''
     h += '<script>' + js_base(SLUG, PFX) + js + '</script>\n</body>\n</html>\n'
