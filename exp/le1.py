@@ -70,7 +70,6 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
     h += f'''<main class="wrap wide">
   <p class="eyebrow">For landlords with 1 to 10 rental properties</p>
   <h1>Rental property income and expense spreadsheet for Schedule E</h1>
-  <div class="answer"><p>{esc(ANSWER)}</p></div>
   <p class="verified">Last verified: {VERIFIED}, against the IRS 2026 Schedule E form and instructions. The spreadsheet covers tax year 2026.</p>
 
   <section class="box" id="get">
@@ -96,6 +95,8 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
       </div>
     </div>
   </section>
+
+  <div class="answer"><p>{esc(ANSWER)}</p></div>
 
   <h2>What's in the workbook</h2>
   <ul class="tight">
