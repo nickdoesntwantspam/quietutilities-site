@@ -16,12 +16,17 @@ const LANDLORD_PATHS = new Set([
 ]);
 const LANDLORD_PREVIEW = /^\/preview-[a-z0-9]{2,16}\/(landlord-books(?:\/remove)?|rental-property-bookkeeping-software|rental-property-tax-software)\/$/;
 // Channel-experiment pages (L-E1, L-E8, L-E3, L-E4) use their own event names: <prefix>page_view, tool_use, intent_click,
-// template_click, cta_click, email_submit, unsubscribe. test_id is the page slug. Only prefixed names are accepted for these slugs.
+// template_click, cta_click, email_submit, unsubscribe. test_id is the page slug. Only prefixed names are accepted for those slugs.
+// Lead-magnet slugs in PREFIXES with an empty string accept the same PREFIX_EVENTS names unprefixed.
 const PREFIXES = {
   'rental-property-spreadsheet': 'le1_',
   'rental-property-depreciation-calculator': 'le8_',
   'landlord-software-comparison': 'le3_',
   'schedule-e-expense-categories': 'le4_',
+  // Empty prefix: accept PREFIX_EVENTS unprefixed for this slug only.
+  // LM-RENTAL / LM-COSTBASIS pages fire page_view, tool_use, cta_click with PFX=''.
+  'rental-property-cash-flow-calculator': '',
+  'drip-espp-cost-basis': '',
 };
 const PREFIX_EVENTS = new Set(['page_view', 'tool_use', 'intent_click', 'template_click', 'cta_click']);
 const RESERVED = new Set([
@@ -79,7 +84,7 @@ function common(b) {
 }
 
 const isLandlord = (testId) => testId === 'landlord-books';
-const prefixOf = (testId) => PREFIXES[testId] || null;
+const prefixOf = (testId) => Object.prototype.hasOwnProperty.call(PREFIXES, testId) ? PREFIXES[testId] : null;
 
 const EV_SQL = 'INSERT INTO events (event, path, utm_source, utm_medium, utm_campaign, utm_content, utm_term, via, referrer_host, source_class, first_visit, tier, pv_id, is_test, is_dup, test_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)';
 
@@ -101,7 +106,7 @@ export default {
 
     if (url.pathname === '/e') {
       const pfx = prefixOf(c.testId);
-      const ok = pfx ? (typeof b.event === 'string' && b.event.startsWith(pfx) && PREFIX_EVENTS.has(b.event.slice(pfx.length))) : EVENTS_E.has(b.event);
+      const ok = pfx !== null ? (typeof b.event === 'string' && b.event.startsWith(pfx) && PREFIX_EVENTS.has(b.event.slice(pfx.length))) : EVENTS_E.has(b.event);
       if (!ok) return out({ ok: false }, 400);
       const first = String(b.event).endsWith('_page_view') || b.event === 'page_view' ? c.first : null;
       await env.DB.prepare(EV_SQL).bind(b.event, c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, first, c.tier, c.pv, c.isTest, 0, c.testId).run();
@@ -119,7 +124,7 @@ export default {
         if (r && r.n > 300) return out({ ok: false, error: 'busy' }, 429);
       }
       const pfxS = prefixOf(c.testId);
-      const evName = pfxS ? pfxS + 'email_submit' : isLandlord(c.testId) ? 'lb_email_submit' : 'email_submit';
+      const evName = pfxS !== null ? pfxS + 'email_submit' : isLandlord(c.testId) ? 'lb_email_submit' : 'email_submit';
       const tier = c.tier || (isLandlord(c.testId) ? '49' : null);
       // Dedupe: leads is UNIQUE(email, test_id). A repeat email for the same test inserts no new lead and its submit event is flagged is_dup=1.
       const ins = await env.DB.prepare('INSERT OR IGNORE INTO leads (email, tier, utm_source, utm_medium, utm_campaign, utm_content, utm_term, via, referrer_host, source_class, is_test, test_id) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)')
@@ -139,7 +144,7 @@ export default {
         if (r && r.n > 300) return out({ ok: false, error: 'busy' }, 429);
       }
       const pfxU = prefixOf(c.testId);
-      const evName = pfxU ? pfxU + 'unsubscribe' : isLandlord(c.testId) ? 'lb_unsubscribe' : 'unsubscribe';
+      const evName = pfxU !== null ? pfxU + 'unsubscribe' : isLandlord(c.testId) ? 'lb_unsubscribe' : 'unsubscribe';
       // Delete 0 or 1 lead rows for this test only. The event never stores the email. Same {ok:true} either way.
       await env.DB.batch([
         env.DB.prepare('DELETE FROM leads WHERE email = ? AND test_id = ?').bind(lower, c.testId),
