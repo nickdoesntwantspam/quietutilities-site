@@ -330,6 +330,23 @@ class UxCallsDec14(unittest.TestCase):
         self.assertIsNotNone(m)
         self.assertEqual(m.group(1), '100')
 
+    def test_estate_clear_all_collapses_tier_section_and_focuses_first_input(self):
+        # UX ruling 2026-12-14: estate Clear all empties every input, collapses
+        # 'Optional: tiered commission' back to its default closed state, then
+        # moves focus to the first input (g). Browser behaviour is checked in
+        # headless Chrome; this guards the handler source.
+        src = slurp(os.path.join(FD, 'calc', 'estate-sale-settlement-calculator.js'))
+        handler = src[src.index("getElementById('clear')"):]
+        handler = handler[:handler.index('\n  });')]
+        self.assertIn("ids.forEach(function (i) { el[i].value = ''; });", handler)
+        self.assertIn('tier.open = false;', handler)
+        self.assertIn('el.g.focus();', handler)
+        self.assertLess(handler.index('tier.open = false;'), handler.index('el.g.focus();'))
+        _, _, door, _ = render(cfg('estate-sale-settlement-calculator'))
+        self.assertIn('<details class="tier" id="tier">', door)
+        self.assertNotIn('<details class="tier" id="tier" open>', door)
+        self.assertIn('<input id="g" ', door)
+
     def test_optional_expanders_have_aria_hidden_chevron(self):
         for slug, label, count in (('estate-sale-settlement-calculator', 'Optional: tiered commission', 1),
                                    ('options-tracker', 'Adjusted basis (optional)', 3)):

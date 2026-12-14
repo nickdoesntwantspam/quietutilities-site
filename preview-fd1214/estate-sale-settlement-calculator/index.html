@@ -513,6 +513,8 @@ if (typeof document !== 'undefined') (function () {
   });
   document.getElementById('clear').addEventListener('click', function () {
     touched = new WeakSet(); ids.forEach(function (i) { el[i].value = ''; });
+    // UX ruling 2026-12-14: Clear all is a reset, so the optional tiered-commission section goes back to its default closed state.
+    tier.open = false;
     render(); el.g.focus();
   });
   render();
