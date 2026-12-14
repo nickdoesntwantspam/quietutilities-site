@@ -27,6 +27,9 @@ const PREFIXES = {
   // LM-RENTAL / LM-COSTBASIS pages fire page_view, tool_use, cta_click with PFX=''.
   'rental-property-cash-flow-calculator': '',
   'drip-espp-cost-basis': '',
+  // Indexable calculator fake doors (2026-12-14). Placement goes in tier: tool_use = calc, email_submit = launch.
+  'options-tracker': '',
+  'estate-sale-settlement-calculator': '',
 };
 const PREFIX_EVENTS = new Set(['page_view', 'tool_use', 'intent_click', 'template_click', 'cta_click']);
 const RESERVED = new Set([
