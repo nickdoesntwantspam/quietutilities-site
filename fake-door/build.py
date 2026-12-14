@@ -56,7 +56,7 @@ PRICEY_RE = re.compile(
 # under it, like PRICEY_RE.
 OFFER_RE = re.compile(
     r'\b(limited[ -]time|sales?|bonus(?:es)?|gifts?|coupons?|promo|unlimited|save|cheap|' +
-    r'no[ -]credit[ -]card|no[ -]strings(?:[ -]attached)?)\b',
+    r'no[ -]credit[ -]card|no[ -]strings(?:[ -]attached)?|giveaways?|today[ -]only)\b',
     re.I)
 # "estate sale" names the kind of sale the estate calculator settles; it is not an offer.
 # Only that exact phrase (space or hyphen) is exempt from the "sale" check.

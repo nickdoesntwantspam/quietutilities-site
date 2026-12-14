@@ -59,7 +59,8 @@ class FreeAllowlist(unittest.TestCase):
 
     def test_offer_words_added_after_qa_blocked_in_heading(self):
         words = ('limited time', 'Limited-Time', 'sale', 'SALE', 'bonus', 'gift', 'coupon', 'promo', 'Promo',
-                 'unlimited', 'save', 'cheap', 'no credit card', 'No strings attached')
+                 'unlimited', 'save', 'cheap', 'no credit card', 'No strings attached',
+                 'giveaway', 'Giveaways', 'today only', 'Today Only', 'today-only')
         for slug in CALC_SLUGS:
             for w in words:
                 c = cfg(slug)
@@ -69,7 +70,7 @@ class FreeAllowlist(unittest.TestCase):
     def test_offer_words_added_after_qa_blocked_in_note(self):
         notes = ('Limited time.', 'On sale now.', 'A bonus for you.', 'Get a gift.', 'Use this coupon.',
                  'Promo inside.', 'Unlimited use.', 'Save more.', 'Cheap.', 'No credit card.',
-                 'No strings attached.')
+                 'No strings attached.', 'Enter our giveaway.', 'Today only.')
         for slug in CALC_SLUGS:
             for n in notes:
                 c = cfg(slug)
@@ -78,7 +79,7 @@ class FreeAllowlist(unittest.TestCase):
 
     def test_offer_words_match_whole_words_only(self):
         # "salesperson", "savings", "wholesale", "giftable" contain an offer word but are not one.
-        for w in ('salesperson', 'savings', 'wholesale', 'giftable', 'promontory'):
+        for w in ('salesperson', 'savings', 'wholesale', 'giftable', 'promontory', 'giveawayish', 'pro forma'):
             c = cfg('options-tracker')
             c['calculator']['heading'] = f'Free {w} options calculator'
             render(c)

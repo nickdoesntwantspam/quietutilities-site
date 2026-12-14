@@ -114,13 +114,11 @@
       body.has-sticky { padding-bottom:7rem; }
     }
     /* Long unbroken text (for example a Position group name) must wrap instead of widening the grid. */
-    .calc-layout > *, .row2 > *, .field { min-width:0; }
+    .inputs-col, .row2 > *, .field { min-width:0; }
     /* Only the group subtotal cell holds the user's group name; anywhere lets it break and shrink. */
     table.stack tr.grp td { overflow-wrap:anywhere; }
-    /* Keep amounts such as +$2,200.00 on one line when a long group name squeezes the table. */
-    @media (min-width: 601px) { table.stack td.num, table.stack th.num { white-space:nowrap; } }
     @media (min-width: 800px) {
-      .calc-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.4rem; align-items:start; }
+      .calc-layout { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; align-items:start; }
       .results-col { position:sticky; top:1rem; }
       .res-card { margin-top:0; }
       .sticky-bar { display:none !important; }
