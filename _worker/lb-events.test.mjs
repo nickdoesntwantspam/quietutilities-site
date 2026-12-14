@@ -96,4 +96,25 @@ check('unprefixed tool_use on landlord 400', (await statusOf(env, 'tool_use', '/
 // Unknown event on lead-magnet slug still 400
 check('rental bogus event 400', (await statusOf(env, 'not_an_event', '/rental-property-cash-flow-calculator/')) === 400);
 
+// Calculator fake doors (options-tracker, estate-sale-settlement-calculator): unprefixed events, preview and live paths
+for (const slug of ['options-tracker', 'estate-sale-settlement-calculator']) {
+  for (const base of ['/preview-fd1214/' + slug + '/', '/' + slug + '/']) {
+    check(slug + ' tool_use 2xx ' + base, (await statusOf(env, 'tool_use', base, { tier: 'calc' })) === 200);
+    check(slug + ' page_view 2xx ' + base, (await statusOf(env, 'page_view', base, { first_visit: 1 })) === 200);
+  }
+  check(slug + ' prefixed le1_tool_use 400', (await statusOf(env, 'le1_tool_use', '/' + slug + '/')) === 400);
+  check(slug + ' bogus event 400', (await statusOf(env, 'not_an_event', '/' + slug + '/')) === 400);
+  const before = inserts.length;
+  const res = await post(env, '/s', { path: '/' + slug + '/', email: 'qa@example.com', tier: 'launch', utm_source: 'qa' });
+  check(slug + ' /s 200', res.status === 200);
+  const evRow = inserts.slice(before).find((row) => row.sql.startsWith('INSERT INTO events'));
+  check(slug + ' /s stores email_submit with tier launch and test_id', !!evRow && evRow.args[0] === 'email_submit' && evRow.args[11] === 'launch' && evRow.args[15] === slug, JSON.stringify(evRow && evRow.args));
+  const tu = inserts.length;
+  await statusOf(env, 'tool_use', '/' + slug + '/', { tier: 'calc' });
+  const tuRow = inserts[tu];
+  check(slug + ' tool_use stores tier calc and test_id', tuRow.args[0] === 'tool_use' && tuRow.args[11] === 'calc' && tuRow.args[15] === slug, JSON.stringify(tuRow.args));
+}
+// Slugs that are still not in PREFIXES keep rejecting tool_use
+check('other fake-door slug tool_use still 400', (await statusOf(env, 'tool_use', '/payout-1099k/')) === 400);
+
 console.log(`\n${passed} checks passed`);
