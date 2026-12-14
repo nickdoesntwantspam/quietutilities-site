@@ -101,7 +101,7 @@ QU.optionsRender = function (res) {
       '</td><td class="num" data-label="Mark">' + f(l.p) + '</td><td class="num" data-label="Leg value">' + f(l.value, true) + '</td></tr>';
     if (lastOf[i]) {
       var g = lastOf[i];
-      h += '<tr class="grp"><td>Group ' + e(g.name) + ' subtotal</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="num" data-label="Group subtotal">' + f(g.subtotal, true) + '</td></tr>';
+      h += '<tr class="grp"><td colspan="6">Group ' + e(g.name) + ' subtotal</td><td class="num" data-label="Group subtotal">' + f(g.subtotal, true) + '</td></tr>';
     }
   });
   h += '</tbody></table></div>';

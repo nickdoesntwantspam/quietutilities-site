@@ -57,6 +57,56 @@ class FreeAllowlist(unittest.TestCase):
             c['calculator']['heading'] = h
             fails(c, 'calculator heading not allowed')
 
+    def test_offer_words_added_after_qa_blocked_in_heading(self):
+        words = ('limited time', 'Limited-Time', 'sale', 'SALE', 'bonus', 'gift', 'coupon', 'promo', 'Promo',
+                 'unlimited', 'save', 'cheap', 'no credit card', 'No strings attached')
+        for slug in CALC_SLUGS:
+            for w in words:
+                c = cfg(slug)
+                c['calculator']['heading'] = f'Free {w} options calculator'
+                fails(c, 'calculator heading not allowed')
+
+    def test_offer_words_added_after_qa_blocked_in_note(self):
+        notes = ('Limited time.', 'On sale now.', 'A bonus for you.', 'Get a gift.', 'Use this coupon.',
+                 'Promo inside.', 'Unlimited use.', 'Save more.', 'Cheap.', 'No credit card.',
+                 'No strings attached.')
+        for slug in CALC_SLUGS:
+            for n in notes:
+                c = cfg(slug)
+                c['calculator']['note'] = n
+                fails(c, 'line under the calculator heading')
+
+    def test_offer_words_match_whole_words_only(self):
+        # "salesperson", "savings", "wholesale", "giftable" contain an offer word but are not one.
+        for w in ('salesperson', 'savings', 'wholesale', 'giftable', 'promontory'):
+            c = cfg('options-tracker')
+            c['calculator']['heading'] = f'Free {w} options calculator'
+            render(c)
+            c = cfg('options-tracker')
+            c['calculator']['note'] = f'For the {w}.'
+            render(c)
+
+    def test_estate_sale_phrase_allowed_but_bare_sale_blocked(self):
+        for h in ('Free estate sale settlement calculator', 'Free estate-sale settlement calculator'):
+            c = cfg('estate-sale-settlement-calculator')
+            c['calculator']['heading'] = h
+            _, _, door, _ = render(c)
+            self.assertIn(f'<h2 id="calc-heading">{h}</h2>', door)
+        c = cfg('estate-sale-settlement-calculator')
+        c['calculator']['note'] = 'For estate sale companies. What you type stays in your browser.'
+        render(c)
+        c = cfg('estate-sale-settlement-calculator')
+        c['calculator']['heading'] = 'Free estate sale bonus calculator'
+        fails(c, 'calculator heading not allowed')
+        c = cfg('estate-sale-settlement-calculator')
+        c['calculator']['heading'] = 'Free sale settlement calculator'
+        fails(c, 'calculator heading not allowed')
+
+    def test_current_headings_still_build_with_free_once(self):
+        for slug in CALC_SLUGS:
+            _, _, door, _ = render(cfg(slug))
+            self.assertEqual(len(re.findall(r'\bfree\b', door, re.I)), 1)
+
     def test_heading_must_be_free_x_calculator(self):
         for h in ('Free options', 'Get it free: options calculator', 'Options calculator, free', 'Free calculator',
                   'Free options calculator and planner', 'Our free options calculator'):
