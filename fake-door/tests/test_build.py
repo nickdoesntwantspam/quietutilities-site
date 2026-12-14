@@ -226,6 +226,15 @@ class Sitemap(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.mkdtemp()
         shutil.copy(os.path.join(REPO, 'sitemap.xml'), self.tmp)
+        # These tests start from a sitemap without the calculator entries, even after go-live
+        # has added them to the repo's sitemap.xml.
+        sm = os.path.join(self.tmp, 'sitemap.xml')
+        with open(sm, encoding='utf-8') as f:
+            xml = f.read()
+        for slug in CALC_SLUGS:
+            xml = re.sub(r'  <url><loc>' + re.escape('https://quietutilities.com/' + slug + '/') + r'</loc><lastmod>[^<]*</lastmod></url>\n', '', xml)
+        with open(sm, 'w', encoding='utf-8') as f:
+            f.write(xml)
 
     def tearDown(self):
         shutil.rmtree(self.tmp)
