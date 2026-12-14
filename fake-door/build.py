@@ -51,6 +51,16 @@ PRICEY_RE = re.compile(
     r'year|yearly|annual|annually|forever|discount|off|deal|subscription|subscriber|subscribers|member|members|'
     r'customer|customers|signup|upgrade|premium|pay|paid|charge|charged)\b',
     re.I)
+# Offer words and phrases added after QA (Dec 14). Word boundaries, case-insensitive, so
+# "salesperson" or "savings" do not match. Checked only in the calculator heading and the note
+# under it, like PRICEY_RE.
+OFFER_RE = re.compile(
+    r'\b(limited[ -]time|sales?|bonus(?:es)?|gifts?|coupons?|promo|unlimited|save|cheap|' +
+    r'no[ -]credit[ -]card|no[ -]strings(?:[ -]attached)?|giveaways?|today[ -]only)\b',
+    re.I)
+# "estate sale" names the kind of sale the estate calculator settles; it is not an offer.
+# Only that exact phrase (space or hyphen) is exempt from the "sale" check.
+ESTATE_SALE_RE = re.compile(r'\bestate[ -]sales?\b', re.I)
 EXAMPLE_EMAIL = 'name@example.com'  # the one address allowed in the invalid-email message
 SITEMAP_RE = re.compile(r'<loc>([^<]+)</loc>')
 REQUIRED_BANNER = (
@@ -109,9 +119,9 @@ def free_heading_ok(heading: str, note: str) -> list[str]:
     rest = re.sub(r'^Free ', '', heading)
     if BANNED_RE.search(rest):
         errors.append('calculator heading has a second banned word')
-    if PRICEY_RE.search(heading):
+    if PRICEY_RE.search(heading) or OFFER_RE.search(ESTATE_SALE_RE.sub(' ', heading)):
         errors.append('calculator heading has a price or offer word')
-    if BANNED_RE.search(note) or PRICEY_RE.search(note):
+    if BANNED_RE.search(note) or PRICEY_RE.search(note) or OFFER_RE.search(ESTATE_SALE_RE.sub(' ', note)):
         errors.append('the line under the calculator heading has a banned, price or offer word')
     return errors
 

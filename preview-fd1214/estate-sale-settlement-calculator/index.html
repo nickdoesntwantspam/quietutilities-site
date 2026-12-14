@@ -49,6 +49,8 @@
     fieldset.leg legend { font-weight:700; padding:0 .3rem; font-size:1rem; }
     details.basis, details.tier { margin:.1rem 0 .6rem; }
     details summary { cursor:pointer; font-weight:700; min-height:2.75rem; display:flex; align-items:center; font-size:.95rem; }
+    details summary::before { content:""; flex:none; width:.5rem; height:.5rem; margin:0 .6rem .15rem .15rem; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg); }
+    details[open] > summary::before { transform:rotate(45deg); margin-bottom:-.2rem; }
     .btn { display:block; width:100%; min-height:2.75rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
     .btn:hover { background:var(--accent-hover); }
     .btn[disabled] { opacity:.7; cursor:default; }
@@ -111,11 +113,25 @@
       .sticky-bar a { min-height:2.75rem; display:inline-flex; align-items:center; font-weight:700; }
       body.has-sticky { padding-bottom:7rem; }
     }
+    /* Long unbroken text (for example a Position group name) must wrap instead of widening the grid. */
+    .inputs-col, .row2 > *, .field { min-width:0; }
+    /* Only the group subtotal cell holds the user's group name; anywhere lets it break and shrink. */
+    table.stack tr.grp td { overflow-wrap:anywhere; }
     @media (min-width: 800px) {
       .calc-layout { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; align-items:start; }
       .results-col { position:sticky; top:1rem; }
       .res-card { margin-top:0; }
       .sticky-bar { display:none !important; }
+      /* Estate page: the results column is about as tall as the inputs, so the whole sticky column
+         has little travel and the Client payout scrolls off while the lower fields are edited.
+         Stretch the column to the row and pin only the payout label and figure instead. */
+      .results-col.pin-payout { position:static; align-self:stretch; display:flex; flex-direction:column; }
+      .pin-payout .res-card { flex:1 1 auto; display:flex; flex-direction:column; }
+      .pin-payout #results { flex:1 1 auto; }
+      .pin-payout .res-label { position:sticky; top:1rem; z-index:1; background:var(--card); margin:0 -.95rem; padding:0 .95rem; }
+      /* Empty or invalid state: the short message is the first child; pin it the same way. */
+      .pin-payout #results > .res-msg { position:sticky; top:1rem; z-index:1; background:var(--card); margin:0 -.95rem; padding:0 .95rem; }
+      .pin-payout .res-big { position:sticky; top:calc(1rem + 1.45rem); z-index:1; background:var(--card); margin-left:-.95rem; margin-right:-.95rem; padding:0 .95rem .25rem; }
     }
     footer { width:min(70rem,calc(100% - 2rem)); margin:0 auto; padding:1.15rem 0 2.5rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
     footer p { margin:0 0 .6rem; max-width:48rem; }
@@ -189,7 +205,7 @@
           </div>
         </form>
       </div>
-      <div class="results-col">
+      <div class="results-col pin-payout">
         <div class="res-card"><div id="results" role="status" aria-live="polite"></div></div>
       </div>
     </div>
@@ -257,10 +273,10 @@
   <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. If you submit your email, we store it.</p>
   <p><a href="/preview-fd1214/estate-sale-settlement-calculator/remove/">Remove your email</a></p>
 </footer>
-<div class="sticky-bar" id="sticky" hidden>
+<aside class="sticky-bar" id="sticky" aria-label="Results summary" hidden>
   <span class="fig" id="sticky-fig"></span>
   <a href="#results" id="sticky-link">See results</a>
-</div>
+</aside>
 <script>
 var QU = (function () {
   var HUGE = 999999999;
