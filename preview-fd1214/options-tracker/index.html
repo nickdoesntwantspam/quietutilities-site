@@ -133,10 +133,13 @@
       .results-col.pin-payout { position:static; align-self:stretch; display:flex; flex-direction:column; }
       .pin-payout .res-card { flex:1 1 auto; display:flex; flex-direction:column; }
       .pin-payout #results { flex:1 1 auto; }
-      .pin-payout .res-label { position:sticky; top:1rem; z-index:1; background:var(--card); margin:0 -.95rem; padding:0 .95rem; }
+      /* UX E1 2026-12-14: pin the label and figure as ONE block at top: 0, with the card's
+         top padding inside the block, so no strip above it lets scrolled text show through. */
+      .pin-payout .res-pin { position:sticky; top:0; z-index:1; background:var(--card); margin:0 -.95rem; padding:1rem .95rem 0; }
       /* Empty or invalid state: the short message is the first child; pin it the same way. */
-      .pin-payout #results > .res-msg { position:sticky; top:1rem; z-index:1; background:var(--card); margin:0 -.95rem; padding:0 .95rem; }
-      .pin-payout .res-big { position:sticky; top:calc(1rem + 1.45rem); z-index:1; background:var(--card); margin-left:-.95rem; margin-right:-.95rem; padding:0 .95rem .25rem; }
+      .pin-payout #results > .res-msg { position:sticky; top:0; z-index:1; background:var(--card); margin:0 -.95rem; padding:1rem .95rem .5rem; border-bottom:1px solid var(--line); }
+      .pin-payout .res-pin .res-big { margin-bottom:0; padding-bottom:.5rem; border-bottom:1px solid var(--line); }
+      .pin-payout .res-pin + .hint { margin-top:.6rem; }
     }
     footer { width:min(70rem,calc(100% - 2rem)); margin:0 auto; padding:1.15rem 0 2.5rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
     footer p { margin:0 0 .6rem; max-width:48rem; }
