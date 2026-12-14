@@ -11,25 +11,48 @@ preview: /<prefix>/<slug>/ and /<prefix>/<slug>/remove/ with noindex, nofollow.
 live:    /<slug>/ with noindex, follow; /<slug>/remove/ with noindex.
          The privacy line's visible remove URL and href are the final path
          (/<slug>/remove/), never a /preview-xxxx/ path. The fake door is
-         omitted from the sitemap. This script does not rewrite sitemap.xml
-         or robots.txt (the landlord-books build owns those).
+         omitted from the sitemap. This script does not rewrite robots.txt
+         (the landlord-books build owns it).
+
+SEO mode ("seo": true in the config, only allowed with a "calculator" block):
+         live door is "index, follow", self-canonical, and gets one sitemap.xml
+         entry (added once; --lastmod sets the date). Previews stay
+         "noindex, nofollow"; the remove page stays noindex.
+
+Calculator pages ("calculator" block): built from tpl/calculator.html plus
+         calc/<partial>.{calc,math,after-price,after-form}.html and calc/<partial>.js.
+         The word "free" is allowed only in the calculator heading, written
+         "Free <what it computes> calculator", with no price or offer words in
+         it or in the note under it. Everything else on the page stays linted.
 
 Configs in tests/_*.json are samples and are not built unless --config is passed
 or the slug is named on the command line and only exists in a _*.json file.
 """
 from __future__ import annotations
 
-import argparse, html, json, os, re, sys
+import argparse, datetime, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = os.path.join(HERE, 'tpl')
 TESTS = os.path.join(HERE, 'tests')
+CALC = os.path.join(HERE, 'calc')
 ORIGIN = 'https://quietutilities.com'
 SLUG_RE = re.compile(r'^[a-z][a-z0-9-]{0,38}$')
 PLAN_RE = re.compile(r'^[a-z0-9][a-z0-9_-]{0,19}$')
 PREFIX_RE = re.compile(r'^preview-[a-z0-9]{2,16}$')
 EMAIL_RE = re.compile(r'[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}', re.I)
 BANNED_RE = re.compile(r'\b(free|download|install|pre-order|preorder|reserve)\b', re.I)
+# "free" allowlist: allowed only in the calculator heading of a page that has a working
+# calculator, as "Free <what it computes> calculator", with no price or offer words in it
+# or in the note under it. Every other use of "free" stays banned.
+CALC_HEADING_RE = re.compile(r'^Free [A-Za-z][A-Za-z \-]{2,80} calculator$')
+PRICEY_RE = re.compile(
+    r'[$€£%\d]|\b(price|priced|prices|pricing|cost|costs|trial|offer|offers|plan|plans|month|monthly|'
+    r'year|yearly|annual|annually|forever|discount|off|deal|subscription|subscriber|subscribers|member|members|'
+    r'customer|customers|signup|upgrade|premium|pay|paid|charge|charged)\b',
+    re.I)
+EXAMPLE_EMAIL = 'name@example.com'  # the one address allowed in the invalid-email message
+SITEMAP_RE = re.compile(r'<loc>([^<]+)</loc>')
 REQUIRED_BANNER = (
     'Not built yet.',
     "Nothing is charged, and we won't ask for payment details.",
@@ -78,9 +101,30 @@ def all_slugs() -> list[str]:
         out.append(data['slug'])
     return out
 
-def lint(text: str, label: str, require_disclaimer: bool, disclaimer: str | None) -> None:
+def free_heading_ok(heading: str, note: str) -> list[str]:
+    """Return the reasons the "free" allowlist does not apply (empty list means allowed)."""
+    errors = []
+    if not CALC_HEADING_RE.match(heading):
+        errors.append('calculator heading must read "Free <what it computes> calculator"')
+    rest = re.sub(r'^Free ', '', heading)
+    if BANNED_RE.search(rest):
+        errors.append('calculator heading has a second banned word')
+    if PRICEY_RE.search(heading):
+        errors.append('calculator heading has a price or offer word')
+    if BANNED_RE.search(note) or PRICEY_RE.search(note):
+        errors.append('the line under the calculator heading has a banned, price or offer word')
+    return errors
+
+def lint(text: str, label: str, require_disclaimer: bool, disclaimer: str | None,
+         free_heading: str | None = None) -> None:
     text = html.unescape(text)
     errors = []
+    scan = text
+    if free_heading is not None:
+        needle = f'<h2 id="calc-heading">{free_heading}</h2>'
+        if text.count(needle) != 1:
+            errors.append('calculator heading must appear exactly once')
+        scan = text.replace(needle, '')
     if require_disclaimer and not (disclaimer or '').strip():
         errors.append('missing disclaimer')
     if require_disclaimer:
@@ -91,16 +135,16 @@ def lint(text: str, label: str, require_disclaimer: bool, disclaimer: str | None
             errors.append('missing privacy removal line')
     if 'remove' in label.lower() and REQUIRED_REMOVE not in text:
         errors.append('missing constant remove reply')
-    m = EMAIL_RE.search(text)
+    m = EMAIL_RE.search(scan.replace(EXAMPLE_EMAIL, ''))
     if m:
         errors.append(f'email address found: {m.group(0)}')
-    m = BANNED_RE.search(text)
+    m = BANNED_RE.search(scan)
     if m:
         errors.append(f'banned word found: {m.group(0)!r}')
     if errors:
         raise SystemExit(f'lint failed for {label}:\n  - ' + '\n  - '.join(errors))
 
-def features_html(items: list) -> str:
+def features_html(items: list, level: str = 'h2') -> str:
     if not items:
         raise SystemExit('features: need at least one planned feature')
     parts = []
@@ -110,7 +154,7 @@ def features_html(items: list) -> str:
         if not title or not body:
             raise SystemExit('features: each item needs title and body')
         parts.append(
-            f'    <li><h2>{esc(title)} <span class="tag">Planned</span></h2>'
+            f'    <li><{level}>{esc(title)} <span class="tag">Planned</span></{level}>'
             f'<p>{esc(body)}</p></li>'
         )
     return '\n'.join(parts)
@@ -213,6 +257,56 @@ def status_text(mid: str) -> str:
 def js_str(s: str) -> str:
     return json.dumps(s, ensure_ascii=True)
 
+def read_partial(name: str, ext: str, required: bool) -> str:
+    if not SLUG_RE.match(name):
+        raise SystemExit(f'calculator.partial: invalid name {name!r}')
+    path = os.path.join(CALC, f'{name}.{ext}')
+    if not os.path.isfile(path):
+        if required:
+            raise SystemExit(f'calculator partial missing: {path}')
+        return ''
+    with open(path, encoding='utf-8') as f:
+        return f.read().rstrip('\n') + '\n'
+
+def calc_tokens(cfg: dict, calc: dict, tokens: dict) -> tuple[dict, str | None]:
+    """Extra tokens for tpl/calculator.html. Returns (tokens, heading that needs the free allowlist or None)."""
+    name = (calc.get('partial') or '').strip()
+    heading = (calc.get('heading') or '').strip()
+    note = (calc.get('note') or '').strip()
+    noscript = (calc.get('noscript') or '').strip()
+    capture_line = (calc.get('capture_line') or '').strip()
+    if not (name and heading and note and noscript and capture_line):
+        raise SystemExit('calculator: partial, heading, note, noscript and capture_line are required')
+    free_heading = None
+    if BANNED_RE.search(heading):
+        reasons = free_heading_ok(heading, note)
+        if reasons:
+            raise SystemExit('calculator heading not allowed to use "free":\n  - ' + '\n  - '.join(reasons))
+        free_heading = heading
+    disclaimer = (cfg.get('disclaimer') or '').strip()
+    under_form = (f'    <p class="disc">{esc(disclaimer)}</p>\n'
+                  if calc.get('disclaimer_under_form') else '')
+    with open(os.path.join(TPL, 'calc-common.js'), encoding='utf-8') as f:
+        common_js = f.read().rstrip('\n')
+    out = dict(tokens)
+    out.update({
+        'CALC_HEADING': esc(heading),
+        'CALC_NOTE': esc(note),
+        'NOSCRIPT': esc(noscript),
+        'CALC_HTML': read_partial(name, 'calc.html', True),
+        'MATH_HTML': read_partial(name, 'math.html', True),
+        'AFTER_PRICE_HTML': read_partial(name, 'after-price.html', False),
+        'AFTER_FORM_HTML': read_partial(name, 'after-form.html', False),
+        'FEATURES_HEADING': esc((calc.get('features_heading') or 'What the planned tool adds').strip()),
+        'FEATURES': features_html(cfg.get('features') or [], 'h3'),
+        'FORM_HEADING': esc((calc.get('form_heading') or 'Join the launch list').strip()),
+        'CAPTURE_LINE': esc(capture_line),
+        'FORM_DISCLAIMER': under_form,
+        'COMMON_JS': common_js,
+        'CALC_JS': read_partial(name, 'js', True).rstrip('\n'),
+    })
+    return out, free_heading
+
 def render_test(cfg: dict, mode: str, prefix: str | None) -> tuple[str, str, str, str]:
     slug = (cfg.get('slug') or '').strip()
     if not SLUG_RE.match(slug) or slug in RESERVED:
@@ -230,7 +324,14 @@ def render_test(cfg: dict, mode: str, prefix: str | None) -> tuple[str, str, str
     base_path = f'/{prefix}/{slug}' if prefix else f'/{slug}'
     door_path = base_path + '/'
     remove_path = base_path + '/remove/'
-    robots_door = 'noindex, nofollow' if mode == 'preview' else 'noindex, follow'
+    calc = cfg.get('calculator')
+    seo = cfg.get('seo') is True
+    if seo and not calc:
+        raise SystemExit('seo mode needs a working calculator; pages without one stay noindex')
+    if mode == 'preview':
+        robots_door = 'noindex, nofollow'
+    else:
+        robots_door = 'index, follow' if seo else 'noindex, follow'
     robots_remove = 'noindex, nofollow' if mode == 'preview' else 'noindex'
 
     title = (cfg.get('title') or f'{name} | Quiet Utilities').strip()
@@ -269,7 +370,7 @@ def render_test(cfg: dict, mode: str, prefix: str | None) -> tuple[str, str, str
         'COMPARISON': comparison_html(cfg.get('comparison')),
         'PRICE_HEADING': esc(price_heading),
         'PRICE_BODY': esc(price_body),
-        'PLAN_BUTTONS': plans_html(plans),
+        'PLAN_BUTTONS': '' if calc else plans_html(plans),
         'DISCLAIMER': esc(disclaimer),
         'REMOVE_HREF': esc(remove_path),
         'REMOVE_URL': esc(remove_url),
@@ -279,7 +380,10 @@ def render_test(cfg: dict, mode: str, prefix: str | None) -> tuple[str, str, str
         'SLUG_JS': js_str(slug),
         'DEFAULT_TIER_JS': js_str(default_tier),
     }
-    door = open(os.path.join(TPL, 'fake-door.html'), encoding='utf-8').read()
+    free_heading = None
+    if calc:
+        tokens, free_heading = calc_tokens(cfg, calc, tokens)
+    door = open(os.path.join(TPL, 'calculator.html' if calc else 'fake-door.html'), encoding='utf-8').read()
     for k, v in tokens.items():
         door = door.replace('{{' + k + '}}', v)
     leftover = re.findall(r'\{\{[A-Z0-9_]+\}\}', door)
@@ -307,9 +411,24 @@ def render_test(cfg: dict, mode: str, prefix: str | None) -> tuple[str, str, str
         )
 
     # Lint page text, not the raw config keys that never appear (pass_bar etc. stay off the page).
-    lint(door, f'{slug} fake door', True, disclaimer)
+    lint(door, f'{slug} fake door', True, disclaimer, free_heading)
     lint(rem, f'{slug} remove', False, None)
     return door_path, remove_path, door, rem
+
+def sitemap_add(repo: str, loc: str, lastmod: str) -> bool:
+    """Add one <url> entry to sitemap.xml if it is not there. Returns True if the file changed."""
+    path = os.path.join(repo, 'sitemap.xml')
+    with open(path, encoding='utf-8') as f:
+        xml = f.read()
+    if loc in SITEMAP_RE.findall(xml):
+        return False
+    if '</urlset>' not in xml:
+        raise SystemExit('sitemap.xml has no </urlset>')
+    entry = f'  <url><loc>{loc}</loc><lastmod>{lastmod}</lastmod></url>\n'
+    xml = xml.replace('</urlset>', entry + '</urlset>', 1)
+    with open(path, 'w', encoding='utf-8') as f:
+        f.write(xml)
+    return True
 
 def write_page(repo: str, url_path: str, html_text: str) -> str:
     rel = url_path.strip('/')
@@ -328,6 +447,7 @@ def main() -> None:
     ap.add_argument('repo')
     ap.add_argument('--prefix', help='preview path prefix, e.g. preview-c4e1')
     ap.add_argument('--config', help='explicit config path (for _example.json)')
+    ap.add_argument('--lastmod', help='sitemap lastmod for seo pages, YYYY-MM-DD (default: today)')
     ap.add_argument('slugs', nargs='*')
     args = ap.parse_args()
     repo = os.path.abspath(args.repo)
@@ -364,6 +484,12 @@ def main() -> None:
         write_page(repo, remove_path, rem)
         built.append(door_path)
         built.append(remove_path)
+        if args.mode == 'live' and cfg.get('seo') is True:
+            lastmod = args.lastmod or datetime.date.today().isoformat()
+            if not re.match(r'^\d{4}-\d{2}-\d{2}$', lastmod):
+                raise SystemExit('--lastmod must be YYYY-MM-DD')
+            if sitemap_add(repo, ORIGIN + door_path, lastmod):
+                built.append('sitemap.xml')
     print('built', args.mode, ' '.join(built))
 
 if __name__ == '__main__':

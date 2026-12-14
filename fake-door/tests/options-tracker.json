@@ -1,0 +1,44 @@
+{
+  "slug": "options-tracker",
+  "name": "Options tracker: see your LEAPS and spreads in your net worth",
+  "seo": true,
+  "eyebrow": "For options holders",
+  "title": "Options-in-Net-Worth Calculator | Quiet Utilities",
+  "og_title": "Options-in-net-worth calculator",
+  "description": "Options-in-net-worth calculator: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn't available yet.",
+  "promise": "Enter your stock, cash and margin figures plus each option leg, and this calculator shows options inside your net worth. The options layer itself is in development and isn't available yet.",
+  "status_mid": "This page is a calculator and a launch list.",
+  "calculator": {
+    "partial": "options-tracker",
+    "heading": "Free options-in-net-worth calculator",
+    "note": "No email needed. The calculator works on this page, and what you type stays in your browser.",
+    "noscript": "This calculator and the launch list need JavaScript, which is turned off in your browser. The formulas below show how the figures are worked out.",
+    "capture_line": "This options layer is in development. Leave your email and we'll send one note when it launches.",
+    "disclaimer_under_form": true
+  },
+  "features": [
+    {
+      "title": "Grouped legs",
+      "body": "LEAPS, debit spreads and poor man's covered calls shown as one position instead of loose legs."
+    },
+    {
+      "title": "Rolls and adjusted basis",
+      "body": "Track each roll and see your adjusted basis as you go."
+    },
+    {
+      "title": "Options inside real net worth",
+      "body": "Your options value counted in your net worth, with margin netted."
+    },
+    {
+      "title": "Broker CSV import",
+      "body": "Planned: bring in your positions from a broker CSV export."
+    }
+  ],
+  "price_heading": "Planned price",
+  "price_body": "$49 a year (planned price) for the options layer. It isn't available yet, and nothing is charged.",
+  "disclaimer": "For education only, not investment advice. This calculator does not recommend trades.",
+  "footer_legal": "For education only, not investment advice. This calculator does not recommend trades. Adjusted basis here is a tracking figure, not a tax figure.",
+  "pass_bar": "15+ unique emails (leads, is_test = 0)",
+  "kill_bar": "<5 unique emails with >=500 first visits; if first visits are under 500, extend once to 2027-04-15, then park (traffic-limited, not a demand kill)",
+  "readout": "2027-03-01 (extend to 2027-04-15)"
+}
