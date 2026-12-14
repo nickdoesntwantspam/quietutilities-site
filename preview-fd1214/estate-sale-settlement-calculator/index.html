@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estate Sale Settlement Calculator | Quiet Utilities</title>
+  <meta name="description" content="Estate sale settlement calculator: enter gross sales, your commission rate, reimbursed expenses and card fees to see commission, client payout and company net. The planned estate-sale manager is in development and isn&#x27;t available yet.">
+  <link rel="canonical" href="https://quietutilities.com/preview-fd1214/estate-sale-settlement-calculator/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Estate sale settlement calculator">
+  <meta property="og:description" content="Estate sale settlement calculator: enter gross sales, your commission rate, reimbursed expenses and card fees to see commission, client payout and company net. The planned estate-sale manager is in development and isn&#x27;t available yet.">
+  <meta property="og:url" content="https://quietutilities.com/preview-fd1214/estate-sale-settlement-calculator/">
+  <meta property="og:type" content="website">
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+    :root { --bg:#f4f1ea; --card:#fffcf7; --ink:#1c1916; --muted:#524d45; --line:#e3ddd3; --accent:#1f4d3a; --accent-hover:#16382a; --focus:#0b6e4f; --shadow:0 1px 2px rgba(28,25,22,.06),0 12px 32px rgba(28,25,22,.06); }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html,body { margin:0; padding:0; }
+    html { scroll-padding-bottom:7rem; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; font-size:1.0625rem; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+    .wrap { width:min(70rem,calc(100% - 2rem)); margin:0 auto; padding:.5rem 0 2.5rem; }
+    header.site { width:min(70rem,calc(100% - 2rem)); margin:0 auto; }
+    header.site a { display:inline-block; min-height:2.75rem; line-height:2.75rem; font-weight:700; font-size:1rem; letter-spacing:-.01em; color:var(--ink); text-decoration:none; }
+    .narrow { max-width:42rem; }
+    .eyebrow { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 .35rem; }
+    h1 { font-size:clamp(1.5rem,5.4vw,2.4rem); line-height:1.15; letter-spacing:-.03em; font-weight:700; margin:0 0 .5rem; max-width:44rem; }
+    h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; line-height:1.25; }
+    h3 { font-size:1.05rem; letter-spacing:-.02em; margin:0 0 .3rem; }
+    .lede { font-size:1rem; color:var(--muted); margin:0; max-width:44rem; }
+    .status { margin:.6rem 0 0; padding:.5rem .75rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; font-size:.95rem; line-height:1.4; color:#4a3b00; max-width:44rem; }
+    section { margin-top:1.6rem; }
+    section.calc { margin-top:.8rem; }
+    .calc-note { margin:0 0 .5rem; color:var(--muted); font-size:.95rem; line-height:1.4; }
+    .calc-layout { display:block; }
+    .calc-box, .res-card { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:.8rem .95rem 1rem; box-shadow:var(--shadow); }
+    .res-card { margin-top:1rem; }
+    .eg { margin:0 0 .5rem; font-size:.95rem; font-weight:700; color:var(--accent); }
+    .field { margin:0 0 .8rem; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+    @media (max-width: 360px) { .row2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:.95rem; font-weight:700; margin-bottom:.25rem; line-height:1.3; }
+    input[type="text"], input[type="email"], select { width:100%; min-height:2.75rem; font:inherit; font-size:1rem; color:var(--ink); background:#fff; border:1px solid #8a8378; border-radius:.6rem; padding:.55rem .75rem; }
+    input[aria-invalid="true"] { border-color:#a3261b; border-width:2px; }
+    .hint { margin:.25rem 0 0; font-size:.9rem; color:var(--muted); line-height:1.35; }
+    .field-err { margin:.25rem 0 0; font-size:.95rem; color:#a3261b; }
+    fieldset.leg { margin:0 0 .9rem; border:1px solid var(--line); border-radius:.7rem; padding:.55rem .75rem .35rem; background:#fff; min-width:0; }
+    fieldset.leg legend { font-weight:700; padding:0 .3rem; font-size:1rem; }
+    details.basis, details.tier { margin:.1rem 0 .6rem; }
+    details summary { cursor:pointer; font-weight:700; min-height:2.75rem; display:flex; align-items:center; font-size:.95rem; }
+    .btn { display:block; width:100%; min-height:2.75rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn[disabled] { opacity:.7; cursor:default; }
+    .textbtns { display:flex; flex-wrap:wrap; gap:.2rem 1.1rem; margin:.2rem 0 0; }
+    .textbtn { font:inherit; font-weight:700; color:var(--accent); background:none; border:0; padding:.55rem 0; min-height:2.75rem; cursor:pointer; text-decoration:underline; }
+    .textbtn[disabled] { opacity:.5; cursor:default; text-decoration:none; }
+    .btn:focus,input:focus,select:focus,a:focus,summary:focus,.textbtn:focus { outline:2px solid var(--focus); outline-offset:2px; }
+    .res-label { margin:0; font-size:.95rem; font-weight:700; color:var(--muted); }
+    .res-big { margin:0 0 .6rem; font-size:clamp(1.7rem,7vw,2.3rem); font-weight:700; letter-spacing:-.03em; line-height:1.15; }
+    .res-rows { margin:0 0 .6rem; }
+    .res-rows div { display:flex; justify-content:space-between; gap:1rem; padding:.3rem 0; border-top:1px solid var(--line); font-size:1rem; }
+    .res-rows dt { color:var(--muted); }
+    .res-rows dd { margin:0; font-weight:700; text-align:right; }
+    .res-msg { margin:0; font-size:1rem; color:var(--muted); }
+    .res-note { margin:.5rem 0 0; font-size:1rem; color:var(--ink); }
+    .disc { margin:.7rem 0 0; font-size:1rem; color:var(--ink); }
+    .cards { list-style:none; margin:.7rem 0 0; padding:0; display:grid; gap:.85rem; }
+    .cards li { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:.9rem 1.05rem 1rem; box-shadow:var(--shadow); }
+    .cards p { margin:0; color:var(--muted); font-size:1rem; }
+    .tag { display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#4a3b00; background:#fff1c2; border-radius:.3rem; padding:.05rem .4rem; margin-left:.4rem; vertical-align:middle; }
+    .price, .capture-box { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.15rem 1.2rem; box-shadow:var(--shadow); }
+    .price p { margin:0; color:var(--muted); font-size:1rem; }
+    .capture-box p { margin:0 0 .8rem; color:var(--muted); font-size:1rem; }
+    .capture-box p.disc { color:var(--ink); margin:.8rem 0 0; }
+    .small { font-size:1rem; color:var(--muted); margin:.8rem 0 0; }
+    .small a { display:inline-block; min-height:2.75rem; padding:.6rem 0; line-height:1.4; overflow-wrap:anywhere; }
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .err { margin:.2rem 0 .75rem; font-size:1rem; color:#a3261b; }
+    #done { margin-top:1.1rem; padding:1rem; background:#e8f3ec; border:1px solid #9cc7ac; border-radius:.6rem; }
+    #done p { margin:0 0 .5rem; color:var(--ink); }
+    #done p:last-child { margin:0; }
+    a { color:var(--accent); }
+    .math p, .math li, .notcover li, .notcover p, .pricing-line { font-size:1rem; color:var(--muted); }
+    .math ul, .notcover ul { margin:.3rem 0 .5rem; padding-left:1.2rem; }
+    .math .check { color:var(--ink); }
+    .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:.7rem; background:#fff; margin:.6rem 0 0; -webkit-overflow-scrolling:touch; }
+    table.stack { border-collapse:collapse; width:100%; font-size:.9rem; overflow-wrap:break-word; }
+    table.stack th, table.stack td { border-top:1px solid var(--line); padding:.5rem .6rem; text-align:left; vertical-align:top; }
+    table.stack thead th { border-top:0; font-size:.8rem; }
+    table.stack tr.grp td { font-weight:700; background:#f4f1ea; }
+    table.stack td.num, table.stack th.num { text-align:right; }
+    .tbl-h { margin:.9rem 0 0; font-size:1rem; font-weight:700; }
+    .noscript-msg { margin:.4rem 0 0; padding:.6rem .8rem; background:#fff; border:1px solid var(--line); border-radius:.6rem; font-size:1rem; }
+    html:not(.js) .results-col { display:none; }
+    @media (max-width: 600px) {
+      table.stack thead { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+      table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display:block; width:100%; }
+      table.stack tr { border:1px solid var(--line); border-radius:.7rem; margin:0 0 .7rem; padding:.6rem .8rem; background:#fff; }
+      table.stack td { border:0; padding:.25rem 0; text-align:left !important; }
+      table.stack td:first-child { font-size:1.02rem; font-weight:700; padding-top:0; }
+      table.stack td[data-label]::before { content:attr(data-label); display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:.05rem; }
+      table.stack td.empty { display:none; }
+      .tablewrap { overflow:visible; border:0; background:transparent; }
+    }
+    .sticky-bar { display:none; }
+    @media (max-width: 799px) {
+      .sticky-bar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:20; min-height:2.75rem; align-items:center; justify-content:space-between; gap:.75rem; background:var(--card); border-top:1px solid var(--line); padding:.45rem 1rem calc(.45rem + env(safe-area-inset-bottom, 0px)); box-shadow:0 -6px 18px rgba(28,25,22,.1); }
+      .sticky-bar[hidden] { display:none !important; }
+      .sticky-bar .fig { font-weight:700; font-size:.95rem; }
+      .sticky-bar a { min-height:2.75rem; display:inline-flex; align-items:center; font-weight:700; }
+      body.has-sticky { padding-bottom:7rem; }
+    }
+    @media (min-width: 800px) {
+      .calc-layout { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; align-items:start; }
+      .results-col { position:sticky; top:1rem; }
+      .res-card { margin-top:0; }
+      .sticky-bar { display:none !important; }
+    }
+    footer { width:min(70rem,calc(100% - 2rem)); margin:0 auto; padding:1.15rem 0 2.5rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+    footer p { margin:0 0 .6rem; max-width:48rem; }
+    footer p.disc { font-size:1rem; color:var(--ink); }
+    footer a { display:inline-block; min-height:2.75rem; padding:.7rem 0; line-height:1.3; }
+  </style>
+</head>
+<body>
+<header class="site"><a href="/">Quiet Utilities</a></header>
+<main class="wrap">
+  <p class="eyebrow">For estate sale companies</p>
+  <h1>Estate sale settlement calculator for estate sale companies</h1>
+  <p class="lede">Enter the gross sales, your company&#x27;s commission rate and the sale&#x27;s expenses to see the commission, the client&#x27;s payout and your net. The estate-sale manager itself is in development and isn&#x27;t available yet.</p>
+  <p class="status">Not built yet. This page is a calculator and a launch list. Nothing is charged, and we won&#x27;t ask for payment details.</p>
+
+  <section class="calc" aria-labelledby="calc-heading">
+    <h2 id="calc-heading">Free settlement and commission calculator</h2>
+    <p class="calc-note">No email needed. The calculator works on this page, and what you type stays in your browser.</p>
+    <noscript><p class="noscript-msg">This calculator and the launch list need JavaScript, which is turned off in your browser. The formulas below show how the figures are worked out.</p></noscript>
+    <div class="calc-layout">
+      <div class="inputs-col">
+        <form id="calc" class="calc-box" novalidate autocomplete="off">
+          <p class="eg">Example figures — replace with your own.</p>
+          <div class="field">
+            <label for="g">Gross sales for the sale ($)</label>
+            <input id="g" type="text" inputmode="decimal" autocomplete="off" value="20,000" aria-describedby="g-hint">
+            <p class="hint" id="g-hint">Total sold, not counting any sales tax collected from buyers.</p>
+            <p class="field-err" id="g-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c">Company commission rate (%)</label>
+            <input id="c" type="text" inputmode="decimal" autocomplete="off" value="40" aria-describedby="c-hint">
+            <p class="hint" id="c-hint">The share of gross sales the company keeps. If you quote a split where the client keeps 60%, enter 40.</p>
+            <p class="field-err" id="c-err" hidden></p>
+          </div>
+          <details class="tier" id="tier">
+            <summary>Optional: tiered commission</summary>
+          <div class="field">
+            <label for="t">Tier threshold ($)</label>
+            <input id="t" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="t-hint">
+            <p class="hint" id="t-hint">Gross sales up to this amount use the rate above.</p>
+            <p class="field-err" id="t-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c2">Company commission rate above the threshold (%)</label>
+            <input id="c2" type="text" inputmode="decimal" autocomplete="off" value="">
+            <p class="field-err" id="c2-err" hidden></p>
+          </div>
+          </details>
+          <div class="field">
+            <label for="e">Sale expenses the client reimburses ($)</label>
+            <input id="e" type="text" inputmode="decimal" autocomplete="off" value="500" aria-describedby="e-hint">
+            <p class="hint" id="e-hint">Subtracted from the client's payout after commission. They don't reduce the amount commission is figured on.</p>
+            <p class="field-err" id="e-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f">Card processing fees passed to the client ($)</label>
+            <input id="f" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="f-hint">
+            <p class="hint" id="f-hint">Subtracted from the client's payout after commission, like the expenses above.</p>
+            <p class="field-err" id="f-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="k">Company costs for the sale ($, optional)</label>
+            <input id="k" type="text" inputmode="decimal" autocomplete="off" value="1,200" aria-describedby="k-hint">
+            <p class="hint" id="k-hint">Your own costs for this sale. Used only for company net.</p>
+            <p class="field-err" id="k-err" hidden></p>
+          </div>
+          <div class="textbtns">
+            <button type="button" class="textbtn" id="reset">Reset to example</button>
+            <button type="button" class="textbtn" id="clear">Clear all</button>
+          </div>
+        </form>
+      </div>
+      <div class="results-col">
+        <div class="res-card"><div id="results" role="status" aria-live="polite"></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="math narrow" id="how-the-math-works">
+    <h2>How the math works</h2>
+    <p>Commission is figured on gross sales, not counting any sales tax collected from buyers. Expenses and card fees come off after commission.</p>
+    <ul>
+      <li>Company commission = gross sales × company commission rate ÷ 100.</li>
+      <li>With a tier: company commission = (gross sales up to the threshold × the first rate ÷ 100) + (gross sales above the threshold × the second rate ÷ 100).</li>
+      <li>Client payout = gross sales − company commission − reimbursed expenses − card fees passed to the client.</li>
+      <li>Company revenue from the sale = company commission + reimbursed expenses + card fees.</li>
+      <li>Company net = company commission − your costs for the sale.</li>
+    </ul>
+    <p class="check">Check figures for the example: on $20,000.00 at 40%, company commission is $8,000.00, client payout is $11,500.00, company revenue from the sale is $8,500.00, and company net is $6,800.00. With a $10,000 threshold and a 30% rate above it, commission is $7,000.00.</p>
+  </section>
+
+
+  <section class="features narrow">
+    <h2>What the planned tool adds</h2>
+    <ul class="cards">
+    <li><h3>Sale inventory list <span class="tag">Planned</span></h3><p>Keep every item in a sale in one list.</p></li>
+    <li><h3>Pricing <span class="tag">Planned</span></h3><p>Set and adjust prices item by item.</p></li>
+    <li><h3>Per-sale settlement summary <span class="tag">Planned</span></h3><p>See gross sales, commission, expenses and company net for each sale.</p></li>
+    <li><h3>Client payout summary <span class="tag">Planned</span></h3><p>A payout summary you can give each client.</p></li>
+    </ul>
+  </section>
+
+  <section class="price narrow" id="planned-price">
+    <h2>Planned price</h2>
+    <p>About $29–$39 a month (planned price) for the estate-sale manager. It isn&#x27;t available yet, and nothing is charged.</p>
+  </section>
+
+  <section class="pricing narrow" aria-label="Pricing approach">
+    <p class="pricing-line">Most estate-sale software charges per sale or tiers its monthly price up as you grow. Ours is planned as one flat monthly price.</p>
+  </section>
+  <section class="notcover narrow" id="not-covered">
+    <h2>What this calculator doesn't cover</h2>
+    <p>Expenses deducted before commission, minimum fees, and sliding splits that work differently from the tier above.</p>
+  </section>
+
+  <section class="capture-box narrow" id="launch-list">
+    <h2>Join the launch list</h2>
+    <p>This estate-sale manager is in development. Leave your email and we&#x27;ll send one note when it launches.</p>
+    <form id="capture" novalidate>
+      <label for="email">Your email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="submit">Join the launch list</button>
+      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <a href="/preview-fd1214/estate-sale-settlement-calculator/remove/">https://quietutilities.com/preview-fd1214/estate-sale-settlement-calculator/remove/</a>.</p>
+    </form>
+    <div id="done" hidden role="status" tabindex="-1">
+      <p><strong>You're on the list.</strong></p>
+      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <a href="/preview-fd1214/estate-sale-settlement-calculator/remove/">https://quietutilities.com/preview-fd1214/estate-sale-settlement-calculator/remove/</a>.</p>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <p class="disc">Results are arithmetic from the numbers you enter. Commission rates and deductions are whatever you and your client agree; this page provides no contract terms or legal advice.</p>
+  <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. If you submit your email, we store it.</p>
+  <p><a href="/preview-fd1214/estate-sale-settlement-calculator/remove/">Remove your email</a></p>
+</footer>
+<div class="sticky-bar" id="sticky" hidden>
+  <span class="fig" id="sticky-fig"></span>
+  <a href="#results" id="sticky-link">See results</a>
+</div>
+<script>
+var QU = (function () {
+  var HUGE = 999999999;
+  var MINUS = '\u2212';
+
+  // parse(raw, { pct }) -> { blank: true } | { err: true } | { v: number }
+  function parse(raw, opts) {
+    var s = String(raw == null ? '' : raw).replace(/\u2212/g, '-').replace(/[\s$,]/g, '');
+    if (opts && opts.pct) s = s.replace(/%/g, '');
+    if (s === '') return { blank: true };
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return { err: true };
+    return { v: Number(s) };
+  }
+
+  // Round to cents, half away from zero. toPrecision(15) drops float noise such as 2.4999999999999996.
+  function round2(x) {
+    var a = Math.abs(x);
+    var r = Math.round(Number((a * 100).toPrecision(15))) / 100;
+    return x < 0 ? -r : r;
+  }
+
+  // Money as USD with a thousands separator and a real minus sign. plus: show + on positives.
+  function fmt(x, plus) {
+    var r = round2(x);
+    var s = Math.abs(r).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (r < 0) return MINUS + '$' + s;
+    return (plus && r > 0 ? '+' : '') + '$' + s;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function isWhole(v) { return Math.floor(v) === v; }
+
+  var toolUseSent = false;
+  var tracker = null;
+
+  // Starts page tracking and the email form. Safe to skip when there is no document (unit tests).
+  function start(SLUG) {
+    if (typeof document === 'undefined') return;
+    var API = 'https://lb-events.nick-apps.workers.dev';
+    var PATH = location.pathname;
+    var q = new URLSearchParams(location.search);
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+    var first = null;
+    try {
+      var k = 'qu_seen_' + SLUG;
+      first = localStorage.getItem(k) ? 0 : 1;
+      if (first) localStorage.setItem(k, '1');
+    } catch (e) { first = null; }
+    var UTM_LEN = { utm_source: 80, utm_medium: 80, utm_campaign: 80, utm_content: 120, utm_term: 120 };
+    var CLICK_LEN = { gclid: 200, gbraid: 200, wbraid: 200 };
+    function clip(v, n) { v = (v || '').trim(); return v ? v.slice(0, n) : ''; }
+    function base() {
+      var o = { path: PATH, test_id: SLUG, via: clip(q.get('via'), 20), ref: ref, pv: pv };
+      Object.keys(UTM_LEN).forEach(function (key) { o[key] = clip(q.get(key), UTM_LEN[key]); });
+      Object.keys(CLICK_LEN).forEach(function (key) { o[key] = clip(q.get(key), CLICK_LEN[key]); });
+      return o;
+    }
+    function send(url, obj) {
+      return fetch(API + url, { method: 'POST', body: JSON.stringify(obj), headers: { 'Content-Type': 'text/plain' }, keepalive: true, credentials: 'omit' });
+    }
+    function track(event, tier, firstVisit) {
+      var o = base(); o.event = event; if (tier) o.tier = tier;
+      if (firstVisit !== undefined && firstVisit !== null) o.first_visit = firstVisit;
+      try { send('/e', o).catch(function () {}); } catch (e) {}
+    }
+    tracker = track;
+    track('page_view', null, first);
+
+    var form = document.getElementById('capture'), email = document.getElementById('email'),
+        err = document.getElementById('err'), done = document.getElementById('done'),
+        btn = document.getElementById('submit');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      err.hidden = true;
+      email.removeAttribute('aria-invalid');
+      email.setAttribute('aria-describedby', 'priv');
+      var v = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+        err.textContent = 'Enter a valid email address, like name@example.com.';
+        err.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        email.setAttribute('aria-describedby', 'priv err');
+        email.focus();
+        return;
+      }
+      btn.disabled = true;
+      var o = base(); o.email = v; o.tier = 'launch'; o.website = document.getElementById('website').value;
+      send('/s', o).then(function (r) {
+        if (!r.ok) throw new Error('bad');
+        form.hidden = true; done.hidden = false; done.focus();
+      }).catch(function () {
+        btn.disabled = false;
+        err.textContent = 'Something went wrong and your email was not saved. Please try again in a minute.';
+        err.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        email.setAttribute('aria-describedby', 'priv err');
+      });
+    });
+  }
+
+  // First visitor edit of any calculator field, once per page load.
+  function toolUse() {
+    if (toolUseSent || !tracker) return;
+    toolUseSent = true;
+    tracker('tool_use', 'calc');
+  }
+
+  return { HUGE: HUGE, MINUS: MINUS, parse: parse, round2: round2, fmt: fmt, esc: esc, isWhole: isWhole, start: start, toolUse: toolUse };
+})();
+</script>
+<script>
+// Estate-sale settlement calculator. Pure math in QU.estateCalc; the UI part runs only in a browser.
+QU.estateCalc = function (st) {
+  var NUM = 'Enter a number.', BLANK = 'Enter this figure.', POS = 'Enter 0 or a positive amount.', PCT = 'Enter a percentage from 0 to 100.';
+  var errors = {}, invalid = false, blank = false, huge = false;
+  var v = {};
+  function note(key, e) { errors[key] = e; if (e.blank) blank = true; else invalid = true; }
+  function amount(key, raw, required) {
+    var p = QU.parse(raw, { pct: true });
+    if (p.blank) { if (required) note(key, { blank: true, msg: BLANK }); else v[key] = 0; return; }
+    if (p.err) return note(key, { msg: NUM });
+    if (p.v < 0) return note(key, { msg: POS });
+    if (p.v > QU.HUGE) huge = true;
+    v[key] = p.v;
+  }
+  function rate(key, raw, required) {
+    var p = QU.parse(raw, { pct: true });
+    if (p.blank) { if (required) note(key, { blank: true, msg: BLANK }); return; }
+    if (p.err) return note(key, { msg: NUM });
+    if (p.v < 0 || p.v > 100) return note(key, { msg: PCT });
+    v[key] = p.v;
+  }
+  amount('g', st.g, true);
+  rate('c', st.c, true);
+  if (st.tierOpen) { amount('t', st.t, true); rate('c2', st.c2, true); }
+  amount('e', st.e, false);
+  amount('f', st.f, false);
+  amount('k', st.k, false);
+  if (invalid) return { status: 'invalid', errors: errors };
+  if (blank) return { status: 'empty', errors: errors };
+  if (huge) return { status: 'huge', errors: errors };
+  var commission = st.tierOpen
+    ? Math.min(v.g, v.t) * v.c / 100 + Math.max(v.g - v.t, 0) * v.c2 / 100
+    : v.g * v.c / 100;
+  var res = {
+    status: 'ok', errors: errors, g: v.g, e: v.e, f: v.f, k: v.k,
+    commission: commission,
+    payout: v.g - commission - v.e - v.f,
+    revenue: commission + v.e + v.f,
+    net: commission - v.k
+  };
+  if ([res.commission, res.payout, res.revenue, res.net].some(function (x) { return Math.abs(x) > QU.HUGE; })) {
+    return { status: 'huge', errors: errors };
+  }
+  return res;
+};
+
+QU.estateRender = function (res) {
+  var f = QU.fmt;
+  if (res.status === 'huge') return '<p class="res-msg">That amount is larger than this calculator can display clearly. Check the figures.</p>';
+  if (res.status !== 'ok') return '<p class="res-msg">Enter the sale figures to see the settlement.</p>';
+  var h = '<p class="res-label">Client payout</p><p class="res-big">' + f(res.payout) + '</p>' +
+    '<p class="hint">What the client receives after commission, reimbursed expenses and card fees.</p>';
+  if (QU.round2(res.payout) < 0) {
+    h += '<p class="res-note">Deductions are larger than gross sales in these figures, so the client payout is negative.</p>';
+  }
+  h += '<dl class="res-rows">' +
+    '<div><dt>Company commission</dt><dd>' + f(res.commission) + '</dd></div>' +
+    '<div><dt>Company revenue from the sale</dt><dd>' + f(res.revenue) + '</dd></div>' +
+    '<div><dt>Company net</dt><dd>' + f(res.net) + '</dd></div></dl>';
+  h += '<div class="tablewrap"><table class="stack"><thead><tr><th>Item</th><th class="num">Amount</th></tr></thead><tbody>';
+  [['Gross sales', res.g], ['Company commission', res.commission], ['Reimbursed expenses', res.e],
+   ['Card fees passed to client', res.f], ['Client payout', res.payout], ['Company costs', res.k], ['Company net', res.net]]
+    .forEach(function (r) { h += '<tr><td>' + r[0] + '</td><td class="num" data-label="Amount">' + f(r[1]) + '</td></tr>'; });
+  h += '</tbody></table></div>';
+  h += '<p class="res-note">Figures are rounded to the cent, half away from zero.</p>';
+  h += '<p class="res-note">Results are arithmetic from the numbers you enter. Commission rates and deductions are whatever you and your client agree; this page provides no contract terms or legal advice.</p>';
+  return h;
+};
+
+if (typeof document !== 'undefined') (function () {
+  var form = document.getElementById('calc'), results = document.getElementById('results'),
+      tier = document.getElementById('tier'), bar = document.getElementById('sticky'), barFig = document.getElementById('sticky-fig');
+  var ids = ['g', 'c', 't', 'c2', 'e', 'f', 'k'];
+  var el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
+  var initial = {}; ids.forEach(function (i) { initial[i] = el[i].value; });
+  var touched = new WeakSet(), timer = null;
+
+  function readState() {
+    var st = { tierOpen: tier.open };
+    ids.forEach(function (i) { st[i] = el[i].value; });
+    return st;
+  }
+  function showErr(id, e) {
+    var input = el[id], errEl = document.getElementById(id + '-err'), hint = document.getElementById(id + '-hint');
+    var show = e && (!e.blank || touched.has(input));
+    errEl.hidden = !show; errEl.textContent = show ? e.msg : '';
+    if (show) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    var d = [];
+    if (hint) d.push(hint.id);
+    if (show) d.push(errEl.id);
+    if (d.length) input.setAttribute('aria-describedby', d.join(' ')); else input.removeAttribute('aria-describedby');
+  }
+  function render() {
+    var res = QU.estateCalc(readState());
+    ids.forEach(function (i) { showErr(i, res.errors[i]); });
+    results.innerHTML = QU.estateRender(res);
+    if (res.status === 'ok') {
+      barFig.textContent = 'Client payout ' + QU.fmt(res.payout);
+      bar.hidden = false; document.body.classList.add('has-sticky');
+    } else {
+      bar.hidden = true; document.body.classList.remove('has-sticky');
+    }
+  }
+  function later() { clearTimeout(timer); timer = setTimeout(render, 50); }
+  form.addEventListener('input', function (ev) { touched.add(ev.target); QU.toolUse(); later(); });
+  form.addEventListener('focusout', function (ev) { if (ev.target.tagName === 'INPUT') { touched.add(ev.target); render(); } });
+  tier.addEventListener('toggle', render);
+  document.getElementById('reset').addEventListener('click', function () {
+    touched = new WeakSet(); ids.forEach(function (i) { el[i].value = initial[i]; });
+    tier.open = false; render(); el.g.focus();
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    touched = new WeakSet(); ids.forEach(function (i) { el[i].value = ''; });
+    render(); el.g.focus();
+  });
+  render();
+})();
+QU.start("estate-sale-settlement-calculator");
+</script>
+</body>
+</html>
