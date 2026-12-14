@@ -314,5 +314,31 @@ class PageContract(unittest.TestCase):
                 render(c, 'live')
 
 
+class UxCallsDec14(unittest.TestCase):
+    def test_options_clear_all_resets_multiplier_to_template_default_100(self):
+        # Clear all drops every leg and adds one fresh leg cloned from #leg-tpl,
+        # whose multiplier is the default 100, so a changed value (e.g. 10) goes back to 100.
+        src = slurp(os.path.join(FD, 'calc', 'options-tracker.js'))
+        handler = src[src.index("getElementById('clear')"):]
+        handler = handler[:handler.index('});')]
+        self.assertIn("legsEl.innerHTML = '';", handler)
+        self.assertIn('newLeg();', handler)
+        _, _, door, _ = render(cfg('options-tracker'))
+        tpl = door[door.index('<template id="leg-tpl">'):]
+        tpl = tpl[:tpl.index('</template>')]
+        m = re.search(r'data-f="k"[^>]*value="([^"]*)"', tpl)
+        self.assertIsNotNone(m)
+        self.assertEqual(m.group(1), '100')
+
+    def test_optional_expanders_have_aria_hidden_chevron(self):
+        for slug, label, count in (('estate-sale-settlement-calculator', 'Optional: tiered commission', 1),
+                                   ('options-tracker', 'Adjusted basis (optional)', 3)):
+            _, _, door, _ = render(cfg(slug))
+            needle = f'<summary><span class="chev" aria-hidden="true"></span>{label}</summary>'
+            self.assertEqual(door.count(needle), count, slug)
+        self.assertIn(r'content:"\25B8"', door)
+        self.assertIn(r'content:"\25BE"', door)
+
+
 if __name__ == '__main__':
     unittest.main()
