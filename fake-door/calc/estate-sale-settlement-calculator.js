@@ -48,7 +48,7 @@ QU.estateRender = function (res) {
   var f = QU.fmt;
   if (res.status === 'huge') return '<p class="res-msg">That amount is larger than this calculator can display clearly. Check the figures.</p>';
   if (res.status !== 'ok') return '<p class="res-msg">Enter the sale figures to see the settlement.</p>';
-  var h = '<p class="res-label">Client payout</p><p class="res-big">' + f(res.payout) + '</p>' +
+  var h = '<div class="res-pin"><p class="res-label">Client payout</p><p class="res-big">' + f(res.payout) + '</p></div>' +
     '<p class="hint">What the client receives after commission, reimbursed expenses and card fees.</p>';
   if (QU.round2(res.payout) < 0) {
     h += '<p class="res-note">Deductions are larger than gross sales in these figures, so the client payout is negative.</p>';

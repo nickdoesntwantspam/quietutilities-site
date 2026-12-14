@@ -357,5 +357,40 @@ class UxCallsDec14(unittest.TestCase):
         self.assertIn(r'content:"\25BE"', door)
 
 
+class EstatePinBlockDec14(unittest.TestCase):
+    """UX E1: the pinned Client payout label and figure are one sticky block at top: 0."""
+
+    def test_estate_payout_label_and_figure_are_wrapped_in_one_pin_block(self):
+        src = slurp(os.path.join(FD, 'calc', 'estate-sale-settlement-calculator.js'))
+        self.assertIn('<div class="res-pin"><p class="res-label">Client payout</p><p class="res-big">', src)
+        self.assertIn("</p></div>' +", src)
+        _, _, opts, _ = render(cfg('options-tracker'))
+        self.assertNotIn('res-pin', slurp(os.path.join(FD, 'calc', 'options-tracker.js')))
+        self.assertNotIn('class="pin-payout"', opts)
+
+    def test_pin_block_sticks_at_top_zero_with_card_background_and_bottom_border(self):
+        _, _, door, _ = render(cfg('estate-sale-settlement-calculator'))
+        mq = door.index('@media (min-width: 800px)')
+        block = door.index('.pin-payout .res-pin {')
+        self.assertGreater(block, mq, 'pin rules must stay inside the 800px media query')
+        rule = door[block:door.index('}', block)]
+        for decl in ('position:sticky', 'top:0', 'background:var(--card)', 'padding:1rem .95rem 0'):
+            self.assertIn(decl, rule)
+        big = door.index('.pin-payout .res-pin .res-big {')
+        rule = door[big:door.index('}', big)]
+        for decl in ('padding-bottom:.5rem', 'border-bottom:1px solid var(--line)'):
+            self.assertIn(decl, rule)
+        self.assertNotIn('.pin-payout .res-label { position:sticky', door)
+        self.assertNotIn('.pin-payout .res-big { position:sticky', door)
+
+    def test_live_build_has_no_preview_paths_and_live_remove_links(self):
+        for slug in ('options-tracker', 'estate-sale-settlement-calculator'):
+            _, _, door, rem = render(cfg(slug), 'live')
+            self.assertNotIn('preview-', door, slug)
+            self.assertNotIn('preview-', rem, slug)
+            self.assertIn(f'href="/{slug}/remove/"', door)
+            self.assertIn(f'https://quietutilities.com/{slug}/remove/', door)
+
+
 if __name__ == '__main__':
     unittest.main()
