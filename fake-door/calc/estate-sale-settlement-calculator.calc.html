@@ -1,0 +1,58 @@
+    <div class="calc-layout">
+      <div class="inputs-col">
+        <form id="calc" class="calc-box" novalidate autocomplete="off">
+          <p class="eg">Example figures — replace with your own.</p>
+          <div class="field">
+            <label for="g">Gross sales for the sale ($)</label>
+            <input id="g" type="text" inputmode="decimal" autocomplete="off" value="20,000" aria-describedby="g-hint">
+            <p class="hint" id="g-hint">Total sold, not counting any sales tax collected from buyers.</p>
+            <p class="field-err" id="g-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c">Company commission rate (%)</label>
+            <input id="c" type="text" inputmode="decimal" autocomplete="off" value="40" aria-describedby="c-hint">
+            <p class="hint" id="c-hint">The share of gross sales the company keeps. If you quote a split where the client keeps 60%, enter 40.</p>
+            <p class="field-err" id="c-err" hidden></p>
+          </div>
+          <details class="tier" id="tier">
+            <summary>Optional: tiered commission</summary>
+          <div class="field">
+            <label for="t">Tier threshold ($)</label>
+            <input id="t" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="t-hint">
+            <p class="hint" id="t-hint">Gross sales up to this amount use the rate above.</p>
+            <p class="field-err" id="t-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="c2">Company commission rate above the threshold (%)</label>
+            <input id="c2" type="text" inputmode="decimal" autocomplete="off" value="">
+            <p class="field-err" id="c2-err" hidden></p>
+          </div>
+          </details>
+          <div class="field">
+            <label for="e">Sale expenses the client reimburses ($)</label>
+            <input id="e" type="text" inputmode="decimal" autocomplete="off" value="500" aria-describedby="e-hint">
+            <p class="hint" id="e-hint">Subtracted from the client's payout after commission. They don't reduce the amount commission is figured on.</p>
+            <p class="field-err" id="e-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="f">Card processing fees passed to the client ($)</label>
+            <input id="f" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="f-hint">
+            <p class="hint" id="f-hint">Subtracted from the client's payout after commission, like the expenses above.</p>
+            <p class="field-err" id="f-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="k">Company costs for the sale ($, optional)</label>
+            <input id="k" type="text" inputmode="decimal" autocomplete="off" value="1,200" aria-describedby="k-hint">
+            <p class="hint" id="k-hint">Your own costs for this sale. Used only for company net.</p>
+            <p class="field-err" id="k-err" hidden></p>
+          </div>
+          <div class="textbtns">
+            <button type="button" class="textbtn" id="reset">Reset to example</button>
+            <button type="button" class="textbtn" id="clear">Clear all</button>
+          </div>
+        </form>
+      </div>
+      <div class="results-col">
+        <div class="res-card"><div id="results" role="status" aria-live="polite"></div></div>
+      </div>
+    </div>

@@ -1,0 +1,101 @@
+    <div class="calc-layout">
+      <div class="inputs-col">
+        <form id="calc" class="calc-box" novalidate autocomplete="off">
+          <p class="eg">Example figures — replace with your own.</p>
+          <div class="field">
+            <label for="n">Other net worth outside options</label>
+            <input id="n" type="text" inputmode="decimal" autocomplete="off" value="100,000" aria-describedby="n-hint">
+            <p class="hint" id="n-hint">Cash, stocks and funds, minus debts other than margin. Can be negative if your debts are larger than your assets.</p>
+            <p class="field-err" id="n-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="m">Margin loan balance (optional)</label>
+            <input id="m" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="m-hint">
+            <p class="hint" id="m-hint">Margin loan balance. Use 0 if none.</p>
+            <p class="field-err" id="m-err" hidden></p>
+          </div>
+          <div id="legs">
+        <fieldset class="leg" data-leg>
+          <legend>Leg 1</legend>
+          <div class="row2">
+            <div class="field"><label data-lf="side" for="leg1-side">Side</label><select data-f="side" id="leg1-side"><option value="long" selected>Long</option><option value="short">Short</option></select></div>
+            <div class="field"><label data-lf="type" for="leg1-type">Type</label><select data-f="type" id="leg1-type"><option value="call" selected>Call</option><option value="put">Put</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="c" for="leg1-c">Contracts</label><input data-f="c" id="leg1-c" type="text" inputmode="decimal" autocomplete="off" value="1"><p class="field-err" data-ef="c" id="leg1-c-err" hidden></p></div>
+            <div class="field"><label data-lf="k" for="leg1-k">Multiplier (shares per contract)</label><input data-f="k" id="leg1-k" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="leg1-k-hint"><p class="hint" data-hf="k" id="leg1-k-hint">Usually 100 for US stock options. Change it for mini or adjusted contracts.</p><p class="field-err" data-ef="k" id="leg1-k-err" hidden></p></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="p" for="leg1-p">Current mark per share</label><input data-f="p" id="leg1-p" type="text" inputmode="decimal" autocomplete="off" value="25.00" aria-describedby="leg1-p-hint"><p class="hint" data-hf="p" id="leg1-p-hint">Use 0 for an option that expired worthless.</p><p class="field-err" data-ef="p" id="leg1-p-err" hidden></p></div>
+            <div class="field"><label data-lf="g" for="leg1-g">Position group (optional)</label><input data-f="g" id="leg1-g" type="text" autocomplete="off" value="PMCC" aria-describedby="leg1-g-hint"><p class="hint" data-hf="g" id="leg1-g-hint">Legs with the same group name are added together, for example "PMCC".</p></div>
+          </div>
+          <details class="basis" data-basis>
+            <summary>Adjusted basis (optional)</summary>
+            <div class="row2">
+              <div class="field"><label data-lf="o" for="leg1-o">Opening cost per share</label><input data-f="o" id="leg1-o" type="text" inputmode="decimal" autocomplete="off" value=""><p class="field-err" data-ef="o" id="leg1-o-err" hidden></p></div>
+              <div class="field"><label data-lf="r" for="leg1-r">Net roll cost per share</label><input data-f="r" id="leg1-r" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="leg1-r-hint"><p class="hint" data-hf="r" id="leg1-r-hint">Positive if you paid a net debit on rolls; negative if you received a net credit.</p><p class="field-err" data-ef="r" id="leg1-r-err" hidden></p></div>
+            </div>
+          </details>
+          <button type="button" class="textbtn" data-remove>Remove</button>
+        </fieldset>
+        <fieldset class="leg" data-leg>
+          <legend>Leg 2</legend>
+          <div class="row2">
+            <div class="field"><label data-lf="side" for="leg2-side">Side</label><select data-f="side" id="leg2-side"><option value="long">Long</option><option value="short" selected>Short</option></select></div>
+            <div class="field"><label data-lf="type" for="leg2-type">Type</label><select data-f="type" id="leg2-type"><option value="call" selected>Call</option><option value="put">Put</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="c" for="leg2-c">Contracts</label><input data-f="c" id="leg2-c" type="text" inputmode="decimal" autocomplete="off" value="1"><p class="field-err" data-ef="c" id="leg2-c-err" hidden></p></div>
+            <div class="field"><label data-lf="k" for="leg2-k">Multiplier (shares per contract)</label><input data-f="k" id="leg2-k" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="leg2-k-hint"><p class="hint" data-hf="k" id="leg2-k-hint">Usually 100 for US stock options. Change it for mini or adjusted contracts.</p><p class="field-err" data-ef="k" id="leg2-k-err" hidden></p></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="p" for="leg2-p">Current mark per share</label><input data-f="p" id="leg2-p" type="text" inputmode="decimal" autocomplete="off" value="3.00" aria-describedby="leg2-p-hint"><p class="hint" data-hf="p" id="leg2-p-hint">Use 0 for an option that expired worthless.</p><p class="field-err" data-ef="p" id="leg2-p-err" hidden></p></div>
+            <div class="field"><label data-lf="g" for="leg2-g">Position group (optional)</label><input data-f="g" id="leg2-g" type="text" autocomplete="off" value="PMCC" aria-describedby="leg2-g-hint"><p class="hint" data-hf="g" id="leg2-g-hint">Legs with the same group name are added together, for example "PMCC".</p></div>
+          </div>
+          <details class="basis" data-basis>
+            <summary>Adjusted basis (optional)</summary>
+            <div class="row2">
+              <div class="field"><label data-lf="o" for="leg2-o">Opening cost per share</label><input data-f="o" id="leg2-o" type="text" inputmode="decimal" autocomplete="off" value=""><p class="field-err" data-ef="o" id="leg2-o-err" hidden></p></div>
+              <div class="field"><label data-lf="r" for="leg2-r">Net roll cost per share</label><input data-f="r" id="leg2-r" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="leg2-r-hint"><p class="hint" data-hf="r" id="leg2-r-hint">Positive if you paid a net debit on rolls; negative if you received a net credit.</p><p class="field-err" data-ef="r" id="leg2-r-err" hidden></p></div>
+            </div>
+          </details>
+          <button type="button" class="textbtn" data-remove>Remove</button>
+        </fieldset>
+          </div>
+          <p class="hint" id="legmax" role="status" hidden>You can enter up to 20 legs here.</p>
+          <div class="textbtns">
+            <button type="button" class="textbtn" id="add-leg">Add a leg</button>
+            <button type="button" class="textbtn" id="reset">Reset to example</button>
+            <button type="button" class="textbtn" id="clear">Clear all</button>
+          </div>
+        </form>
+        <template id="leg-tpl">
+        <fieldset class="leg" data-leg>
+          <legend>Leg __N__</legend>
+          <div class="row2">
+            <div class="field"><label data-lf="side" for="leg__N__-side">Side</label><select data-f="side" id="leg__N__-side"><option value="long" selected>Long</option><option value="short">Short</option></select></div>
+            <div class="field"><label data-lf="type" for="leg__N__-type">Type</label><select data-f="type" id="leg__N__-type"><option value="call" selected>Call</option><option value="put">Put</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="c" for="leg__N__-c">Contracts</label><input data-f="c" id="leg__N__-c" type="text" inputmode="decimal" autocomplete="off" value=""><p class="field-err" data-ef="c" id="leg__N__-c-err" hidden></p></div>
+            <div class="field"><label data-lf="k" for="leg__N__-k">Multiplier (shares per contract)</label><input data-f="k" id="leg__N__-k" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="leg__N__-k-hint"><p class="hint" data-hf="k" id="leg__N__-k-hint">Usually 100 for US stock options. Change it for mini or adjusted contracts.</p><p class="field-err" data-ef="k" id="leg__N__-k-err" hidden></p></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="p" for="leg__N__-p">Current mark per share</label><input data-f="p" id="leg__N__-p" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="leg__N__-p-hint"><p class="hint" data-hf="p" id="leg__N__-p-hint">Use 0 for an option that expired worthless.</p><p class="field-err" data-ef="p" id="leg__N__-p-err" hidden></p></div>
+            <div class="field"><label data-lf="g" for="leg__N__-g">Position group (optional)</label><input data-f="g" id="leg__N__-g" type="text" autocomplete="off" value="" aria-describedby="leg__N__-g-hint"><p class="hint" data-hf="g" id="leg__N__-g-hint">Legs with the same group name are added together, for example "PMCC".</p></div>
+          </div>
+          <details class="basis" data-basis>
+            <summary>Adjusted basis (optional)</summary>
+            <div class="row2">
+              <div class="field"><label data-lf="o" for="leg__N__-o">Opening cost per share</label><input data-f="o" id="leg__N__-o" type="text" inputmode="decimal" autocomplete="off" value=""><p class="field-err" data-ef="o" id="leg__N__-o-err" hidden></p></div>
+              <div class="field"><label data-lf="r" for="leg__N__-r">Net roll cost per share</label><input data-f="r" id="leg__N__-r" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="leg__N__-r-hint"><p class="hint" data-hf="r" id="leg__N__-r-hint">Positive if you paid a net debit on rolls; negative if you received a net credit.</p><p class="field-err" data-ef="r" id="leg__N__-r-err" hidden></p></div>
+            </div>
+          </details>
+          <button type="button" class="textbtn" data-remove>Remove</button>
+        </fieldset>
+        </template>
+      </div>
+      <div class="results-col">
+        <div class="res-card"><div id="results" role="status" aria-live="polite"></div></div>
+      </div>
+    </div>

@@ -1,0 +1,267 @@
+"""Tests for fake-door/build.py: calculator pages, the "free" allowlist, SEO mode and the sitemap.
+
+Run from the repo root:  python3 -m unittest discover -s fake-door/tests -p 'test_*.py'
+"""
+import contextlib, importlib.util, io, json, os, re, shutil, sys, tempfile, unittest
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+FD = os.path.dirname(HERE)
+REPO = os.path.dirname(FD)
+spec = importlib.util.spec_from_file_location('fd_build', os.path.join(FD, 'build.py'))
+build = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(build)
+
+def cfg(slug):
+    with open(os.path.join(HERE, slug + '.json'), encoding='utf-8') as f:
+        return json.load(f)
+
+def slurp(path):
+    with open(path, encoding='utf-8') as f:
+        return f.read()
+
+def render(c, mode='preview', prefix='preview-t1'):
+    return build.render_test(c, mode, prefix if mode == 'preview' else None)
+
+def fails(c, needle, mode='preview'):
+    with unittest.TestCase().assertRaises(SystemExit) as cm:
+        render(c, mode)
+    msg = str(cm.exception)
+    assert needle in msg, f'{needle!r} not in {msg!r}'
+
+CALC_SLUGS = ['options-tracker', 'estate-sale-settlement-calculator']
+
+
+class FreeAllowlist(unittest.TestCase):
+    def test_heading_with_free_builds(self):
+        for slug in CALC_SLUGS:
+            _, _, door, _ = render(cfg(slug))
+            self.assertIn('<h2 id="calc-heading">Free ', door)
+
+    def test_free_appears_once_on_the_page(self):
+        for slug in CALC_SLUGS:
+            _, _, door, rem = render(cfg(slug))
+            self.assertEqual(len(re.findall(r'\bfree\b', door, re.I)), 1)
+            self.assertEqual(len(re.findall(r'\bfree\b', rem, re.I)), 0)
+
+    def test_other_banned_words_still_blocked_in_heading(self):
+        for word in ('download', 'install', 'pre-order', 'preorder', 'reserve'):
+            c = cfg('options-tracker')
+            c['calculator']['heading'] = f'Free {word} options calculator'
+            fails(c, 'second banned word')
+
+    def test_price_or_offer_words_in_heading_blocked(self):
+        for h in ('Free trial options calculator', 'Free $49 options calculator', 'Free yearly options calculator',
+                  'Free 30 day options calculator', 'Free forever options calculator', 'Free discount options calculator',
+                  'Free pro plan options calculator', 'Free for subscribers options calculator'):
+            c = cfg('options-tracker')
+            c['calculator']['heading'] = h
+            fails(c, 'calculator heading not allowed')
+
+    def test_heading_must_be_free_x_calculator(self):
+        for h in ('Free options', 'Get it free: options calculator', 'Options calculator, free', 'Free calculator',
+                  'Free options calculator and planner', 'Our free options calculator'):
+            c = cfg('options-tracker')
+            c['calculator']['heading'] = h
+            fails(c, 'calculator heading')
+
+    def test_free_in_note_under_heading_blocked(self):
+        c = cfg('options-tracker')
+        c['calculator']['note'] = 'Free to use, no email needed.'
+        fails(c, 'line under the calculator heading')
+        c['calculator']['note'] = 'No email needed, and the first month costs nothing.'
+        fails(c, 'line under the calculator heading')
+
+    def test_free_elsewhere_still_blocked(self):
+        places = [
+            ('promise', 'Use the free tool today. The options layer is in development.'),
+            ('price_body', 'Free for the first year, then $49 a year (planned price).'),
+            ('title', 'Free Options Calculator | Quiet Utilities'),
+            ('description', 'A free options calculator. The planned options layer is in development.'),
+            ('footer_legal', 'Free of charge. For education only.'),
+            ('disclaimer', 'Free calculator, not advice.'),
+            ('eyebrow', 'Free for options holders'),
+            ('status_mid', 'This page is a free calculator and a launch list.'),
+        ]
+        for key, val in places:
+            c = cfg('options-tracker')
+            c[key] = val
+            fails(c, 'banned word')
+
+    def test_free_in_feature_card_blocked(self):
+        c = cfg('options-tracker')
+        c['features'][0]['body'] = 'Free grouped legs.'
+        fails(c, 'banned word')
+
+    def test_free_in_calculator_partial_blocked(self):
+        tmp = tempfile.mkdtemp()
+        calc_dir = os.path.join(tmp, 'calc')
+        shutil.copytree(os.path.join(FD, 'calc'), calc_dir)
+        part = os.path.join(calc_dir, 'options-tracker.math.html')
+        with open(part, 'a', encoding='utf-8') as f:
+            f.write('<p>Free forever.</p>\n')
+        saved, build.CALC = build.CALC, calc_dir
+        try:
+            fails(cfg('options-tracker'), 'banned word')
+        finally:
+            build.CALC = saved
+            shutil.rmtree(tmp)
+
+    def test_heading_free_blocked_without_a_calculator(self):
+        c = cfg('options-tracker')
+        c.pop('calculator'); c.pop('seo')
+        c['plans'] = [{'id': 'x', 'label': 'Join the list'}]
+        c['name'] = 'Free options calculator'
+        fails(c, 'banned word')
+
+    def test_plain_fake_doors_still_ban_free(self):
+        c = cfg('drip-espp-lots')
+        render(c)  # builds as before
+        c['promise'] += ' It is free.'
+        fails(c, 'banned word')
+
+    def test_only_the_example_address_is_allowed(self):
+        c = cfg('options-tracker')
+        c['footer_legal'] += ' Write to help@example.org.'
+        fails(c, 'email address found')
+        _, _, door, _ = render(cfg('options-tracker'))
+        self.assertIn('name@example.com', door)
+
+
+class SeoMode(unittest.TestCase):
+    def robots(self, html):
+        return re.search(r'<meta name="robots" content="([^"]+)"', html).group(1)
+
+    def test_preview_is_noindex_nofollow(self):
+        for slug in CALC_SLUGS:
+            _, _, door, rem = render(cfg(slug), 'preview')
+            self.assertEqual(self.robots(door), 'noindex, nofollow')
+            self.assertEqual(self.robots(rem), 'noindex, nofollow')
+
+    def test_live_is_index_follow_and_self_canonical(self):
+        for slug in CALC_SLUGS:
+            path, rpath, door, rem = render(cfg(slug), 'live')
+            self.assertEqual(path, f'/{slug}/')
+            self.assertEqual(self.robots(door), 'index, follow')
+            self.assertIn(f'<link rel="canonical" href="https://quietutilities.com/{slug}/">', door)
+            self.assertEqual(self.robots(rem), 'noindex')
+            self.assertNotIn('/preview-', door)
+            self.assertIn(f'href="/{slug}/remove/"', door)
+            self.assertIn(f'https://quietutilities.com/{slug}/remove/', door)
+
+    def test_live_without_seo_stays_noindex_follow(self):
+        c = cfg('options-tracker')
+        c.pop('seo')
+        _, _, door, _ = render(c, 'live')
+        self.assertEqual(self.robots(door), 'noindex, follow')
+
+    def test_seo_needs_a_calculator(self):
+        c = cfg('drip-espp-lots')
+        c['seo'] = True
+        fails(c, 'seo mode needs a working calculator', 'live')
+
+    def test_seo_must_be_literally_true(self):
+        c = cfg('options-tracker')
+        c['seo'] = 'yes'
+        _, _, door, _ = render(c, 'live')
+        self.assertEqual(self.robots(door), 'noindex, follow')
+
+    def test_existing_plain_pages_unchanged(self):
+        c = cfg('drip-espp-lots')
+        _, _, door, _ = render(c, 'live')
+        self.assertEqual(self.robots(door), 'noindex, follow')
+
+
+class Sitemap(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        shutil.copy(os.path.join(REPO, 'sitemap.xml'), self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def run_live(self, *slugs, lastmod='2026-12-17'):
+        argv = ['build.py', 'live', self.tmp, '--lastmod', lastmod, *slugs]
+        old = sys.argv
+        sys.argv = argv
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                build.main()
+        finally:
+            sys.argv = old
+
+    def locs(self):
+        with open(os.path.join(self.tmp, 'sitemap.xml'), encoding='utf-8') as f:
+            return build.SITEMAP_RE.findall(f.read())
+
+    def test_live_adds_entries_once(self):
+        before = self.locs()
+        self.run_live(*CALC_SLUGS)
+        after = self.locs()
+        for slug in CALC_SLUGS:
+            self.assertEqual(after.count(f'https://quietutilities.com/{slug}/'), 1)
+        self.assertEqual(len(after), len(before) + 2)
+        self.run_live(*CALC_SLUGS)
+        self.assertEqual(self.locs(), after)
+        xml = slurp(os.path.join(self.tmp, 'sitemap.xml'))
+        self.assertIn('<loc>https://quietutilities.com/options-tracker/</loc><lastmod>2026-12-17</lastmod>', xml)
+        self.assertTrue(xml.rstrip().endswith('</urlset>'))
+
+    def test_preview_never_touches_sitemap(self):
+        before = slurp(os.path.join(self.tmp, 'sitemap.xml'))
+        old = sys.argv
+        sys.argv = ['build.py', 'preview', self.tmp, '--prefix', 'preview-t1', *CALC_SLUGS]
+        try:
+            with contextlib.redirect_stdout(io.StringIO()):
+                build.main()
+        finally:
+            sys.argv = old
+        self.assertEqual(slurp(os.path.join(self.tmp, 'sitemap.xml')), before)
+
+    def test_non_seo_live_never_touches_sitemap(self):
+        before = self.locs()
+        self.run_live('drip-espp-lots')
+        self.assertEqual(self.locs(), before)
+
+    def test_bad_lastmod_rejected(self):
+        with self.assertRaises(SystemExit):
+            self.run_live('options-tracker', lastmod='tomorrow')
+
+
+class PageContract(unittest.TestCase):
+    def test_estate_page_has_no_rival_names_or_vendor_prices(self):
+        _, _, door, _ = render(cfg('estate-sale-settlement-calculator'))
+        text = re.sub(r'<script.*?<\/script>|<style.*?</style>', '', door, flags=re.S)
+        for bad in ('EstateSail', 'ProSale', 'Gavelist', 'EstateKit', '$99', '$139', '$189', '$79', 'As listed on', 'Published price'):
+            self.assertNotIn(bad, text)
+        self.assertNotIn('class="compare"', door)
+        line = "Most estate-sale software charges per sale or tiers its monthly price up as you grow. Ours is planned as one flat monthly price."
+        self.assertEqual(door.count(line), 1)
+
+    def test_one_form_always_visible_and_posts_to_s(self):
+        for slug in CALC_SLUGS:
+            _, _, door, _ = render(cfg(slug))
+            self.assertEqual(door.count('<form id="capture"'), 1)
+            self.assertNotIn('id="capture" hidden', door)
+            self.assertNotIn('class="btn intent"', door)
+            self.assertIn("send('/s', o)", door)
+            self.assertIn("o.tier = 'launch'", door)
+            self.assertNotIn('<input type="email"', door.split('<main')[1].split('id="launch-list"')[0])
+            self.assertLess(door.index('id="how-the-math-works"'), door.index('id="launch-list"'))
+            self.assertLess(door.index('id="planned-price"'), door.index('id="launch-list"'))
+            self.assertLess(door.index('id="launch-list"'), door.index('<footer'))
+
+    def test_footer_is_outside_main(self):
+        for slug in CALC_SLUGS:
+            _, _, door, _ = render(cfg(slug))
+            self.assertLess(door.index('</main>'), door.index('<footer'))
+
+    def test_every_config_still_builds(self):
+        for name in sorted(os.listdir(HERE)):
+            if name.endswith('.json') and not name.startswith('_'):
+                c = cfg(name[:-5])
+                render(c, 'preview')
+                render(c, 'live')
+
+
+if __name__ == '__main__':
+    unittest.main()

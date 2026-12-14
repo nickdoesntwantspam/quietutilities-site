@@ -1,0 +1,44 @@
+{
+  "slug": "estate-sale-settlement-calculator",
+  "name": "Estate sale settlement calculator for estate sale companies",
+  "seo": true,
+  "eyebrow": "For estate sale companies",
+  "title": "Estate Sale Settlement Calculator | Quiet Utilities",
+  "og_title": "Estate sale settlement calculator",
+  "description": "Estate sale settlement calculator: enter gross sales, your commission rate, reimbursed expenses and card fees to see commission, client payout and company net. The planned estate-sale manager is in development and isn't available yet.",
+  "promise": "Enter the gross sales, your company's commission rate and the sale's expenses to see the commission, the client's payout and your net. The estate-sale manager itself is in development and isn't available yet.",
+  "status_mid": "This page is a calculator and a launch list.",
+  "calculator": {
+    "partial": "estate-sale-settlement-calculator",
+    "heading": "Free settlement and commission calculator",
+    "note": "No email needed. The calculator works on this page, and what you type stays in your browser.",
+    "noscript": "This calculator and the launch list need JavaScript, which is turned off in your browser. The formulas below show how the figures are worked out.",
+    "capture_line": "This estate-sale manager is in development. Leave your email and we'll send one note when it launches.",
+    "disclaimer_under_form": false
+  },
+  "features": [
+    {
+      "title": "Sale inventory list",
+      "body": "Keep every item in a sale in one list."
+    },
+    {
+      "title": "Pricing",
+      "body": "Set and adjust prices item by item."
+    },
+    {
+      "title": "Per-sale settlement summary",
+      "body": "See gross sales, commission, expenses and company net for each sale."
+    },
+    {
+      "title": "Client payout summary",
+      "body": "A payout summary you can give each client."
+    }
+  ],
+  "price_heading": "Planned price",
+  "price_body": "About $29–$39 a month (planned price) for the estate-sale manager. It isn't available yet, and nothing is charged.",
+  "disclaimer": "Results are arithmetic from the numbers you enter. Commission rates and deductions are whatever you and your client agree; this page provides no contract terms or legal advice.",
+  "footer_legal": "Results are arithmetic from the numbers you enter. Commission rates and deductions are whatever you and your client agree; this page provides no contract terms or legal advice.",
+  "pass_bar": "15+ unique emails (leads, is_test = 0)",
+  "kill_bar": "<5 unique emails with >=500 first visits; if first visits are under 500, extend once to 2027-04-15, then park (traffic-limited, not a demand kill)",
+  "readout": "2027-03-01 (extend to 2027-04-15)"
+}
