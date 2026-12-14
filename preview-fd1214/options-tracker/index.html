@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Options-in-Net-Worth Calculator | Quiet Utilities</title>
+  <meta name="description" content="Options-in-net-worth calculator: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn&#x27;t available yet.">
+  <link rel="canonical" href="https://quietutilities.com/preview-fd1214/options-tracker/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex, nofollow">
+  <meta property="og:title" content="Options-in-net-worth calculator">
+  <meta property="og:description" content="Options-in-net-worth calculator: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn&#x27;t available yet.">
+  <meta property="og:url" content="https://quietutilities.com/preview-fd1214/options-tracker/">
+  <meta property="og:type" content="website">
+  <script>document.documentElement.className += ' js';</script>
+  <style>
+    :root { --bg:#f4f1ea; --card:#fffcf7; --ink:#1c1916; --muted:#524d45; --line:#e3ddd3; --accent:#1f4d3a; --accent-hover:#16382a; --focus:#0b6e4f; --shadow:0 1px 2px rgba(28,25,22,.06),0 12px 32px rgba(28,25,22,.06); }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    html,body { margin:0; padding:0; }
+    html { scroll-padding-bottom:7rem; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.5; font-size:1.0625rem; -webkit-font-smoothing:antialiased; overflow-wrap:break-word; }
+    .wrap { width:min(70rem,calc(100% - 2rem)); margin:0 auto; padding:.5rem 0 2.5rem; }
+    header.site { width:min(70rem,calc(100% - 2rem)); margin:0 auto; }
+    header.site a { display:inline-block; min-height:2.75rem; line-height:2.75rem; font-weight:700; font-size:1rem; letter-spacing:-.01em; color:var(--ink); text-decoration:none; }
+    .narrow { max-width:42rem; }
+    .eyebrow { display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--accent); margin:0 0 .35rem; }
+    h1 { font-size:clamp(1.5rem,5.4vw,2.4rem); line-height:1.15; letter-spacing:-.03em; font-weight:700; margin:0 0 .5rem; max-width:44rem; }
+    h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; line-height:1.25; }
+    h3 { font-size:1.05rem; letter-spacing:-.02em; margin:0 0 .3rem; }
+    .lede { font-size:1rem; color:var(--muted); margin:0; max-width:44rem; }
+    .status { margin:.6rem 0 0; padding:.5rem .75rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; font-size:.95rem; line-height:1.4; color:#4a3b00; max-width:44rem; }
+    section { margin-top:1.6rem; }
+    section.calc { margin-top:.8rem; }
+    .calc-note { margin:0 0 .5rem; color:var(--muted); font-size:.95rem; line-height:1.4; }
+    .calc-layout { display:block; }
+    .calc-box, .res-card { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:.8rem .95rem 1rem; box-shadow:var(--shadow); }
+    .res-card { margin-top:1rem; }
+    .eg { margin:0 0 .5rem; font-size:.95rem; font-weight:700; color:var(--accent); }
+    .field { margin:0 0 .8rem; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:.7rem; }
+    @media (max-width: 360px) { .row2 { grid-template-columns:1fr; } }
+    label { display:block; font-size:.95rem; font-weight:700; margin-bottom:.25rem; line-height:1.3; }
+    input[type="text"], input[type="email"], select { width:100%; min-height:2.75rem; font:inherit; font-size:1rem; color:var(--ink); background:#fff; border:1px solid #8a8378; border-radius:.6rem; padding:.55rem .75rem; }
+    input[aria-invalid="true"] { border-color:#a3261b; border-width:2px; }
+    .hint { margin:.25rem 0 0; font-size:.9rem; color:var(--muted); line-height:1.35; }
+    .field-err { margin:.25rem 0 0; font-size:.95rem; color:#a3261b; }
+    fieldset.leg { margin:0 0 .9rem; border:1px solid var(--line); border-radius:.7rem; padding:.55rem .75rem .35rem; background:#fff; min-width:0; }
+    fieldset.leg legend { font-weight:700; padding:0 .3rem; font-size:1rem; }
+    details.basis, details.tier { margin:.1rem 0 .6rem; }
+    details summary { cursor:pointer; font-weight:700; min-height:2.75rem; display:flex; align-items:center; font-size:.95rem; }
+    .btn { display:block; width:100%; min-height:2.75rem; font:inherit; font-weight:700; color:#fff; background:var(--accent); border:0; border-radius:.6rem; padding:.8rem 1rem; cursor:pointer; text-align:center; }
+    .btn:hover { background:var(--accent-hover); }
+    .btn[disabled] { opacity:.7; cursor:default; }
+    .textbtns { display:flex; flex-wrap:wrap; gap:.2rem 1.1rem; margin:.2rem 0 0; }
+    .textbtn { font:inherit; font-weight:700; color:var(--accent); background:none; border:0; padding:.55rem 0; min-height:2.75rem; cursor:pointer; text-decoration:underline; }
+    .textbtn[disabled] { opacity:.5; cursor:default; text-decoration:none; }
+    .btn:focus,input:focus,select:focus,a:focus,summary:focus,.textbtn:focus { outline:2px solid var(--focus); outline-offset:2px; }
+    .res-label { margin:0; font-size:.95rem; font-weight:700; color:var(--muted); }
+    .res-big { margin:0 0 .6rem; font-size:clamp(1.7rem,7vw,2.3rem); font-weight:700; letter-spacing:-.03em; line-height:1.15; }
+    .res-rows { margin:0 0 .6rem; }
+    .res-rows div { display:flex; justify-content:space-between; gap:1rem; padding:.3rem 0; border-top:1px solid var(--line); font-size:1rem; }
+    .res-rows dt { color:var(--muted); }
+    .res-rows dd { margin:0; font-weight:700; text-align:right; }
+    .res-msg { margin:0; font-size:1rem; color:var(--muted); }
+    .res-note { margin:.5rem 0 0; font-size:1rem; color:var(--ink); }
+    .disc { margin:.7rem 0 0; font-size:1rem; color:var(--ink); }
+    .cards { list-style:none; margin:.7rem 0 0; padding:0; display:grid; gap:.85rem; }
+    .cards li { background:var(--card); border:1px solid var(--line); border-radius:.85rem; padding:.9rem 1.05rem 1rem; box-shadow:var(--shadow); }
+    .cards p { margin:0; color:var(--muted); font-size:1rem; }
+    .tag { display:inline-block; font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#4a3b00; background:#fff1c2; border-radius:.3rem; padding:.05rem .4rem; margin-left:.4rem; vertical-align:middle; }
+    .price, .capture-box { background:var(--card); border:1px solid var(--line); border-radius:1rem; padding:1.15rem 1.2rem; box-shadow:var(--shadow); }
+    .price p { margin:0; color:var(--muted); font-size:1rem; }
+    .capture-box p { margin:0 0 .8rem; color:var(--muted); font-size:1rem; }
+    .capture-box p.disc { color:var(--ink); margin:.8rem 0 0; }
+    .small { font-size:1rem; color:var(--muted); margin:.8rem 0 0; }
+    .small a { display:inline-block; min-height:2.75rem; padding:.6rem 0; line-height:1.4; overflow-wrap:anywhere; }
+    .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+    .err { margin:.2rem 0 .75rem; font-size:1rem; color:#a3261b; }
+    #done { margin-top:1.1rem; padding:1rem; background:#e8f3ec; border:1px solid #9cc7ac; border-radius:.6rem; }
+    #done p { margin:0 0 .5rem; color:var(--ink); }
+    #done p:last-child { margin:0; }
+    a { color:var(--accent); }
+    .math p, .math li, .notcover li, .notcover p, .pricing-line { font-size:1rem; color:var(--muted); }
+    .math ul, .notcover ul { margin:.3rem 0 .5rem; padding-left:1.2rem; }
+    .math .check { color:var(--ink); }
+    .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:.7rem; background:#fff; margin:.6rem 0 0; -webkit-overflow-scrolling:touch; }
+    table.stack { border-collapse:collapse; width:100%; font-size:.9rem; overflow-wrap:break-word; }
+    table.stack th, table.stack td { border-top:1px solid var(--line); padding:.5rem .6rem; text-align:left; vertical-align:top; }
+    table.stack thead th { border-top:0; font-size:.8rem; }
+    table.stack tr.grp td { font-weight:700; background:#f4f1ea; }
+    table.stack td.num, table.stack th.num { text-align:right; }
+    .tbl-h { margin:.9rem 0 0; font-size:1rem; font-weight:700; }
+    .noscript-msg { margin:.4rem 0 0; padding:.6rem .8rem; background:#fff; border:1px solid var(--line); border-radius:.6rem; font-size:1rem; }
+    html:not(.js) .results-col { display:none; }
+    @media (max-width: 600px) {
+      table.stack thead { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+      table.stack, table.stack tbody, table.stack tr, table.stack th, table.stack td { display:block; width:100%; }
+      table.stack tr { border:1px solid var(--line); border-radius:.7rem; margin:0 0 .7rem; padding:.6rem .8rem; background:#fff; }
+      table.stack td { border:0; padding:.25rem 0; text-align:left !important; }
+      table.stack td:first-child { font-size:1.02rem; font-weight:700; padding-top:0; }
+      table.stack td[data-label]::before { content:attr(data-label); display:block; font-size:.8rem; font-weight:700; color:var(--muted); margin-bottom:.05rem; }
+      table.stack td.empty { display:none; }
+      .tablewrap { overflow:visible; border:0; background:transparent; }
+    }
+    .sticky-bar { display:none; }
+    @media (max-width: 799px) {
+      .sticky-bar { display:flex; position:fixed; left:0; right:0; bottom:0; z-index:20; min-height:2.75rem; align-items:center; justify-content:space-between; gap:.75rem; background:var(--card); border-top:1px solid var(--line); padding:.45rem 1rem calc(.45rem + env(safe-area-inset-bottom, 0px)); box-shadow:0 -6px 18px rgba(28,25,22,.1); }
+      .sticky-bar[hidden] { display:none !important; }
+      .sticky-bar .fig { font-weight:700; font-size:.95rem; }
+      .sticky-bar a { min-height:2.75rem; display:inline-flex; align-items:center; font-weight:700; }
+      body.has-sticky { padding-bottom:7rem; }
+    }
+    @media (min-width: 800px) {
+      .calc-layout { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; align-items:start; }
+      .results-col { position:sticky; top:1rem; }
+      .res-card { margin-top:0; }
+      .sticky-bar { display:none !important; }
+    }
+    footer { width:min(70rem,calc(100% - 2rem)); margin:0 auto; padding:1.15rem 0 2.5rem; border-top:1px solid var(--line); font-size:.85rem; color:var(--muted); }
+    footer p { margin:0 0 .6rem; max-width:48rem; }
+    footer p.disc { font-size:1rem; color:var(--ink); }
+    footer a { display:inline-block; min-height:2.75rem; padding:.7rem 0; line-height:1.3; }
+  </style>
+</head>
+<body>
+<header class="site"><a href="/">Quiet Utilities</a></header>
+<main class="wrap">
+  <p class="eyebrow">For options holders</p>
+  <h1>Options tracker: see your LEAPS and spreads in your net worth</h1>
+  <p class="lede">Enter your stock, cash and margin figures plus each option leg, and this calculator shows options inside your net worth. The options layer itself is in development and isn&#x27;t available yet.</p>
+  <p class="status">Not built yet. This page is a calculator and a launch list. Nothing is charged, and we won&#x27;t ask for payment details.</p>
+
+  <section class="calc" aria-labelledby="calc-heading">
+    <h2 id="calc-heading">Free options-in-net-worth calculator</h2>
+    <p class="calc-note">No email needed. The calculator works on this page, and what you type stays in your browser.</p>
+    <noscript><p class="noscript-msg">This calculator and the launch list need JavaScript, which is turned off in your browser. The formulas below show how the figures are worked out.</p></noscript>
+    <div class="calc-layout">
+      <div class="inputs-col">
+        <form id="calc" class="calc-box" novalidate autocomplete="off">
+          <p class="eg">Example figures — replace with your own.</p>
+          <div class="field">
+            <label for="n">Other net worth outside options</label>
+            <input id="n" type="text" inputmode="decimal" autocomplete="off" value="100,000" aria-describedby="n-hint">
+            <p class="hint" id="n-hint">Cash, stocks and funds, minus debts other than margin. Can be negative if your debts are larger than your assets.</p>
+            <p class="field-err" id="n-err" hidden></p>
+          </div>
+          <div class="field">
+            <label for="m">Margin loan balance (optional)</label>
+            <input id="m" type="text" inputmode="decimal" autocomplete="off" value="0" aria-describedby="m-hint">
+            <p class="hint" id="m-hint">Margin loan balance. Use 0 if none.</p>
+            <p class="field-err" id="m-err" hidden></p>
+          </div>
+          <div id="legs">
+        <fieldset class="leg" data-leg>
+          <legend>Leg 1</legend>
+          <div class="row2">
+            <div class="field"><label data-lf="side" for="leg1-side">Side</label><select data-f="side" id="leg1-side"><option value="long" selected>Long</option><option value="short">Short</option></select></div>
+            <div class="field"><label data-lf="type" for="leg1-type">Type</label><select data-f="type" id="leg1-type"><option value="call" selected>Call</option><option value="put">Put</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="c" for="leg1-c">Contracts</label><input data-f="c" id="leg1-c" type="text" inputmode="decimal" autocomplete="off" value="1"><p class="field-err" data-ef="c" id="leg1-c-err" hidden></p></div>
+            <div class="field"><label data-lf="k" for="leg1-k">Multiplier (shares per contract)</label><input data-f="k" id="leg1-k" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="leg1-k-hint"><p class="hint" data-hf="k" id="leg1-k-hint">Usually 100 for US stock options. Change it for mini or adjusted contracts.</p><p class="field-err" data-ef="k" id="leg1-k-err" hidden></p></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="p" for="leg1-p">Current mark per share</label><input data-f="p" id="leg1-p" type="text" inputmode="decimal" autocomplete="off" value="25.00" aria-describedby="leg1-p-hint"><p class="hint" data-hf="p" id="leg1-p-hint">Use 0 for an option that expired worthless.</p><p class="field-err" data-ef="p" id="leg1-p-err" hidden></p></div>
+            <div class="field"><label data-lf="g" for="leg1-g">Position group (optional)</label><input data-f="g" id="leg1-g" type="text" autocomplete="off" value="PMCC" aria-describedby="leg1-g-hint"><p class="hint" data-hf="g" id="leg1-g-hint">Legs with the same group name are added together, for example "PMCC".</p></div>
+          </div>
+          <details class="basis" data-basis>
+            <summary>Adjusted basis (optional)</summary>
+            <div class="row2">
+              <div class="field"><label data-lf="o" for="leg1-o">Opening cost per share</label><input data-f="o" id="leg1-o" type="text" inputmode="decimal" autocomplete="off" value=""><p class="field-err" data-ef="o" id="leg1-o-err" hidden></p></div>
+              <div class="field"><label data-lf="r" for="leg1-r">Net roll cost per share</label><input data-f="r" id="leg1-r" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="leg1-r-hint"><p class="hint" data-hf="r" id="leg1-r-hint">Positive if you paid a net debit on rolls; negative if you received a net credit.</p><p class="field-err" data-ef="r" id="leg1-r-err" hidden></p></div>
+            </div>
+          </details>
+          <button type="button" class="textbtn" data-remove>Remove</button>
+        </fieldset>
+        <fieldset class="leg" data-leg>
+          <legend>Leg 2</legend>
+          <div class="row2">
+            <div class="field"><label data-lf="side" for="leg2-side">Side</label><select data-f="side" id="leg2-side"><option value="long">Long</option><option value="short" selected>Short</option></select></div>
+            <div class="field"><label data-lf="type" for="leg2-type">Type</label><select data-f="type" id="leg2-type"><option value="call" selected>Call</option><option value="put">Put</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="c" for="leg2-c">Contracts</label><input data-f="c" id="leg2-c" type="text" inputmode="decimal" autocomplete="off" value="1"><p class="field-err" data-ef="c" id="leg2-c-err" hidden></p></div>
+            <div class="field"><label data-lf="k" for="leg2-k">Multiplier (shares per contract)</label><input data-f="k" id="leg2-k" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="leg2-k-hint"><p class="hint" data-hf="k" id="leg2-k-hint">Usually 100 for US stock options. Change it for mini or adjusted contracts.</p><p class="field-err" data-ef="k" id="leg2-k-err" hidden></p></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="p" for="leg2-p">Current mark per share</label><input data-f="p" id="leg2-p" type="text" inputmode="decimal" autocomplete="off" value="3.00" aria-describedby="leg2-p-hint"><p class="hint" data-hf="p" id="leg2-p-hint">Use 0 for an option that expired worthless.</p><p class="field-err" data-ef="p" id="leg2-p-err" hidden></p></div>
+            <div class="field"><label data-lf="g" for="leg2-g">Position group (optional)</label><input data-f="g" id="leg2-g" type="text" autocomplete="off" value="PMCC" aria-describedby="leg2-g-hint"><p class="hint" data-hf="g" id="leg2-g-hint">Legs with the same group name are added together, for example "PMCC".</p></div>
+          </div>
+          <details class="basis" data-basis>
+            <summary>Adjusted basis (optional)</summary>
+            <div class="row2">
+              <div class="field"><label data-lf="o" for="leg2-o">Opening cost per share</label><input data-f="o" id="leg2-o" type="text" inputmode="decimal" autocomplete="off" value=""><p class="field-err" data-ef="o" id="leg2-o-err" hidden></p></div>
+              <div class="field"><label data-lf="r" for="leg2-r">Net roll cost per share</label><input data-f="r" id="leg2-r" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="leg2-r-hint"><p class="hint" data-hf="r" id="leg2-r-hint">Positive if you paid a net debit on rolls; negative if you received a net credit.</p><p class="field-err" data-ef="r" id="leg2-r-err" hidden></p></div>
+            </div>
+          </details>
+          <button type="button" class="textbtn" data-remove>Remove</button>
+        </fieldset>
+          </div>
+          <p class="hint" id="legmax" role="status" hidden>You can enter up to 20 legs here.</p>
+          <div class="textbtns">
+            <button type="button" class="textbtn" id="add-leg">Add a leg</button>
+            <button type="button" class="textbtn" id="reset">Reset to example</button>
+            <button type="button" class="textbtn" id="clear">Clear all</button>
+          </div>
+        </form>
+        <template id="leg-tpl">
+        <fieldset class="leg" data-leg>
+          <legend>Leg __N__</legend>
+          <div class="row2">
+            <div class="field"><label data-lf="side" for="leg__N__-side">Side</label><select data-f="side" id="leg__N__-side"><option value="long" selected>Long</option><option value="short">Short</option></select></div>
+            <div class="field"><label data-lf="type" for="leg__N__-type">Type</label><select data-f="type" id="leg__N__-type"><option value="call" selected>Call</option><option value="put">Put</option></select></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="c" for="leg__N__-c">Contracts</label><input data-f="c" id="leg__N__-c" type="text" inputmode="decimal" autocomplete="off" value=""><p class="field-err" data-ef="c" id="leg__N__-c-err" hidden></p></div>
+            <div class="field"><label data-lf="k" for="leg__N__-k">Multiplier (shares per contract)</label><input data-f="k" id="leg__N__-k" type="text" inputmode="decimal" autocomplete="off" value="100" aria-describedby="leg__N__-k-hint"><p class="hint" data-hf="k" id="leg__N__-k-hint">Usually 100 for US stock options. Change it for mini or adjusted contracts.</p><p class="field-err" data-ef="k" id="leg__N__-k-err" hidden></p></div>
+          </div>
+          <div class="row2">
+            <div class="field"><label data-lf="p" for="leg__N__-p">Current mark per share</label><input data-f="p" id="leg__N__-p" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="leg__N__-p-hint"><p class="hint" data-hf="p" id="leg__N__-p-hint">Use 0 for an option that expired worthless.</p><p class="field-err" data-ef="p" id="leg__N__-p-err" hidden></p></div>
+            <div class="field"><label data-lf="g" for="leg__N__-g">Position group (optional)</label><input data-f="g" id="leg__N__-g" type="text" autocomplete="off" value="" aria-describedby="leg__N__-g-hint"><p class="hint" data-hf="g" id="leg__N__-g-hint">Legs with the same group name are added together, for example "PMCC".</p></div>
+          </div>
+          <details class="basis" data-basis>
+            <summary>Adjusted basis (optional)</summary>
+            <div class="row2">
+              <div class="field"><label data-lf="o" for="leg__N__-o">Opening cost per share</label><input data-f="o" id="leg__N__-o" type="text" inputmode="decimal" autocomplete="off" value=""><p class="field-err" data-ef="o" id="leg__N__-o-err" hidden></p></div>
+              <div class="field"><label data-lf="r" for="leg__N__-r">Net roll cost per share</label><input data-f="r" id="leg__N__-r" type="text" inputmode="decimal" autocomplete="off" value="" aria-describedby="leg__N__-r-hint"><p class="hint" data-hf="r" id="leg__N__-r-hint">Positive if you paid a net debit on rolls; negative if you received a net credit.</p><p class="field-err" data-ef="r" id="leg__N__-r-err" hidden></p></div>
+            </div>
+          </details>
+          <button type="button" class="textbtn" data-remove>Remove</button>
+        </fieldset>
+        </template>
+      </div>
+      <div class="results-col">
+        <div class="res-card"><div id="results" role="status" aria-live="polite"></div></div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="math narrow" id="how-the-math-works">
+    <h2>How the math works</h2>
+    <p>Each option leg is worth its sign times contracts times multiplier times mark. A long leg adds value and a short leg subtracts it.</p>
+    <ul>
+      <li>Leg value = sign × contracts × multiplier × mark per share. The sign is +1 for a long leg and −1 for a short leg.</li>
+      <li>Options value = the sum of all leg values. Legs with the same group name are also added together as a group.</li>
+      <li>Net worth including options = other net worth + options value − margin loan balance. The margin loan is subtracted once.</li>
+      <li>Adjusted basis per share = opening cost + net roll cost. Adjusted basis total = that figure × contracts × multiplier. Unrealized gain or loss on a long leg = (mark − adjusted basis per share) × contracts × multiplier.</li>
+    </ul>
+    <p class="check">Check figures for the example: leg 1 is +$2,500.00 (1 × 100 × $25.00), leg 2 is −$300.00 (a short leg, 1 × 100 × $3.00), the PMCC group is +$2,200.00, options value is $2,200.00, and net worth including options is $102,200.00.</p>
+    <p>Adjusted basis here is a tracking figure, not a tax figure.</p>
+  </section>
+
+
+  <section class="features narrow">
+    <h2>What the planned tool adds</h2>
+    <ul class="cards">
+    <li><h3>Grouped legs <span class="tag">Planned</span></h3><p>LEAPS, debit spreads and poor man&#x27;s covered calls shown as one position instead of loose legs.</p></li>
+    <li><h3>Rolls and adjusted basis <span class="tag">Planned</span></h3><p>Track each roll and see your adjusted basis as you go.</p></li>
+    <li><h3>Options inside real net worth <span class="tag">Planned</span></h3><p>Your options value counted in your net worth, with margin netted.</p></li>
+    <li><h3>Broker CSV import <span class="tag">Planned</span></h3><p>Planned: bring in your positions from a broker CSV export.</p></li>
+    </ul>
+  </section>
+
+  <section class="price narrow" id="planned-price">
+    <h2>Planned price</h2>
+    <p>$49 a year (planned price) for the options layer. It isn&#x27;t available yet, and nothing is charged.</p>
+  </section>
+
+
+  <section class="capture-box narrow" id="launch-list">
+    <h2>Join the launch list</h2>
+    <p>This options layer is in development. Leave your email and we&#x27;ll send one note when it launches.</p>
+    <form id="capture" novalidate>
+      <label for="email">Your email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="submit">Join the launch list</button>
+      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <a href="/preview-fd1214/options-tracker/remove/">https://quietutilities.com/preview-fd1214/options-tracker/remove/</a>.</p>
+    </form>
+    <div id="done" hidden role="status" tabindex="-1">
+      <p><strong>You're on the list.</strong></p>
+      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <a href="/preview-fd1214/options-tracker/remove/">https://quietutilities.com/preview-fd1214/options-tracker/remove/</a>.</p>
+    </div>
+    <p class="disc">For education only, not investment advice. This calculator does not recommend trades.</p>
+  </section>
+
+  <section class="notcover narrow" id="not-covered">
+    <h2>What this calculator doesn't cover</h2>
+    <ul>
+      <li>Live quotes or market data. You enter each mark by hand.</li>
+      <li>Broker sync.</li>
+      <li>Expiry dates.</li>
+      <li>Assignment and exercise.</li>
+      <li>Tax lots, wash sales and Form 8949.</li>
+      <li>Currencies other than US dollars. Amounts are in US dollars. Enter other currencies converted to dollars.</li>
+      <li>Trade recommendations.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p class="disc">For education only, not investment advice. This calculator does not recommend trades. Adjusted basis here is a tracking figure, not a tax figure.</p>
+  <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. If you submit your email, we store it.</p>
+  <p><a href="/preview-fd1214/options-tracker/remove/">Remove your email</a></p>
+</footer>
+<div class="sticky-bar" id="sticky" hidden>
+  <span class="fig" id="sticky-fig"></span>
+  <a href="#results" id="sticky-link">See results</a>
+</div>
+<script>
+var QU = (function () {
+  var HUGE = 999999999;
+  var MINUS = '\u2212';
+
+  // parse(raw, { pct }) -> { blank: true } | { err: true } | { v: number }
+  function parse(raw, opts) {
+    var s = String(raw == null ? '' : raw).replace(/\u2212/g, '-').replace(/[\s$,]/g, '');
+    if (opts && opts.pct) s = s.replace(/%/g, '');
+    if (s === '') return { blank: true };
+    if (!/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return { err: true };
+    return { v: Number(s) };
+  }
+
+  // Round to cents, half away from zero. toPrecision(15) drops float noise such as 2.4999999999999996.
+  function round2(x) {
+    var a = Math.abs(x);
+    var r = Math.round(Number((a * 100).toPrecision(15))) / 100;
+    return x < 0 ? -r : r;
+  }
+
+  // Money as USD with a thousands separator and a real minus sign. plus: show + on positives.
+  function fmt(x, plus) {
+    var r = round2(x);
+    var s = Math.abs(r).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    if (r < 0) return MINUS + '$' + s;
+    return (plus && r > 0 ? '+' : '') + '$' + s;
+  }
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function isWhole(v) { return Math.floor(v) === v; }
+
+  var toolUseSent = false;
+  var tracker = null;
+
+  // Starts page tracking and the email form. Safe to skip when there is no document (unit tests).
+  function start(SLUG) {
+    if (typeof document === 'undefined') return;
+    var API = 'https://lb-events.nick-apps.workers.dev';
+    var PATH = location.pathname;
+    var q = new URLSearchParams(location.search);
+    var ref = '';
+    try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+    var pv = Math.random().toString(36).slice(2, 12) + Date.now().toString(36);
+    var first = null;
+    try {
+      var k = 'qu_seen_' + SLUG;
+      first = localStorage.getItem(k) ? 0 : 1;
+      if (first) localStorage.setItem(k, '1');
+    } catch (e) { first = null; }
+    var UTM_LEN = { utm_source: 80, utm_medium: 80, utm_campaign: 80, utm_content: 120, utm_term: 120 };
+    var CLICK_LEN = { gclid: 200, gbraid: 200, wbraid: 200 };
+    function clip(v, n) { v = (v || '').trim(); return v ? v.slice(0, n) : ''; }
+    function base() {
+      var o = { path: PATH, test_id: SLUG, via: clip(q.get('via'), 20), ref: ref, pv: pv };
+      Object.keys(UTM_LEN).forEach(function (key) { o[key] = clip(q.get(key), UTM_LEN[key]); });
+      Object.keys(CLICK_LEN).forEach(function (key) { o[key] = clip(q.get(key), CLICK_LEN[key]); });
+      return o;
+    }
+    function send(url, obj) {
+      return fetch(API + url, { method: 'POST', body: JSON.stringify(obj), headers: { 'Content-Type': 'text/plain' }, keepalive: true, credentials: 'omit' });
+    }
+    function track(event, tier, firstVisit) {
+      var o = base(); o.event = event; if (tier) o.tier = tier;
+      if (firstVisit !== undefined && firstVisit !== null) o.first_visit = firstVisit;
+      try { send('/e', o).catch(function () {}); } catch (e) {}
+    }
+    tracker = track;
+    track('page_view', null, first);
+
+    var form = document.getElementById('capture'), email = document.getElementById('email'),
+        err = document.getElementById('err'), done = document.getElementById('done'),
+        btn = document.getElementById('submit');
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      err.hidden = true;
+      email.removeAttribute('aria-invalid');
+      email.setAttribute('aria-describedby', 'priv');
+      var v = email.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) {
+        err.textContent = 'Enter a valid email address, like name@example.com.';
+        err.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        email.setAttribute('aria-describedby', 'priv err');
+        email.focus();
+        return;
+      }
+      btn.disabled = true;
+      var o = base(); o.email = v; o.tier = 'launch'; o.website = document.getElementById('website').value;
+      send('/s', o).then(function (r) {
+        if (!r.ok) throw new Error('bad');
+        form.hidden = true; done.hidden = false; done.focus();
+      }).catch(function () {
+        btn.disabled = false;
+        err.textContent = 'Something went wrong and your email was not saved. Please try again in a minute.';
+        err.hidden = false;
+        email.setAttribute('aria-invalid', 'true');
+        email.setAttribute('aria-describedby', 'priv err');
+      });
+    });
+  }
+
+  // First visitor edit of any calculator field, once per page load.
+  function toolUse() {
+    if (toolUseSent || !tracker) return;
+    toolUseSent = true;
+    tracker('tool_use', 'calc');
+  }
+
+  return { HUGE: HUGE, MINUS: MINUS, parse: parse, round2: round2, fmt: fmt, esc: esc, isWhole: isWhole, start: start, toolUse: toolUse };
+})();
+</script>
+<script>
+// Options-in-net-worth calculator. Pure math in QU.optionsCalc; the UI part runs only in a browser.
+QU.optionsCalc = function (st) {
+  var P = QU.parse, M = QU.MINUS;
+  var NUM = 'Enter a number.', BLANK = 'Enter this figure.';
+  var errors = { n: null, m: null, legs: [] };
+  var invalid = false, blank = false, huge = false;
+  function note(slot, key, e) {
+    slot[key] = e;
+    if (e.blank) blank = true; else invalid = true;
+  }
+  function checkHuge(v) { if (Math.abs(v) > QU.HUGE) huge = true; }
+  var n = 0, m = 0;
+  var pn = P(st.n);
+  if (pn.blank) note(errors, 'n', { blank: true, msg: BLANK });
+  else if (pn.err) note(errors, 'n', { msg: NUM });
+  else { n = pn.v; checkHuge(n); }
+  var pm = P(st.m);
+  if (pm.err) note(errors, 'm', { msg: NUM });
+  else if (!pm.blank) {
+    if (pm.v < 0) note(errors, 'm', { msg: 'Enter 0 or a positive amount.' });
+    else { m = pm.v; checkHuge(m); }
+  }
+  var legs = [];
+  st.legs.forEach(function (lg, i) {
+    var le = {};
+    errors.legs.push(le);
+    var sign = lg.side === 'short' ? -1 : 1;
+    var out = { side: lg.side === 'short' ? 'Short' : 'Long', type: lg.type === 'put' ? 'Put' : 'Call', sign: sign, group: String(lg.g || '').trim() };
+    var pc = P(lg.c);
+    if (pc.blank) note(le, 'c', { blank: true, msg: BLANK });
+    else if (pc.err) note(le, 'c', { msg: NUM });
+    else if (!QU.isWhole(pc.v) || pc.v < 1) note(le, 'c', { msg: 'Enter a whole number of contracts, 1 or more.' });
+    else { out.c = pc.v; checkHuge(pc.v); }
+    var pk = P(lg.k);
+    if (pk.blank) note(le, 'k', { blank: true, msg: BLANK });
+    else if (pk.err) note(le, 'k', { msg: NUM });
+    else if (!QU.isWhole(pk.v) || pk.v < 1) note(le, 'k', { msg: 'Enter a whole number, 1 or more.' });
+    else { out.k = pk.v; checkHuge(pk.v); }
+    var pp = P(lg.p);
+    if (pp.blank) note(le, 'p', { blank: true, msg: BLANK });
+    else if (pp.err) note(le, 'p', { msg: NUM });
+    else if (pp.v < 0) note(le, 'p', { msg: 'Enter 0 or a positive mark.' });
+    else { out.p = pp.v; checkHuge(pp.v); }
+    if (sign === 1) {
+      var po = P(lg.o), pr = P(lg.r);
+      if (po.err) note(le, 'o', { msg: NUM });
+      else if (!po.blank && po.v < 0) note(le, 'o', { msg: 'Enter 0 or a positive amount.' });
+      else if (!po.blank) { out.o = po.v; checkHuge(po.v); }
+      if (pr.err) note(le, 'r', { msg: NUM });
+      else if (!pr.blank) { out.r = pr.v; checkHuge(pr.v); }
+      if (out.o !== undefined && out.r === undefined) out.r = 0;
+      if (out.o === undefined) delete out.r;
+    }
+    legs.push(out);
+  });
+  if (invalid) return { status: 'invalid', errors: errors };
+  if (blank) return { status: 'empty', errors: errors };
+  if (huge) return { status: 'huge', errors: errors };
+
+  var V = 0, groups = [], byKey = {};
+  legs.forEach(function (lg, i) {
+    lg.index = i + 1;
+    lg.value = lg.sign * lg.c * lg.k * lg.p;
+    V += lg.value;
+    if (lg.group) {
+      var key = lg.group.toLowerCase();
+      if (!byKey[key]) { byKey[key] = { name: lg.group, subtotal: 0, last: i }; groups.push(byKey[key]); }
+      byKey[key].subtotal += lg.value;
+      byKey[key].last = i;
+    }
+    if (lg.o !== undefined) {
+      lg.basisPer = lg.o + lg.r;
+      lg.basisTotal = lg.basisPer * lg.c * lg.k;
+      lg.unreal = (lg.p - lg.basisPer) * lg.c * lg.k;
+    }
+  });
+  var net = n + V - m;
+  var res = { status: 'ok', errors: errors, n: n, m: m, V: V, net: net, legs: legs, groups: groups };
+  var big = [V, net].concat(legs.map(function (l) { return l.value; }), groups.map(function (g) { return g.subtotal; }));
+  legs.forEach(function (l) { if (l.o !== undefined) big.push(l.basisTotal, l.unreal); });
+  if (big.some(function (x) { return Math.abs(x) > QU.HUGE; })) return { status: 'huge', errors: errors };
+  return res;
+};
+
+QU.optionsRender = function (res) {
+  var f = QU.fmt, e = QU.esc;
+  if (res.status === 'huge') return '<p class="res-msg">That amount is larger than this calculator can display clearly. Check the figures.</p>';
+  if (res.status !== 'ok') return '<p class="res-msg">Enter your figures to see options in your net worth.</p>';
+  var h = '<p class="res-label">Net worth including options</p><p class="res-big">' + f(res.net) + '</p>';
+  h += '<dl class="res-rows">' +
+    '<div><dt>Options value</dt><dd>' + f(res.V) + '</dd></div>' +
+    '<div><dt>Other net worth</dt><dd>' + f(res.n) + '</dd></div>' +
+    '<div><dt>Margin loan balance (subtracted once)</dt><dd>' + f(res.m) + '</dd></div></dl>';
+  h += '<p class="res-note">For education only, not investment advice. This calculator does not recommend trades.</p>';
+  h += '<p class="tbl-h">Legs</p><div class="tablewrap"><table class="stack"><thead><tr><th>Leg</th><th>Side</th><th>Type</th><th class="num">Contracts</th><th class="num">Multiplier</th><th class="num">Mark</th><th class="num">Leg value</th></tr></thead><tbody>';
+  var lastOf = {};
+  res.groups.forEach(function (g) { lastOf[g.last] = g; });
+  res.legs.forEach(function (l, i) {
+    h += '<tr><td>Leg ' + l.index + '</td><td data-label="Side">' + l.side + '</td><td data-label="Type">' + l.type +
+      '</td><td class="num" data-label="Contracts">' + l.c + '</td><td class="num" data-label="Multiplier">' + l.k +
+      '</td><td class="num" data-label="Mark">' + f(l.p) + '</td><td class="num" data-label="Leg value">' + f(l.value, true) + '</td></tr>';
+    if (lastOf[i]) {
+      var g = lastOf[i];
+      h += '<tr class="grp"><td>Group ' + e(g.name) + ' subtotal</td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="empty"></td><td class="num" data-label="Group subtotal">' + f(g.subtotal, true) + '</td></tr>';
+    }
+  });
+  h += '</tbody></table></div>';
+  if (res.legs.some(function (l) { return l.p === 0; })) {
+    h += '<p class="res-note">A leg with a mark of 0 adds nothing to options value. If it has expired, you can remove it.</p>';
+  }
+  var basis = res.legs.filter(function (l) { return l.o !== undefined; });
+  if (basis.length) {
+    h += '<p class="tbl-h">Adjusted basis</p><div class="tablewrap"><table class="stack"><thead><tr><th>Leg</th><th class="num">Adjusted basis per share</th><th class="num">Adjusted basis total</th><th class="num">Unrealized gain or loss</th></tr></thead><tbody>';
+    basis.forEach(function (l) {
+      h += '<tr><td>Leg ' + l.index + '</td><td class="num" data-label="Adjusted basis per share">' + f(l.basisPer) + '</td><td class="num" data-label="Adjusted basis total">' + f(l.basisTotal) +
+        '</td><td class="num" data-label="Unrealized gain or loss">' + f(l.unreal, true) + '</td></tr>';
+    });
+    h += '</tbody></table></div><p class="res-note">Adjusted basis here is a tracking figure, not a tax figure.</p>';
+  }
+  h += '<p class="res-note">Figures are rounded to the cent.</p>';
+  return h;
+};
+
+if (typeof document !== 'undefined') (function () {
+  var MAX_LEGS = 20;
+  var form = document.getElementById('calc'), legsEl = document.getElementById('legs'),
+      tpl = document.getElementById('leg-tpl'), results = document.getElementById('results'),
+      addBtn = document.getElementById('add-leg'), maxMsg = document.getElementById('legmax'),
+      nEl = document.getElementById('n'), mEl = document.getElementById('m'),
+      bar = document.getElementById('sticky'), barFig = document.getElementById('sticky-fig');
+  var touched = new WeakSet();
+  var timer = null;
+
+  function legEls() { return Array.prototype.slice.call(legsEl.querySelectorAll('[data-leg]')); }
+  function fld(leg, f) { return leg.querySelector('[data-f="' + f + '"]'); }
+
+  function renumber() {
+    var legs = legEls();
+    legs.forEach(function (leg, i) {
+      var n = i + 1;
+      leg.querySelector('legend').textContent = 'Leg ' + n;
+      leg.querySelectorAll('[data-f]').forEach(function (el) { el.id = 'leg' + n + '-' + el.getAttribute('data-f'); });
+      leg.querySelectorAll('[data-lf]').forEach(function (el) { el.htmlFor = 'leg' + n + '-' + el.getAttribute('data-lf'); });
+      leg.querySelectorAll('[data-hf]').forEach(function (el) { el.id = 'leg' + n + '-' + el.getAttribute('data-hf') + '-hint'; });
+      leg.querySelectorAll('[data-ef]').forEach(function (el) { el.id = 'leg' + n + '-' + el.getAttribute('data-ef') + '-err'; });
+      leg.querySelector('[data-remove]').hidden = legs.length === 1;
+    });
+    addBtn.disabled = legs.length >= MAX_LEGS;
+    maxMsg.hidden = legs.length < MAX_LEGS;
+  }
+
+  function sideSync(leg) {
+    var short = fld(leg, 'side').value === 'short';
+    leg.querySelector('[data-basis]').hidden = short;
+  }
+
+  function readState() {
+    return {
+      n: nEl.value, m: mEl.value,
+      legs: legEls().map(function (leg) {
+        var o = {};
+        ['side', 'type', 'c', 'k', 'p', 'g', 'o', 'r'].forEach(function (f) { o[f] = fld(leg, f).value; });
+        return o;
+      })
+    };
+  }
+
+  function showErr(input, errEl, hintId, e) {
+    var show = e && (!e.blank || touched.has(input));
+    errEl.hidden = !show;
+    errEl.textContent = show ? e.msg : '';
+    if (show) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+    var ids = [];
+    if (hintId) ids.push(hintId);
+    if (show) ids.push(errEl.id);
+    if (ids.length) input.setAttribute('aria-describedby', ids.join(' ')); else input.removeAttribute('aria-describedby');
+  }
+
+  function render() {
+    var res = QU.optionsCalc(readState());
+    showErr(nEl, document.getElementById('n-err'), 'n-hint', res.errors.n);
+    showErr(mEl, document.getElementById('m-err'), 'm-hint', res.errors.m);
+    legEls().forEach(function (leg, i) {
+      var le = (res.errors.legs && res.errors.legs[i]) || {};
+      ['c', 'k', 'p', 'o', 'r'].forEach(function (f) {
+        var input = fld(leg, f), errEl = leg.querySelector('[data-ef="' + f + '"]'), hint = leg.querySelector('[data-hf="' + f + '"]');
+        showErr(input, errEl, hint ? hint.id : '', le[f]);
+      });
+    });
+    results.innerHTML = QU.optionsRender(res);
+    if (res.status === 'ok') {
+      barFig.textContent = 'Net worth including options ' + QU.fmt(res.net);
+      bar.hidden = false; document.body.classList.add('has-sticky');
+    } else {
+      bar.hidden = true; document.body.classList.remove('has-sticky');
+    }
+  }
+
+  function later() { clearTimeout(timer); timer = setTimeout(render, 50); }
+
+  function newLeg() {
+    var node = tpl.content.firstElementChild.cloneNode(true);
+    legsEl.appendChild(node);
+    renumber(); sideSync(node);
+    return node;
+  }
+
+  var initial = legsEl.innerHTML;
+  renumber();
+  legEls().forEach(sideSync);
+
+  form.addEventListener('input', function (ev) { touched.add(ev.target); QU.toolUse(); later(); });
+  form.addEventListener('change', function (ev) {
+    touched.add(ev.target);
+    if (ev.target.getAttribute('data-f') === 'side') sideSync(ev.target.closest('[data-leg]'));
+    QU.toolUse(); render();
+  });
+  form.addEventListener('focusout', function (ev) {
+    if (ev.target.tagName === 'INPUT') { touched.add(ev.target); render(); }
+  });
+  form.addEventListener('click', function (ev) {
+    var rm = ev.target.closest('[data-remove]');
+    if (!rm) return;
+    var legs = legEls();
+    if (legs.length < 2) return;
+    var leg = rm.closest('[data-leg]'), idx = legs.indexOf(leg);
+    leg.remove(); renumber(); render();
+    var rest = legEls(), next = rest[Math.min(idx, rest.length - 1)];
+    fld(next, 'c').focus();
+  });
+  addBtn.addEventListener('click', function () {
+    if (legEls().length >= MAX_LEGS) return;
+    var leg = newLeg(); render(); fld(leg, 'c').focus();
+  });
+  document.getElementById('reset').addEventListener('click', function () {
+    legsEl.innerHTML = initial; touched = new WeakSet();
+    nEl.value = '100,000'; mEl.value = '0';
+    renumber(); legEls().forEach(sideSync); render(); nEl.focus();
+  });
+  document.getElementById('clear').addEventListener('click', function () {
+    legsEl.innerHTML = ''; touched = new WeakSet();
+    nEl.value = ''; mEl.value = '';
+    newLeg(); render(); nEl.focus();
+  });
+  render();
+})();
+QU.start("options-tracker");
+</script>
+</body>
+</html>
