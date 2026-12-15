@@ -104,6 +104,8 @@ def assert_no_preview(repo, paths):
 
 def write(repo, path, content, binary=False):
     parts = path.strip('/').split('/')
+    if not binary:
+        sitenav.check_placeholders(content, path)  # no placeholder or TODO text on any page this script writes
     if not binary and path.endswith('/') and parts[-1] != 'remove':  # the shared footer block goes on every page this script writes
         content = sitenav.inject(content, parts[-1], parts[0] if parts[0].startswith('preview-') else '')
     d = os.path.join(repo, path.strip('/'))
