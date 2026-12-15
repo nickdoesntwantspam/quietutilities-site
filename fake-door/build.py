@@ -332,6 +332,8 @@ def calc_tokens(cfg: dict, calc: dict, tokens: dict) -> tuple[dict, str | None]:
         'QA_HTML': qa_html(cfg.get('qa')),
         'AFTER_PRICE_HTML': read_partial(name, 'after-price.html', False),
         'AFTER_FORM_HTML': read_partial(name, 'after-form.html', False),
+        'EXTRA_CSS': read_partial(name, 'css', False),
+        'PRINT_HTML': read_partial(name, 'print.html', False),
         'FEATURES_HEADING': esc((calc.get('features_heading') or 'What the planned tool adds').strip()),
         'FEATURES': features_html(cfg.get('features') or [], 'h3'),
         'FORM_HEADING': esc((calc.get('form_heading') or 'Join the launch list').strip()),
