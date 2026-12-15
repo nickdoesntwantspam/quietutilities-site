@@ -44,6 +44,29 @@ QU.estateCalc = function (st) {
   return res;
 };
 
+QU.ESTATE_LEGAL = 'Results are arithmetic from the numbers you enter. Commission rates and deductions are whatever you and your client agree; this page provides no contract terms or legal advice.';
+
+// The client-facing settlement summary used by the print stylesheet. Company costs and company net stay off it.
+// No logo, brand name or link: the printout holds only the arithmetic and the legal line.
+QU.estatePrint = function (res, st) {
+  var f = QU.fmt;
+  var c = QU.parse(st.c, { pct: true }).v;
+  var label = 'Company commission (' + c + '% of gross sales)';
+  if (st.tierOpen) {
+    label = 'Company commission (' + c + '% of gross sales up to ' + f(QU.parse(st.t, { pct: true }).v) + ', ' +
+      QU.parse(st.c2, { pct: true }).v + '% above)';
+  }
+  var rows = [['Gross sales', res.g], [label, res.commission], ['Reimbursed expenses', res.e],
+              ['Card fees passed to the client', res.f]];
+  var h = '<p class="ps-title">Estate sale settlement summary</p><table><tbody>';
+  rows.forEach(function (r) { h += '<tr><td>' + QU.esc(r[0]) + '</td><td class="num">' + f(r[1]) + '</td></tr>'; });
+  h += '<tr class="ps-total"><td>Client payout</td><td class="num">' + f(res.payout) + '</td></tr></tbody></table>';
+  h += '<p>Client payout = gross sales \u2212 company commission \u2212 reimbursed expenses \u2212 card fees passed to the client.</p>';
+  h += '<p>Figures are rounded to the cent, half away from zero.</p>';
+  h += '<p>' + QU.esc(QU.ESTATE_LEGAL) + '</p>';
+  return h;
+};
+
 QU.estateRender = function (res) {
   var f = QU.fmt;
   if (res.status === 'huge') return '<p class="res-msg">That amount is larger than this calculator can display clearly. Check the figures.</p>';
@@ -63,12 +86,15 @@ QU.estateRender = function (res) {
     .forEach(function (r) { h += '<tr><td>' + r[0] + '</td><td class="num" data-label="Amount">' + f(r[1]) + '</td></tr>'; });
   h += '</tbody></table></div>';
   h += '<p class="res-note">Figures are rounded to the cent, half away from zero.</p>';
-  h += '<p class="res-note">Results are arithmetic from the numbers you enter. Commission rates and deductions are whatever you and your client agree; this page provides no contract terms or legal advice.</p>';
+  h += '<p class="res-note">' + QU.ESTATE_LEGAL + '</p>';
+  h += '<div class="textbtns"><button type="button" class="textbtn" id="print-btn" aria-describedby="print-hint">Print / save as PDF</button></div>' +
+    '<p class="hint" id="print-hint">Opens your browser\'s print window. Choose Save as PDF there to keep a copy. The printout shows the settlement figures and leaves out your company costs and company net.</p>';
   return h;
 };
 
 if (typeof document !== 'undefined') (function () {
   var form = document.getElementById('calc'), results = document.getElementById('results'),
+      printEl = document.getElementById('print-summary'),
       tier = document.getElementById('tier'), bar = document.getElementById('sticky'), barFig = document.getElementById('sticky-fig');
   var ids = ['g', 'c', 't', 'c2', 'e', 'f', 'k'];
   var el = {}; ids.forEach(function (i) { el[i] = document.getElementById(i); });
@@ -94,6 +120,7 @@ if (typeof document !== 'undefined') (function () {
     var res = QU.estateCalc(readState());
     ids.forEach(function (i) { showErr(i, res.errors[i]); });
     results.innerHTML = QU.estateRender(res);
+    printEl.innerHTML = res.status === 'ok' ? QU.estatePrint(res, readState()) : '';
     if (res.status === 'ok') {
       barFig.textContent = 'Client payout ' + QU.fmt(res.payout);
       bar.hidden = false; document.body.classList.add('has-sticky');
@@ -114,6 +141,11 @@ if (typeof document !== 'undefined') (function () {
     // UX ruling 2026-12-14: Clear all is a reset, so the optional tiered-commission section goes back to its default closed state.
     tier.open = false;
     render(); el.g.focus();
+  });
+  results.addEventListener('click', function (ev) {
+    if (ev.target.id !== 'print-btn') return;
+    QU.track('print_save', 'button');
+    window.print();
   });
   render();
 })();
