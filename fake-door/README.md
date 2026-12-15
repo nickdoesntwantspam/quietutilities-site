@@ -30,6 +30,14 @@ node --test fake-door/tests/calc.test.mjs
 
 
 
+## Calculator mode vs SEO mode (runbook note)
+
+- **Calculator mode** (a config with a `calculator` block): a working calculator first, then the math, planned features, planned price and one always-visible email form. Preview builds are `noindex, nofollow`.
+- **SEO mode** (`"seo": true`, calculator pages only): the live page is `index, follow`, self-canonical, and gets one sitemap entry. Without it the live door stays `noindex, follow` and out of the sitemap.
+- **Clear all** on the options calculator drops every leg and adds one fresh leg cloned from the template, so the multiplier goes back to 100 (a changed value such as 10 does not stick). The estate calculator's Clear all also closes the tiered-commission section. Reset to example restores the example figures.
+- **Title and meta**: set `title`, `og_title` and `description` in the config. Keep the "planned / not built" wording in the description. The H1 is `name`.
+- **Q&A**: add a `qa` list (`q` and `a`) for a short visible Q and A under the math. Each answer must be 2 to 3 sentences (the build refuses anything else), and it goes through the same banned-word lint as the page. Use only formulas and figures already on the page. No FAQ schema.
+
 ## Hub, about page and the footer block
 
 `fake-door/sitenav.py` owns the indexable `/calculators/` hub, the indexable `/about/` page (what is stored, how to be removed, contact), and the "More free calculators" footer block that sits at the end of the footer of the ten pages in `PAGES` (hub link, four other calculators, About link). The block never links to `/` (that page is noindex, nofollow), so the hub is the crawl path.
