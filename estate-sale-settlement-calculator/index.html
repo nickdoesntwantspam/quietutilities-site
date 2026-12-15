@@ -241,6 +241,24 @@
 
   </section>
 
+  <section class="capture-box narrow" id="launch-list">
+    <h2>Get one note when the estate-sale manager launches</h2>
+    <p>This estate-sale manager is in development. Leave your email and we&#x27;ll send one note when it launches.</p>
+    <form id="capture" novalidate>
+      <label for="email">Your email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="submit">Notify me at launch</button>
+      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <span class="nw"><a href="/estate-sale-settlement-calculator/remove/">Remove your email</a>.</span></p>
+    </form>
+    <div id="done" hidden role="status" tabindex="-1">
+      <p><strong>You're on the list.</strong></p>
+      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <span class="nw"><a href="/estate-sale-settlement-calculator/remove/">Remove your email</a>.</span></p>
+    </div>
+  </section>
+
   <section class="math narrow" id="how-the-math-works">
     <h2>How the math works</h2>
     <p>Commission is figured on gross sales, not counting any sales tax collected from buyers. Expenses and card fees come off after commission.</p>
@@ -286,24 +304,6 @@
   <section class="notcover narrow" id="not-covered">
     <h2>What this calculator doesn't cover</h2>
     <p>Expenses deducted before commission, minimum fees, and sliding splits that work differently from the tier above.</p>
-  </section>
-
-  <section class="capture-box narrow" id="launch-list">
-    <h2>Join the launch list</h2>
-    <p>This estate-sale manager is in development. Leave your email and we&#x27;ll send one note when it launches.</p>
-    <form id="capture" novalidate>
-      <label for="email">Your email address</label>
-      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
-      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="err" id="err" role="alert" hidden></p>
-      <button type="submit" class="btn" id="submit">Join the launch list</button>
-      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <span class="nw"><a href="/estate-sale-settlement-calculator/remove/">Remove your email</a>.</span></p>
-    </form>
-    <div id="done" hidden role="status" tabindex="-1">
-      <p><strong>You're on the list.</strong></p>
-      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
-      <p>You can ask to be removed anytime at <span class="nw"><a href="/estate-sale-settlement-calculator/remove/">Remove your email</a>.</span></p>
-    </div>
   </section>
 
 </main>

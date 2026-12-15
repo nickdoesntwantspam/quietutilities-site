@@ -271,6 +271,25 @@
 
   </section>
 
+  <section class="capture-box narrow" id="launch-list">
+    <h2>Get one note when the options layer launches</h2>
+    <p>This options layer is in development. Leave your email and we&#x27;ll send one note when it launches.</p>
+    <form id="capture" novalidate>
+      <label for="email">Your email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="submit">Notify me at launch</button>
+      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <span class="nw"><a href="/options-tracker/remove/">Remove your email</a>.</span></p>
+    </form>
+    <div id="done" hidden role="status" tabindex="-1">
+      <p><strong>You're on the list.</strong></p>
+      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <span class="nw"><a href="/options-tracker/remove/">Remove your email</a>.</span></p>
+    </div>
+    <p class="disc">For education only, not investment advice. This calculator does not recommend trades.</p>
+  </section>
+
   <section class="math narrow" id="how-the-math-works">
     <h2>How the math works</h2>
     <p>Each option leg is worth its sign times contracts times multiplier times mark. A long leg adds value and a short leg subtracts it.</p>
@@ -310,25 +329,6 @@
     <p>$49 a year (planned price) for the options layer. It isn&#x27;t available yet, and nothing is charged.</p>
   </section>
 
-
-  <section class="capture-box narrow" id="launch-list">
-    <h2>Join the launch list</h2>
-    <p>This options layer is in development. Leave your email and we&#x27;ll send one note when it launches.</p>
-    <form id="capture" novalidate>
-      <label for="email">Your email address</label>
-      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
-      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="err" id="err" role="alert" hidden></p>
-      <button type="submit" class="btn" id="submit">Join the launch list</button>
-      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <span class="nw"><a href="/options-tracker/remove/">Remove your email</a>.</span></p>
-    </form>
-    <div id="done" hidden role="status" tabindex="-1">
-      <p><strong>You're on the list.</strong></p>
-      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
-      <p>You can ask to be removed anytime at <span class="nw"><a href="/options-tracker/remove/">Remove your email</a>.</span></p>
-    </div>
-    <p class="disc">For education only, not investment advice. This calculator does not recommend trades.</p>
-  </section>
 
   <section class="notcover narrow" id="not-covered">
     <h2>What this calculator doesn't cover</h2>

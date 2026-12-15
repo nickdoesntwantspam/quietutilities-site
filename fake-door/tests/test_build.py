@@ -310,8 +310,10 @@ class PageContract(unittest.TestCase):
             self.assertIn("send('/s', o)", door)
             self.assertIn("o.tier = 'launch'", door)
             self.assertNotIn('<input type="email"', door.split('<main')[1].split('id="launch-list"')[0])
-            self.assertLess(door.index('id="how-the-math-works"'), door.index('id="launch-list"'))
-            self.assertLess(door.index('id="planned-price"'), door.index('id="launch-list"'))
+            # Fix 2 (UX PASS 2026-12-15): the email box now sits directly after the calculator, before the math.
+            self.assertLess(door.index('</section>', door.index('<section class="calc"')), door.index('id="launch-list"'))
+            self.assertLess(door.index('id="launch-list"'), door.index('id="how-the-math-works"'))
+            self.assertLess(door.index('id="launch-list"'), door.index('id="planned-price"'))
             self.assertLess(door.index('id="launch-list"'), door.index('<footer'))
 
     def test_footer_is_outside_main(self):

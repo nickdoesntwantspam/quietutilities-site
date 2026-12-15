@@ -13,6 +13,8 @@
     "heading": "Settlement and commission calculator",
     "note": "No email needed. The calculator works on this page, and what you type stays in your browser.",
     "noscript": "This calculator and the launch list need JavaScript, which is turned off in your browser. The formulas below show how the figures are worked out.",
+    "capture_heading": "Get one note when the estate-sale manager launches",
+    "form_button": "Notify me at launch",
     "capture_line": "This estate-sale manager is in development. Leave your email and we'll send one note when it launches.",
     "disclaimer_under_form": false
   },

@@ -54,8 +54,8 @@ PAGES = [
          desc="Enter your stock, cash and margin figures plus each option leg to see options inside your net worth. "
               "A planned options layer is in development and isn't available yet."),
     dict(slug='estate-sale-settlement-calculator', kind='calc', name='Estate sale settlement calculator',
-         desc="Enter gross sales, your commission rate, reimbursed expenses and card fees to see commission, client payout "
-              "and company net. A planned estate-sale manager is in development and isn't available yet."),
+         desc="Enter gross sales, the company commission rate (%), reimbursed expenses and card fees to see commission, client payout, "
+              "company revenue from the sale and company net. A planned estate-sale manager is in development and isn't available yet."),
     dict(slug='rental-property-cash-flow-calculator', kind='calc', name='Rental property cash flow calculator',
          desc="Enter rent, vacancy, mortgage and operating costs to see monthly and annual cash flow, net operating income, "
               "cap rate and cash-on-cash. Planning estimates, not tax figures."),
@@ -128,7 +128,20 @@ def inject(page: str, slug: str, prefix: str = '') -> str:
     i = page.rfind('\n', 0, i) + 1  # start of the </footer> line, so the footer tag keeps its own indentation
     page = page[:i] + nav_html(slug, prefix) + page[i:]
     j = page.find('</head>')
-    return page[:j] + f'  <style data-qu="sitenav">{NAV_CSS}</style>\n' + page[j:]
+    page = page[:j] + f'  <style data-qu="sitenav">{NAV_CSS}</style>\n' + page[j:]
+    check_fake_door_free(page, slug)
+    return page
+
+
+def check_fake_door_free(page: str, slug: str) -> None:
+    """Studio Lead 2026-12-15: no "free" on the two fake-door pages, including the footer block added here
+    (build.py lints the door before this block is injected, so the check lives here)."""
+    if slug not in FAKE_DOOR_SLUGS:
+        return
+    m = FREE_RE.search(page)
+    if m:
+        ctx = page[max(0, m.start() - 40):m.end() + 40].replace('\n', ' ')
+        raise SystemExit(f'sitenav: fake-door page {slug} uses "free" (not allowed, footer block included): ...{ctx}...')
 
 def read_tpl(name: str) -> str:
     with open(os.path.join(TPL, name), encoding='utf-8') as f:
@@ -214,6 +227,9 @@ def build_hub(prefix: str = '') -> str:
     tokens['ABOUT_HREF'] = esc(href('about', prefix))
     tokens['ABOUT_ANCHOR'] = esc(ABOUT_ANCHOR)
     out = fill(read_tpl('page.html'), tokens)
+    # Studio Lead 2026-12-15: 44px tap target for the hub card title links. Hub only (/about/ shares page.html).
+    assert out.count('</head>') == 1
+    out = out.replace('</head>', '  <style data-qu="hub-tap">.cards h3 a{display:inline-block;padding:.75rem 0;margin:-.75rem 0}</style>\n</head>', 1)
     check_clean(out, 'calculators')
     return out
 

@@ -169,6 +169,24 @@
 {{CALC_HTML}}
   </section>
 
+  <section class="capture-box narrow" id="launch-list">
+    <h2>{{CAPTURE_HEADING}}</h2>
+    <p>{{CAPTURE_LINE}}</p>
+    <form id="capture" novalidate>
+      <label for="email">Your email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="submit">{{FORM_BUTTON}}</button>
+      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <span class="nw"><a href="{{REMOVE_HREF}}">Remove your email</a>.</span></p>
+    </form>
+    <div id="done" hidden role="status" tabindex="-1">
+      <p><strong>You're on the list.</strong></p>
+      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <span class="nw"><a href="{{REMOVE_HREF}}">Remove your email</a>.</span></p>
+    </div>
+{{FORM_DISCLAIMER}}  </section>
+
 {{MATH_HTML}}
 
 {{QA_HTML}}
@@ -185,24 +203,6 @@
   </section>
 
 {{AFTER_PRICE_HTML}}
-  <section class="capture-box narrow" id="launch-list">
-    <h2>{{FORM_HEADING}}</h2>
-    <p>{{CAPTURE_LINE}}</p>
-    <form id="capture" novalidate>
-      <label for="email">Your email address</label>
-      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
-      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="err" id="err" role="alert" hidden></p>
-      <button type="submit" class="btn" id="submit">{{FORM_HEADING}}</button>
-      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <span class="nw"><a href="{{REMOVE_HREF}}">Remove your email</a>.</span></p>
-    </form>
-    <div id="done" hidden role="status" tabindex="-1">
-      <p><strong>You're on the list.</strong></p>
-      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
-      <p>You can ask to be removed anytime at <span class="nw"><a href="{{REMOVE_HREF}}">Remove your email</a>.</span></p>
-    </div>
-{{FORM_DISCLAIMER}}  </section>
-
 {{AFTER_FORM_HTML}}</main>
 <footer>
   <p class="disc">{{FOOTER_LEGAL}}</p>

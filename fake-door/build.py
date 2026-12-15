@@ -345,6 +345,9 @@ def calc_tokens(cfg: dict, calc: dict, tokens: dict) -> tuple[dict, str | None]:
         'FEATURES_HEADING': esc((calc.get('features_heading') or 'What the planned tool adds').strip()),
         'FEATURES': features_html(cfg.get('features') or [], 'h3'),
         'FORM_HEADING': esc((calc.get('form_heading') or 'Join the launch list').strip()),
+        # Fix 3 (UX PASS 2026-12-15): heading and button are set per page; defaults keep the old wording.
+        'CAPTURE_HEADING': esc((calc.get('capture_heading') or calc.get('form_heading') or 'Join the launch list').strip()),
+        'FORM_BUTTON': esc((calc.get('form_button') or calc.get('form_heading') or 'Join the launch list').strip()),
         'CAPTURE_LINE': esc(capture_line),
         'FORM_DISCLAIMER': under_form,
         'COMMON_JS': common_js,
