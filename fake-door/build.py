@@ -32,6 +32,9 @@ from __future__ import annotations
 
 import argparse, datetime, html, json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import sitenav
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = os.path.join(HERE, 'tpl')
 TESTS = os.path.join(HERE, 'tests')
@@ -76,6 +79,7 @@ RESERVED = {
     'rental-property-spreadsheet', 'rental-property-depreciation-calculator',  # exp/ channel-experiment pages
     'landlord-software-comparison', 'schedule-e-expense-categories',
     'rental-property-cash-flow-calculator', 'drip-espp-cost-basis',  # exp/ lead-magnet pages (lm1, lm2)
+    'calculators', 'about',  # sitenav.py hub and about page
 }
 
 def esc(s: str) -> str:
@@ -442,6 +446,10 @@ def sitemap_add(repo: str, loc: str, lastmod: str) -> bool:
 
 def write_page(repo: str, url_path: str, html_text: str) -> str:
     rel = url_path.strip('/')
+    parts = rel.split('/')
+    if parts[-1] != 'remove':  # door pages get the shared footer block; remove pages stay as they are
+        prefix = parts[0] if parts[0].startswith('preview-') else ''
+        html_text = sitenav.inject(html_text, parts[-1], prefix)
     dest = os.path.join(repo, rel)
     os.makedirs(dest, exist_ok=True)
     out = os.path.join(dest, 'index.html')

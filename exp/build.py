@@ -13,6 +13,8 @@ Pages: le1 le8 le4 le3 lm1 lm2   (lm1/lm2 = lead-magnet pages, indexable by Stud
 import sys, os, re, json, hashlib, datetime, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import le1, le8, le4, le3, lm1, lm2
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'fake-door'))
+import sitenav
 from lib import ORIGIN
 import subprocess
 
@@ -101,6 +103,9 @@ def assert_no_preview(repo, paths):
     if bad: raise SystemExit('live build refused: /preview- found in ' + ', '.join(bad))
 
 def write(repo, path, content, binary=False):
+    parts = path.strip('/').split('/')
+    if not binary and path.endswith('/') and parts[-1] != 'remove':  # the shared footer block goes on every page this script writes
+        content = sitenav.inject(content, parts[-1], parts[0] if parts[0].startswith('preview-') else '')
     d = os.path.join(repo, path.strip('/'))
     if path.endswith('/'):
         os.makedirs(d, exist_ok=True); d = os.path.join(d, 'index.html')

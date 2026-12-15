@@ -28,4 +28,20 @@ python3 -m unittest discover -s fake-door/tests -p 'test_*.py'
 node --test fake-door/tests/calc.test.mjs
 ```
 
+
+
+## Hub, about page and the footer block
+
+`fake-door/sitenav.py` owns the indexable `/calculators/` hub, the indexable `/about/` page (what is stored, how to be removed, contact), and the "More free calculators" footer block that sits at the end of the footer of the ten pages in `PAGES` (hub link, four other calculators, About link). The block never links to `/` (that page is noindex, nofollow), so the hub is the crawl path.
+
+```
+python3 fake-door/sitenav.py live . --lastmod YYYY-MM-DD        # writes /calculators/ and /about/, sitemap entries, footer block on the ten pages
+python3 fake-door/sitenav.py preview . --prefix preview-xxxx    # /preview-xxxx/calculators/ and /about/ (noindex, nofollow), no sitemap
+```
+
+`fake-door/build.py` and `exp/build.py` call `sitenav.inject` whenever they write a page (not remove pages), so a rebuilt page keeps its block. The block is replaced, never duplicated. `tests/test_sitenav.py` checks the committed pages, so a page that loses its block fails the tests.
+
+The word "free" appears in the block heading (Acquisition's wording). It is one constant, `NAV_HEADING`, in `sitenav.py`.
+
+Publisher and contact: `PUBLISHER_NAME` and `CONTACT_EMAIL` in `sitenav.py` are `None` until Nick decides. While they are `None` the about page leaves those lines out. `build_about()` refuses to write a page that contains a placeholder or TODO marker, and the tests keep that true.
 This folder is builder source, not a product page.
