@@ -38,6 +38,23 @@ node --test fake-door/tests/calc.test.mjs
 - **Title and meta**: set `title`, `og_title` and `description` in the config. Keep the "planned / not built" wording in the description. The H1 is `name`.
 - **Q&A**: add a `qa` list (`q` and `a`) for a short visible Q and A under the math. Each answer must be 2 to 3 sentences (the build refuses anything else), and it goes through the same banned-word lint as the page. Use only formulas and figures already on the page. No FAQ schema.
 
+## Events and D1 columns
+
+Pages send events to the `lb-events` Worker, which writes one row per event to D1 `events` and one per email to `leads`. Each of these is its own column, not a packed string:
+
+- `events`: `event`, `path`, `test_id` (the slug), `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `via`, `referrer_host`, `source_class` (campaign, internal, organic, referral or direct), `first_visit`, `tier`, `pv_id`, `is_test`, `is_dup`.
+- `leads`: `email`, `test_id`, `tier`, the same five `utm_*` columns, `via`, `referrer_host`, `source_class`, `is_test`.
+- Pageview-level record: every load writes a `page_view` event with `path`, `test_id`, the campaign columns, `first_visit` and a random per-load `pv_id`. A tool or button event from the same load carries the same `pv_id`, so "visits that printed" or "visits that emailed" is a join on `pv_id`. No IP, no user agent, no cookie, no persistent visitor id.
+- Events on the two calculator fake doors: `page_view`, `tool_use` (tier `calc`), `intent_click`, `template_click`, `cta_click`, `email_submit` (tier `launch`), `unsubscribe`. New: `print_save` (tier `button`), sent when someone presses "Print / save as PDF" on the estate page. The Worker accepts it on that slug only.
+- `/calculators/` and `/about/` send `page_view` only (`test_id` `calculators` and `about`).
+
+`print_save` is rejected (400, ignored by the page) until the Worker with this change is deployed; the page and the print stylesheet work without it. No migration is needed because it is a new value in `events.event`, not a new column. Readout:
+
+```sql
+SELECT count(*) AS prints, count(DISTINCT pv_id) AS visits_that_printed
+FROM events WHERE test_id = 'estate-sale-settlement-calculator' AND event = 'print_save' AND is_test = 0;
+```
+
 ## Hub, about page and the footer block
 
 `fake-door/sitenav.py` owns the indexable `/calculators/` hub, the indexable `/about/` page (what is stored, how to be removed, contact), and the "More free calculators" footer block that sits at the end of the footer of the ten pages in `PAGES` (hub link, four other calculators, About link). The block never links to `/` (that page is noindex, nofollow), so the hub is the crawl path.

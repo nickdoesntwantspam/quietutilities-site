@@ -153,3 +153,40 @@ test('estate: validation messages and states', () => {
   assert.equal(QE.estateCalc(est({ g: '0', c: '0', e: '0', k: '0' })).payout, 0);
   assert.equal(QE.estateRender(QE.estateCalc(est({ g: '' }))), '<p class="res-msg">Enter the sale figures to see the settlement.</p>');
 });
+
+test('estate print summary: client-facing lines only, no company costs or net, no links or brand', () => {
+  const st = est();
+  const html = QE.estatePrint(QE.estateCalc(st), st);
+  assert.match(html, /Estate sale settlement summary/);
+  assert.match(html, /Gross sales<\/td><td class="num">\$20,000\.00/);
+  assert.match(html, /Company commission \(40% of gross sales\)<\/td><td class="num">\$8,000\.00/);
+  assert.match(html, /Reimbursed expenses<\/td><td class="num">\$500\.00/);
+  assert.match(html, /Card fees passed to the client<\/td><td class="num">\$0\.00/);
+  assert.match(html, /Client payout<\/td><td class="num">\$11,500\.00/);
+  assert.match(html, /this page provides no contract terms or legal advice\./);
+  assert.doesNotMatch(html, /Company costs|Company net|Company revenue|Quiet Utilities|<a |href|<img/);
+});
+
+test('estate print summary: tier wording, and the figures match the on-screen results', () => {
+  const st = est({ tierOpen: true, t: '10,000', c2: '30', f: '120.50' });
+  const res = QE.estateCalc(st);
+  const html = QE.estatePrint(res, st);
+  assert.match(html, /Company commission \(40% of gross sales up to \$10,000\.00, 30% above\)<\/td><td class="num">\$7,000\.00/);
+  assert.match(html, /Card fees passed to the client<\/td><td class="num">\$120\.50/);
+  assert.match(html, new RegExp('Client payout</td><td class="num">' + QE.fmt(res.payout).replace(/[$.]/g, '\\$&')));
+  assert.equal(QE.fmt(res.payout), '$12,379.50');
+});
+
+test('estate print summary: negative payout shows the real minus sign', () => {
+  const st = est({ g: '100', e: '500' });
+  assert.match(QE.estatePrint(QE.estateCalc(st), st), /Client payout<\/td><td class="num">\u2212\$/);
+});
+
+test('estate render: print button only when there is a result', () => {
+  assert.match(QE.estateRender(QE.estateCalc(est())), /id="print-btn"[^>]*>Print \/ save as PDF</);
+  assert.doesNotMatch(QE.estateRender(QE.estateCalc(est({ g: '' }))), /print-btn/);
+});
+
+test('QU.track is a no-op before start (no document in unit tests)', () => {
+  assert.doesNotThrow(() => QE.track('print_save', 'button'));
+});

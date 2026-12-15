@@ -111,5 +111,10 @@ var QU = (function () {
     tracker('tool_use', 'calc');
   }
 
-  return { HUGE: HUGE, MINUS: MINUS, parse: parse, round2: round2, fmt: fmt, esc: esc, isWhole: isWhole, start: start, toolUse: toolUse };
+  // Any other page event (for example print_save). No-op before QU.start or without a document.
+  function trackEvent(event, tier) {
+    if (tracker) tracker(event, tier);
+  }
+
+  return { track: trackEvent, HUGE: HUGE, MINUS: MINUS, parse: parse, round2: round2, fmt: fmt, esc: esc, isWhole: isWhole, start: start, toolUse: toolUse };
 })();
