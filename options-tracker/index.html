@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Options-in-Net-Worth Calculator | Quiet Utilities</title>
-  <meta name="description" content="Options-in-net-worth calculator: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn&#x27;t available yet.">
+  <title>Options Tracker for LEAPS and Spreads: Net Worth Calculator | Quiet Utilities</title>
+  <meta name="description" content="Options tracker for LEAPS and spreads: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn&#x27;t available yet.">
   <link rel="canonical" href="https://quietutilities.com/options-tracker/">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <meta name="robots" content="index, follow">
-  <meta property="og:title" content="Options-in-net-worth calculator">
-  <meta property="og:description" content="Options-in-net-worth calculator: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn&#x27;t available yet.">
+  <meta property="og:title" content="Options tracker for LEAPS and spreads: net worth calculator">
+  <meta property="og:description" content="Options tracker for LEAPS and spreads: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn&#x27;t available yet.">
   <meta property="og:url" content="https://quietutilities.com/options-tracker/">
   <meta property="og:type" content="website">
   <script>document.documentElement.className += ' js';</script>
@@ -89,6 +89,8 @@
     .math p, .math li, .notcover li, .notcover p, .pricing-line { font-size:1rem; color:var(--muted); }
     .math ul, .notcover ul { margin:.3rem 0 .5rem; padding-left:1.2rem; }
     .math .check { color:var(--ink); }
+    .qa h3 { margin:1rem 0 .2rem; }
+    .qa p { margin:0 0 .5rem; font-size:1rem; color:var(--muted); }
     .tablewrap { overflow-x:auto; border:1px solid var(--line); border-radius:.7rem; background:#fff; margin:.6rem 0 0; -webkit-overflow-scrolling:touch; }
     table.stack { border-collapse:collapse; width:100%; font-size:.9rem; overflow-wrap:break-word; }
     table.stack th, table.stack td { border-top:1px solid var(--line); padding:.5rem .6rem; text-align:left; vertical-align:top; }
@@ -277,6 +279,16 @@
     <p>Adjusted basis here is a tracking figure, not a tax figure.</p>
   </section>
 
+
+  <section class="qa narrow" id="questions">
+    <h2>Questions and answers</h2>
+    <h3>How do I include options in my net worth?</h3>
+    <p>Add the value of each option leg to your other net worth, then subtract your margin loan balance once. Each leg is worth its sign × contracts × multiplier × mark per share, so a long leg adds value and a short leg subtracts it. In the example above, an options value of $2,200.00 gives a net worth including options of $102,200.00.</p>
+    <h3>What is adjusted basis after a roll?</h3>
+    <p>Adjusted basis per share is the opening cost plus the net roll cost. The total is that figure × contracts × multiplier. Here it is a tracking figure, not a tax figure.</p>
+    <h3>How is a poor man&#x27;s covered call valued?</h3>
+    <p>Enter it as two legs with the same group name, one long and one short. Each leg is worth its sign × contracts × multiplier × mark per share, and the group is the sum of the two. In the example above, +$2,500.00 and −$300.00 make a PMCC group of +$2,200.00.</p>
+  </section>
 
   <section class="features narrow">
     <h2>What the planned tool adds</h2>
