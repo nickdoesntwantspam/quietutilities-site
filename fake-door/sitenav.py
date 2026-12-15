@@ -137,11 +137,44 @@ def page_tokens(slug: str, prefix: str, title: str, desc: str, h1: str, body: st
         'SLUG_JS': json.dumps(slug), 'API_JS': json.dumps(API), 'PFX_JS': json.dumps(prefix or ''),
     }
 
-def check_clean(page: str, slug: str) -> None:
-    text = html.unescape(re.sub(r'<script.*?<\/script>|<style.*?</style>', ' ', page, flags=re.S))
-    m = PLACEHOLDER_RE.search(text)
+def visible_text(page: str) -> str:
+    """What a visitor or a search result can read: page text plus the meta description and og text. No scripts, styles or attribute names."""
+    metas = ' '.join(re.findall(r'<meta (?:name="description"|property="og:[a-z]+") content="([^"]*)"', page))
+    body = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', page, flags=re.S)
+    return html.unescape(re.sub(r'<[^>]+>', ' ', body) + ' ' + metas)
+
+def check_placeholders(page: str, label: str) -> None:
+    """No placeholder, TODO or lorem text in what a visitor can read. Used for every page the builders write."""
+    m = PLACEHOLDER_RE.search(visible_text(page))
     if m:
-        raise SystemExit(f'sitenav: {slug} would render a placeholder or TODO marker: {m.group(0)!r}')
+        raise SystemExit(f'{label}: would render a placeholder or TODO marker: {m.group(0)!r}')
+
+# The word "free" on the hub and about page. Allowed only in these exact rendered strings (Acquisition's wording):
+# the hub's title, og:title and h1, and the footer heading. Anywhere else on these two pages it fails the build.
+FREE_RE = re.compile(r'\bfree\b', re.I)
+FREE_ALLOWED = {
+    'calculators': (
+        '<title>Free Calculators and Guides | Quiet Utilities</title>',
+        '<meta property="og:title" content="Free calculators and guides">',
+        '<h1>Free calculators and guides</h1>',
+    ),
+    'about': (),
+}
+
+def check_free(page: str, slug: str) -> None:
+    rest = page
+    for allowed in FREE_ALLOWED[slug] + (f'<h2 id="qu-sitenav-h">{esc(NAV_HEADING)}</h2>',):
+        if allowed in rest:
+            rest = rest.replace(allowed, '', 1)
+    m = FREE_RE.search(rest)
+    if m:
+        ctx = rest[max(0, m.start() - 40):m.end() + 40].replace('\n', ' ')
+        raise SystemExit(f'sitenav: {slug} uses "free" outside the allowed strings: ...{ctx}...')
+
+def check_clean(page: str, slug: str) -> None:
+    check_placeholders(page, f'sitenav: {slug}')
+    check_free(page, slug)
+    text = visible_text(page)
     if not CONTACT_EMAIL and re.search(r'[A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,}', text, re.I):
         raise SystemExit(f'sitenav: {slug} shows an email address but CONTACT_EMAIL is not set')
 
