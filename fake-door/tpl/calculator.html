@@ -29,6 +29,8 @@
     h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; line-height:1.25; }
     h3 { font-size:1.05rem; letter-spacing:-.02em; margin:0 0 .3rem; }
     .lede { font-size:1rem; color:var(--muted); margin:0; max-width:44rem; }
+    .launch-jump { margin:.55rem 0 0; font-size:.95rem; }
+    .launch-jump a { display:inline-flex; align-items:center; min-height:2.75rem; font-weight:700; }
     .status { margin:.6rem 0 0; padding:.5rem .75rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; font-size:.95rem; line-height:1.4; color:#4a3b00; max-width:44rem; }
     section { margin-top:1.6rem; }
     section.calc { margin-top:.8rem; }
@@ -79,6 +81,8 @@
     .capture-box p { margin:0 0 .8rem; color:var(--muted); font-size:1rem; }
     .capture-box p.disc { color:var(--ink); margin:.8rem 0 0; }
     .small { font-size:1rem; color:var(--muted); margin:.8rem 0 0; }
+    .nw { white-space:nowrap; }
+    .nw a, #done .nw a { display:inline-block; min-height:2.75rem; padding:.6rem 0; line-height:1.4; }
     .small a { display:inline-block; min-height:2.75rem; padding:.6rem 0; line-height:1.4; overflow-wrap:anywhere; }
     .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
     .err { margin:.2rem 0 .75rem; font-size:1rem; color:#a3261b; }
@@ -150,12 +154,13 @@
 {{EXTRA_CSS}}  </style>
 </head>
 <body>
-<header class="site"><a href="/">Quiet Utilities</a></header>
+<header class="site"><a href="/calculators/">Quiet Utilities</a></header>
 <main class="wrap">
   <p class="eyebrow">{{EYEBROW}}</p>
   <h1>{{H1}}</h1>
   <p class="lede">{{PROMISE}}</p>
   <p class="status">{{STATUS}}</p>
+  <p class="launch-jump"><a href="#launch-list">Get one note when it launches</a></p>
 
   <section class="calc" aria-labelledby="calc-heading">
     <h2 id="calc-heading">{{CALC_HEADING}}</h2>
@@ -163,6 +168,24 @@
     <noscript><p class="noscript-msg">{{NOSCRIPT}}</p></noscript>
 {{CALC_HTML}}
   </section>
+
+  <section class="capture-box narrow" id="launch-list">
+    <h2>{{CAPTURE_HEADING}}</h2>
+    <p>{{CAPTURE_LINE}}</p>
+    <form id="capture" novalidate>
+      <label for="email">Your email address</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
+      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button type="submit" class="btn" id="submit">{{FORM_BUTTON}}</button>
+      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <span class="nw"><a href="{{REMOVE_HREF}}">Remove your email</a>.</span></p>
+    </form>
+    <div id="done" hidden role="status" tabindex="-1">
+      <p><strong>You're on the list.</strong></p>
+      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
+      <p>You can ask to be removed anytime at <span class="nw"><a href="{{REMOVE_HREF}}">Remove your email</a>.</span></p>
+    </div>
+{{FORM_DISCLAIMER}}  </section>
 
 {{MATH_HTML}}
 
@@ -180,24 +203,6 @@
   </section>
 
 {{AFTER_PRICE_HTML}}
-  <section class="capture-box narrow" id="launch-list">
-    <h2>{{FORM_HEADING}}</h2>
-    <p>{{CAPTURE_LINE}}</p>
-    <form id="capture" novalidate>
-      <label for="email">Your email address</label>
-      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="priv">
-      <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
-      <p class="err" id="err" role="alert" hidden></p>
-      <button type="submit" class="btn" id="submit">{{FORM_HEADING}}</button>
-      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <a href="{{REMOVE_HREF}}">{{REMOVE_URL}}</a>.</p>
-    </form>
-    <div id="done" hidden role="status" tabindex="-1">
-      <p><strong>You're on the list.</strong></p>
-      <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
-      <p>You can ask to be removed anytime at <a href="{{REMOVE_HREF}}">{{REMOVE_URL}}</a>.</p>
-    </div>
-{{FORM_DISCLAIMER}}  </section>
-
 {{AFTER_FORM_HTML}}</main>
 <footer>
   <p class="disc">{{FOOTER_LEGAL}}</p>
