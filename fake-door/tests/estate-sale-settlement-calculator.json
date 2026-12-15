@@ -3,9 +3,9 @@
   "name": "Estate sale settlement calculator for estate sale companies",
   "seo": true,
   "eyebrow": "For estate sale companies",
-  "title": "Estate Sale Settlement Calculator | Quiet Utilities",
-  "og_title": "Estate sale settlement calculator",
-  "description": "Estate sale settlement calculator: enter gross sales, your commission rate, reimbursed expenses and card fees to see commission, client payout and company net. The planned estate-sale manager is in development and isn't available yet.",
+  "title": "Estate Sale Commission and Settlement Calculator | Quiet Utilities",
+  "og_title": "Estate sale commission and settlement calculator",
+  "description": "Estate sale commission and settlement calculator: enter gross sales, your commission rate, reimbursed expenses and card fees to see commission, client payout and company net. The planned estate-sale manager is in development and isn't available yet.",
   "promise": "Enter the gross sales, your company's commission rate and the sale's expenses to see the commission, the client's payout and your net. The estate-sale manager itself is in development and isn't available yet.",
   "status_mid": "This page is a calculator and a launch list.",
   "calculator": {
@@ -40,5 +40,19 @@
   "footer_legal": "Results are arithmetic from the numbers you enter. Commission rates and deductions are whatever you and your client agree; this page provides no contract terms or legal advice.",
   "pass_bar": "15+ unique emails (leads, is_test = 0)",
   "kill_bar": "<5 unique emails with >=500 first visits; if first visits are under 500, extend once to 2027-04-15, then park (traffic-limited, not a demand kill)",
-  "readout": "2027-03-01 (extend to 2027-04-15)"
+  "readout": "2027-03-01 (extend to 2027-04-15)",
+  "qa": [
+    {
+      "q": "How is an estate sale commission calculated?",
+      "a": "Company commission = gross sales × company commission rate ÷ 100, and gross sales do not count any sales tax collected from buyers. With a tier, the first rate applies to gross sales up to the threshold and the second rate to gross sales above it. In the example above, $20,000.00 at 40% gives a commission of $8,000.00."
+    },
+    {
+      "q": "What goes on an estate sale settlement statement?",
+      "a": "The table on this page lists gross sales, company commission, reimbursed expenses, card fees passed to the client, client payout, company costs and company net. Client payout = gross sales − company commission − reimbursed expenses − card fees passed to the client. What a statement must contain is whatever you and your client agree; this page provides no contract terms or legal advice."
+    },
+    {
+      "q": "Do expenses reduce the commission?",
+      "a": "Not in this calculator. Commission is figured on gross sales, and expenses and card fees come off after commission, so they reduce the client's payout but not the commission. How your agreement treats expenses is whatever you and your client agree."
+    }
+  ]
 }

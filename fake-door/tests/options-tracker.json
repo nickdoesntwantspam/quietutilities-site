@@ -3,9 +3,9 @@
   "name": "Options tracker: see your LEAPS and spreads in your net worth",
   "seo": true,
   "eyebrow": "For options holders",
-  "title": "Options-in-Net-Worth Calculator | Quiet Utilities",
-  "og_title": "Options-in-net-worth calculator",
-  "description": "Options-in-net-worth calculator: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn't available yet.",
+  "title": "Options Tracker for LEAPS and Spreads: Net Worth Calculator | Quiet Utilities",
+  "og_title": "Options tracker for LEAPS and spreads: net worth calculator",
+  "description": "Options tracker for LEAPS and spreads: enter your stock, cash and margin figures plus each option leg to see options inside your net worth. The planned options layer is in development and isn't available yet.",
   "promise": "Enter your stock, cash and margin figures plus each option leg, and this calculator shows options inside your net worth. The options layer itself is in development and isn't available yet.",
   "status_mid": "This page is a calculator and a launch list.",
   "calculator": {
@@ -40,5 +40,19 @@
   "footer_legal": "For education only, not investment advice. This calculator does not recommend trades. Adjusted basis here is a tracking figure, not a tax figure.",
   "pass_bar": "15+ unique emails (leads, is_test = 0)",
   "kill_bar": "<5 unique emails with >=500 first visits; if first visits are under 500, extend once to 2027-04-15, then park (traffic-limited, not a demand kill)",
-  "readout": "2027-03-01 (extend to 2027-04-15)"
+  "readout": "2027-03-01 (extend to 2027-04-15)",
+  "qa": [
+    {
+      "q": "How do I include options in my net worth?",
+      "a": "Add the value of each option leg to your other net worth, then subtract your margin loan balance once. Each leg is worth its sign × contracts × multiplier × mark per share, so a long leg adds value and a short leg subtracts it. In the example above, an options value of $2,200.00 gives a net worth including options of $102,200.00."
+    },
+    {
+      "q": "What is adjusted basis after a roll?",
+      "a": "Adjusted basis per share is the opening cost plus the net roll cost. The total is that figure × contracts × multiplier. Here it is a tracking figure, not a tax figure."
+    },
+    {
+      "q": "How is a poor man's covered call valued?",
+      "a": "Enter it as two legs with the same group name, one long and one short. Each leg is worth its sign × contracts × multiplier × mark per share, and the group is the sum of the two. In the example above, +$2,500.00 and −$300.00 make a PMCC group of +$2,200.00."
+    }
+  ]
 }

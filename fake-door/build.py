@@ -282,6 +282,26 @@ def read_partial(name: str, ext: str, required: bool) -> str:
     with open(path, encoding='utf-8') as f:
         return f.read().rstrip('\n') + '\n'
 
+SENTENCE_SPLIT_RE = re.compile(r'(?<=[.!?])\s+')
+
+def qa_html(items) -> str:
+    """Short visible Q and A (calculator pages only). Each answer is 2 to 3 sentences. No FAQ schema."""
+    if not items:
+        return ''
+    if not isinstance(items, list):
+        raise SystemExit('qa: must be a list')
+    parts = []
+    for item in items:
+        q = (item.get('q') or '').strip()
+        a = (item.get('a') or '').strip()
+        if not q or not a:
+            raise SystemExit('qa: each item needs q and a')
+        n = len([s for s in SENTENCE_SPLIT_RE.split(a) if s.strip()])
+        if not 2 <= n <= 3:
+            raise SystemExit(f'qa: the answer to {q!r} must be 2 to 3 sentences, found {n}')
+        parts.append(f'    <h3>{esc(q)}</h3>\n    <p>{esc(a)}</p>')
+    return ('  <section class="qa narrow" id="questions">\n    <h2>Questions and answers</h2>\n' + '\n'.join(parts) + '\n  </section>\n')
+
 def calc_tokens(cfg: dict, calc: dict, tokens: dict) -> tuple[dict, str | None]:
     """Extra tokens for tpl/calculator.html. Returns (tokens, heading that needs the free allowlist or None)."""
     name = (calc.get('partial') or '').strip()
@@ -309,6 +329,7 @@ def calc_tokens(cfg: dict, calc: dict, tokens: dict) -> tuple[dict, str | None]:
         'NOSCRIPT': esc(noscript),
         'CALC_HTML': read_partial(name, 'calc.html', True),
         'MATH_HTML': read_partial(name, 'math.html', True),
+        'QA_HTML': qa_html(cfg.get('qa')),
         'AFTER_PRICE_HTML': read_partial(name, 'after-price.html', False),
         'AFTER_FORM_HTML': read_partial(name, 'after-form.html', False),
         'FEATURES_HEADING': esc((calc.get('features_heading') or 'What the planned tool adds').strip()),
