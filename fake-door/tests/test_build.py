@@ -32,22 +32,23 @@ CALC_SLUGS = ['options-tracker', 'estate-sale-settlement-calculator']
 
 
 class FreeAllowlist(unittest.TestCase):
-    def test_heading_with_free_builds(self):
+    def test_current_headings_build_without_free(self):
+        # Studio Lead 2026-12-15: "free" comes off the two fake-door pages (it stays allowed on the /calculators/ hub).
         for slug in CALC_SLUGS:
             _, _, door, _ = render(cfg(slug))
-            self.assertIn('<h2 id="calc-heading">Free ', door)
+            self.assertNotRegex(door, r'(?i)\bfree\b')
 
     def test_free_appears_once_on_the_page(self):
         for slug in CALC_SLUGS:
             _, _, door, rem = render(cfg(slug))
-            self.assertEqual(len(re.findall(r'\bfree\b', door, re.I)), 1)
+            self.assertEqual(len(re.findall(r'\bfree\b', door, re.I)), 0)
             self.assertEqual(len(re.findall(r'\bfree\b', rem, re.I)), 0)
 
     def test_other_banned_words_still_blocked_in_heading(self):
         for word in ('download', 'install', 'pre-order', 'preorder', 'reserve'):
             c = cfg('options-tracker')
-            c['calculator']['heading'] = f'Free {word} options calculator'
-            fails(c, 'second banned word')
+            c['calculator']['heading'] = f'{word.capitalize()} options calculator'
+            fails(c, 'banned word')
 
     def test_price_or_offer_words_in_heading_blocked(self):
         for h in ('Free trial options calculator', 'Free $49 options calculator', 'Free yearly options calculator',
@@ -64,7 +65,7 @@ class FreeAllowlist(unittest.TestCase):
         for slug in CALC_SLUGS:
             for w in words:
                 c = cfg(slug)
-                c['calculator']['heading'] = f'Free {w} options calculator'
+                c['calculator']['heading'] = f'{w.capitalize()} options calculator'
                 fails(c, 'calculator heading not allowed')
 
     def test_offer_words_added_after_qa_blocked_in_note(self):
@@ -81,14 +82,14 @@ class FreeAllowlist(unittest.TestCase):
         # "salesperson", "savings", "wholesale", "giftable" contain an offer word but are not one.
         for w in ('salesperson', 'savings', 'wholesale', 'giftable', 'promontory', 'giveawayish', 'pro forma'):
             c = cfg('options-tracker')
-            c['calculator']['heading'] = f'Free {w} options calculator'
+            c['calculator']['heading'] = f'{w.capitalize()} options calculator'
             render(c)
             c = cfg('options-tracker')
             c['calculator']['note'] = f'For the {w}.'
             render(c)
 
     def test_estate_sale_phrase_allowed_but_bare_sale_blocked(self):
-        for h in ('Free estate sale settlement calculator', 'Free estate-sale settlement calculator'):
+        for h in ('Estate sale settlement calculator', 'Estate-sale settlement calculator'):
             c = cfg('estate-sale-settlement-calculator')
             c['calculator']['heading'] = h
             _, _, door, _ = render(c)
@@ -103,10 +104,13 @@ class FreeAllowlist(unittest.TestCase):
         c['calculator']['heading'] = 'Free sale settlement calculator'
         fails(c, 'calculator heading not allowed')
 
-    def test_current_headings_still_build_with_free_once(self):
-        for slug in CALC_SLUGS:
-            _, _, door, _ = render(cfg(slug))
-            self.assertEqual(len(re.findall(r'\bfree\b', door, re.I)), 1)
+    def test_heading_with_free_is_blocked(self):
+        # Studio Lead 2026-12-15: the old "Free <what it computes> calculator" allowance is withdrawn for these pages.
+        for slug, h in (('options-tracker', 'Free options-in-net-worth calculator'),
+                        ('estate-sale-settlement-calculator', 'Free settlement and commission calculator')):
+            c = cfg(slug)
+            c['calculator']['heading'] = h
+            fails(c, 'calculator heading not allowed')
 
     def test_heading_must_be_free_x_calculator(self):
         for h in ('Free options', 'Get it free: options calculator', 'Options calculator, free', 'Free calculator',
@@ -197,7 +201,7 @@ class SeoMode(unittest.TestCase):
             self.assertEqual(self.robots(rem), 'noindex')
             self.assertNotIn('/preview-', door)
             self.assertIn(f'href="/{slug}/remove/"', door)
-            self.assertIn(f'https://quietutilities.com/{slug}/remove/', door)
+            self.assertIn('>Remove your email</a>', door)
 
     def test_live_without_seo_stays_noindex_follow(self):
         c = cfg('options-tracker')
@@ -398,7 +402,7 @@ class EstatePinBlockDec14(unittest.TestCase):
             self.assertNotIn('preview-', door, slug)
             self.assertNotIn('preview-', rem, slug)
             self.assertIn(f'href="/{slug}/remove/"', door)
-            self.assertIn(f'https://quietutilities.com/{slug}/remove/', door)
+            self.assertIn('>Remove your email</a>', door)
 
 
 if __name__ == '__main__':

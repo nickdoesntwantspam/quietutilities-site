@@ -29,6 +29,8 @@
     h2 { font-size:1.2rem; letter-spacing:-.02em; margin:0 0 .35rem; line-height:1.25; }
     h3 { font-size:1.05rem; letter-spacing:-.02em; margin:0 0 .3rem; }
     .lede { font-size:1rem; color:var(--muted); margin:0; max-width:44rem; }
+    .launch-jump { margin:.55rem 0 0; font-size:.95rem; }
+    .launch-jump a { display:inline-flex; align-items:center; min-height:2.75rem; font-weight:700; }
     .status { margin:.6rem 0 0; padding:.5rem .75rem; background:#fff7e0; border:1px solid #e6d28f; border-radius:.6rem; font-size:.95rem; line-height:1.4; color:#4a3b00; max-width:44rem; }
     section { margin-top:1.6rem; }
     section.calc { margin-top:.8rem; }
@@ -79,6 +81,8 @@
     .capture-box p { margin:0 0 .8rem; color:var(--muted); font-size:1rem; }
     .capture-box p.disc { color:var(--ink); margin:.8rem 0 0; }
     .small { font-size:1rem; color:var(--muted); margin:.8rem 0 0; }
+    .nw { white-space:nowrap; }
+    .nw a, #done .nw a { display:inline-block; min-height:2.75rem; padding:.6rem 0; line-height:1.4; }
     .small a { display:inline-block; min-height:2.75rem; padding:.6rem 0; line-height:1.4; overflow-wrap:anywhere; }
     .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
     .err { margin:.2rem 0 .75rem; font-size:1rem; color:#a3261b; }
@@ -164,15 +168,16 @@
   <style data-qu="sitenav">nav[data-qu="sitenav"]{margin:0 0 1rem;max-width:48rem}nav[data-qu="sitenav"] h2{font-size:1rem;margin:0 0 .3rem;line-height:1.25}nav[data-qu="sitenav"] ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 1.1rem}nav[data-qu="sitenav"] a{display:inline-block;min-height:2.75rem;padding:.7rem 0;line-height:1.3}@media print{nav[data-qu="sitenav"]{display:none}}</style>
 </head>
 <body>
-<header class="site"><a href="/">Quiet Utilities</a></header>
+<header class="site"><a href="/calculators/">Quiet Utilities</a></header>
 <main class="wrap">
   <p class="eyebrow">For estate sale companies</p>
   <h1>Estate sale settlement calculator for estate sale companies</h1>
   <p class="lede">Enter the gross sales, your company&#x27;s commission rate and the sale&#x27;s expenses to see the commission, the client&#x27;s payout and your net. The estate-sale manager itself is in development and isn&#x27;t available yet.</p>
   <p class="status">Not built yet. This page is a calculator and a launch list. Nothing is charged, and we won&#x27;t ask for payment details.</p>
+  <p class="launch-jump"><a href="#launch-list">Get one note when it launches</a></p>
 
   <section class="calc" aria-labelledby="calc-heading">
-    <h2 id="calc-heading">Free settlement and commission calculator</h2>
+    <h2 id="calc-heading">Settlement and commission calculator</h2>
     <p class="calc-note">No email needed. The calculator works on this page, and what you type stays in your browser.</p>
     <noscript><p class="noscript-msg">This calculator and the launch list need JavaScript, which is turned off in your browser. The formulas below show how the figures are worked out.</p></noscript>
     <div class="calc-layout">
@@ -292,12 +297,12 @@
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="err" role="alert" hidden></p>
       <button type="submit" class="btn" id="submit">Join the launch list</button>
-      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <a href="/estate-sale-settlement-calculator/remove/">https://quietutilities.com/estate-sale-settlement-calculator/remove/</a>.</p>
+      <p class="small" id="priv">We'll only email you about this app's launch, and you can ask to be removed anytime at <span class="nw"><a href="/estate-sale-settlement-calculator/remove/">Remove your email</a>.</span></p>
     </form>
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>You're on the list.</strong></p>
       <p>This isn't built yet. We'll send one note when it launches. Nothing was charged, and we didn't ask for payment details.</p>
-      <p>You can ask to be removed anytime at <a href="/estate-sale-settlement-calculator/remove/">https://quietutilities.com/estate-sale-settlement-calculator/remove/</a>.</p>
+      <p>You can ask to be removed anytime at <span class="nw"><a href="/estate-sale-settlement-calculator/remove/">Remove your email</a>.</span></p>
     </div>
   </section>
 
@@ -307,7 +312,7 @@
   <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. If you submit your email, we store it.</p>
   <p><a href="/estate-sale-settlement-calculator/remove/">Remove your email</a></p>
     <nav data-qu="sitenav" aria-labelledby="qu-sitenav-h">
-      <h2 id="qu-sitenav-h">More free calculators</h2>
+      <h2 id="qu-sitenav-h">More calculators</h2>
       <ul>
         <li><a href="/calculators/">All calculators and guides</a></li>
         <li><a href="/options-tracker/">Options-in-net-worth calculator</a></li>

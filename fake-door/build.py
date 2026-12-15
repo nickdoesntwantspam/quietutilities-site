@@ -315,11 +315,16 @@ def calc_tokens(cfg: dict, calc: dict, tokens: dict) -> tuple[dict, str | None]:
     if not (name and heading and note and noscript and capture_line):
         raise SystemExit('calculator: partial, heading, note, noscript and capture_line are required')
     free_heading = None
+    # Studio Lead 2026-12-15: "free" is removed from the fake-door pages, so a calculator heading with "free" is refused.
+    if re.search(r'\bfree\b', heading, re.I):
+        raise SystemExit('calculator heading not allowed to use "free" (Studio Lead 2026-12-15: no "free" on fake-door pages)')
     if BANNED_RE.search(heading):
-        reasons = free_heading_ok(heading, note)
-        if reasons:
-            raise SystemExit('calculator heading not allowed to use "free":\n  - ' + '\n  - '.join(reasons))
-        free_heading = heading
+        raise SystemExit(f'calculator heading has a banned word: {BANNED_RE.search(heading).group(0)!r}')
+    if PRICEY_RE.search(heading) or OFFER_RE.search(ESTATE_SALE_RE.sub(' ', heading)):
+        raise SystemExit('calculator heading not allowed: price or offer word in the calculator heading')
+    if BANNED_RE.search(note) or PRICEY_RE.search(note) or OFFER_RE.search(ESTATE_SALE_RE.sub(' ', note)):
+        # Studio Lead 2026-12-15: headings no longer say "free"; the line under the heading keeps the same word checks.
+        raise SystemExit('calculator: the line under the calculator heading has a banned, price or offer word')
     disclaimer = (cfg.get('disclaimer') or '').strip()
     under_form = (f'    <p class="disc">{esc(disclaimer)}</p>\n'
                   if calc.get('disclaimer_under_form') else '')

@@ -28,6 +28,21 @@ SITEMAP_RE = re.compile(r'<loc>([^<]+)</loc>')
 
 # The only place the footer heading is written. Acquisition's plan asks for exactly this text.
 NAV_HEADING = 'More free calculators'
+# Studio Lead 2026-12-15: the fake-door rule bans "free", so the two fake-door pages use this heading instead.
+NAV_HEADING_FAKE_DOOR = 'More calculators'
+FAKE_DOOR_SLUGS = ('options-tracker', 'estate-sale-settlement-calculator')
+
+
+def nav_heading(slug: str) -> str:
+    return NAV_HEADING_FAKE_DOOR if slug in FAKE_DOOR_SLUGS else NAV_HEADING
+
+
+def hub_link(slug: str, prefix: str = '') -> str:
+    """Hub card link. The two fake doors are tagged ?via=hub so D1 can tell hub-referred visits apart.
+    Previews stay untagged: the preview path is not the live page.
+    """
+    h = href(slug, prefix)
+    return h + '?via=hub' if (slug in FAKE_DOOR_SLUGS and not prefix) else h
 HUB_ANCHOR = 'All calculators and guides'
 ABOUT_ANCHOR = 'About Quiet Utilities and privacy'
 SIBLINGS_SHOWN = 4
@@ -101,7 +116,7 @@ def nav_html(slug: str, prefix: str = '') -> str:
         items.append(f'<li><a href="{esc(href(p["slug"], prefix))}">{esc(p["name"])}</a></li>')
     if slug != 'about':
         items.append(f'<li><a href="{esc(href("about", prefix))}">{esc(ABOUT_ANCHOR)}</a></li>')
-    return (f'    <nav {NAV_ATTR} aria-labelledby="qu-sitenav-h">\n      <h2 id="qu-sitenav-h">{esc(NAV_HEADING)}</h2>\n'
+    return (f'    <nav {NAV_ATTR} aria-labelledby="qu-sitenav-h">\n      <h2 id="qu-sitenav-h">{esc(nav_heading(slug))}</h2>\n'
             '      <ul>\n        ' + '\n        '.join(items) + '\n      </ul>\n    </nav>\n')
 
 def inject(page: str, slug: str, prefix: str = '') -> str:
@@ -187,7 +202,7 @@ def build_hub(prefix: str = '') -> str:
         for p in PAGES:
             if p['kind'] != kind:
                 continue
-            lis.append(f'      <li><h3><a href="{esc(href(p["slug"], prefix))}">{esc(p["name"])}</a></h3><p>{esc(p["desc"])}</p></li>')
+            lis.append(f'      <li><h3><a href="{esc(hub_link(p["slug"], prefix))}">{esc(p["name"])}</a></h3><p>{esc(p["desc"])}</p></li>')
         parts.append(f'    <section>\n    <h2>{esc(heading)}</h2>\n    <ul class="cards">\n' + '\n'.join(lis) + '\n    </ul>\n    </section>')
     body = ('    <p class="lede">Quiet Utilities publishes calculators, a spreadsheet and plain-language guides. Anything you type into a '
             'calculator stays in your browser. This is education only, not tax, legal or investment advice.</p>\n'

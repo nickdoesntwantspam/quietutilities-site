@@ -44,7 +44,9 @@ class Hub(unittest.TestCase):
         self.assertEqual(len(SLUGS), 10)
         links = hrefs(self.hub)
         for s in SLUGS:
-            self.assertEqual(links.count(f'/{s}/'), 1, s)
+            # Studio Lead 2026-12-15: the two fake-door links are tagged ?via=hub.
+            want = f'/{s}/?via=hub' if s in sitenav.FAKE_DOOR_SLUGS else f'/{s}/'
+            self.assertEqual(links.count(want), 1, s)
         self.assertIn('/about/', links)
 
     def test_hub_never_links_to_the_noindex_home_page(self):
@@ -113,7 +115,8 @@ class Inject(unittest.TestCase):
         self.assertNotIn('/', links)
         self.assertEqual(len(links), 1 + sitenav.SIBLINGS_SHOWN + 1)
         self.assertEqual(links[-1], '/about/')
-        self.assertIn('More free calculators', nav)
+        self.assertIn('More calculators', nav)  # fake-door page: no "free" (Studio Lead 2026-12-15)
+        self.assertNotIn('More free calculators', nav)
 
     def test_every_page_shows_exactly_four_calculator_siblings(self):
         for s in SLUGS + ['about']:
@@ -145,7 +148,8 @@ class CommittedSite(unittest.TestCase):
 
     def test_the_word_free_is_added_once_per_page_and_only_in_the_footer_heading(self):
         for s in SLUGS:
-            self.assertEqual(len(re.findall(r'\bfree\b', nav_of(read(f'{s}/index.html')), re.I)), 1, s)
+            want = 0 if s in sitenav.FAKE_DOOR_SLUGS else 1
+            self.assertEqual(len(re.findall(r'\bfree\b', nav_of(read(f'{s}/index.html')), re.I)), want, s)
 
     def test_pages_that_have_a_remove_page_still_link_to_it(self):
         for s in SLUGS:
