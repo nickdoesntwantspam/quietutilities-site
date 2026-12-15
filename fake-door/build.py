@@ -152,6 +152,9 @@ def lint(text: str, label: str, require_disclaimer: bool, disclaimer: str | None
     m = EMAIL_RE.search(scan.replace(EXAMPLE_EMAIL, ''))
     if m:
         errors.append(f'email address found: {m.group(0)}')
+    m = sitenav.PLACEHOLDER_RE.search(sitenav.visible_text(text))
+    if m:
+        errors.append(f'placeholder or TODO marker found: {m.group(0)!r}')
     m = BANNED_RE.search(scan)
     if m:
         errors.append(f'banned word found: {m.group(0)!r}')
