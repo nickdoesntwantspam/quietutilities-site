@@ -1,0 +1,13 @@
+    .print-only { display:none; }
+    @media print {
+      @page { margin:1.6cm; }
+      body > *:not(#print-summary) { display:none !important; }
+      body { background:#fff; color:#000; font-size:12pt; padding:0 !important; }
+      #print-summary { display:block !important; }
+      #print-summary .ps-title { margin:0 0 .8rem; font-size:18pt; font-weight:700; }
+      #print-summary table { width:100%; border-collapse:collapse; margin:0 0 .9rem; }
+      #print-summary td { padding:.4rem 0; border-bottom:1px solid #777; vertical-align:top; }
+      #print-summary td.num { text-align:right; white-space:nowrap; }
+      #print-summary tr.ps-total td { font-weight:700; font-size:13pt; border-bottom:2px solid #000; }
+      #print-summary p { margin:0 0 .6rem; max-width:none; }
+    }

@@ -32,6 +32,9 @@ const PREFIXES = {
   'estate-sale-settlement-calculator': '',
 };
 const PREFIX_EVENTS = new Set(['page_view', 'tool_use', 'intent_click', 'template_click', 'cta_click']);
+// Events only one slug may send. print_save: the estate page's "Print / save as PDF" button (tier 'button'). It is
+// accepted on that slug alone, so no other page can write it. A Map, so a slug like 'constructor' finds nothing.
+const SLUG_EVENTS = new Map([['estate-sale-settlement-calculator', new Set(['print_save'])]]);
 const RESERVED = new Set([
   'converter', 'ntfs', 'iphone-backup', 'fake-door',
   'rental-property-bookkeeping-software', 'rental-property-tax-software',
@@ -109,7 +112,10 @@ export default {
 
     if (url.pathname === '/e') {
       const pfx = prefixOf(c.testId);
-      const ok = pfx !== null ? (typeof b.event === 'string' && b.event.startsWith(pfx) && PREFIX_EVENTS.has(b.event.slice(pfx.length))) : EVENTS_E.has(b.event);
+      const own = SLUG_EVENTS.get(c.testId);
+      const ok = pfx !== null
+        ? (typeof b.event === 'string' && b.event.startsWith(pfx) && (PREFIX_EVENTS.has(b.event.slice(pfx.length)) || (!!own && own.has(b.event.slice(pfx.length)))))
+        : EVENTS_E.has(b.event);
       if (!ok) return out({ ok: false }, 400);
       const first = String(b.event).endsWith('_page_view') || b.event === 'page_view' ? c.first : null;
       await env.DB.prepare(EV_SQL).bind(b.event, c.path, c.utm_source, c.utm_medium, c.utm_campaign, c.utm_content, c.utm_term, c.via, c.ref, c.source_class, first, c.tier, c.pv, c.isTest, 0, c.testId).run();

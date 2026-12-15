@@ -114,6 +114,25 @@ for (const slug of ['options-tracker', 'estate-sale-settlement-calculator']) {
   const tuRow = inserts[tu];
   check(slug + ' tool_use stores tier calc and test_id', tuRow.args[0] === 'tool_use' && tuRow.args[11] === 'calc' && tuRow.args[15] === slug, JSON.stringify(tuRow.args));
 }
+// print_save: the estate page's print/save button. Accepted on that slug only, stored with tier and test_id.
+{
+  const slug = 'estate-sale-settlement-calculator';
+  for (const base of ['/preview-fd1214/' + slug + '/', '/' + slug + '/']) {
+    check('print_save 2xx ' + base, (await statusOf(env, 'print_save', base, { tier: 'button' })) === 200);
+  }
+  const at = inserts.length;
+  await statusOf(env, 'print_save', '/' + slug + '/', { tier: 'button', via: 'po', utm_source: 'sitea', utm_medium: 'directory', utm_campaign: 'dec', utm_content: 'c', utm_term: 't', pv: 'abc123' });
+  const row = inserts[at];
+  check('print_save stores event, tier, test_id, via, utm_* and pv_id as separate columns',
+    row.args[0] === 'print_save' && row.args[1] === '/' + slug + '/' && row.args[2] === 'sitea' && row.args[3] === 'directory' && row.args[4] === 'dec' &&
+    row.args[5] === 'c' && row.args[6] === 't' && row.args[7] === 'po' && row.args[11] === 'button' && row.args[12] === 'abc123' && row.args[15] === slug, JSON.stringify(row.args));
+  check('print_save rejected on options-tracker', (await statusOf(env, 'print_save', '/options-tracker/', { tier: 'button' })) === 400);
+  check('print_save rejected on a prefixed slug', (await statusOf(env, 'le1_print_save', '/rental-property-spreadsheet/')) === 400);
+  check('print_save rejected on cost-basis page', (await statusOf(env, 'print_save', '/drip-espp-cost-basis/')) === 400);
+  check('print_save rejected on unknown slug', (await statusOf(env, 'print_save', '/some-unknown-slug/')) === 400);
+  check('print_save rejected on slug named constructor', (await statusOf(env, 'print_save', '/constructor/')) === 400);
+  check('hub and about page_view still 2xx (page_view is in the generic list)', (await statusOf(env, 'page_view', '/calculators/')) === 200 && (await statusOf(env, 'page_view', '/about/')) === 200);
+}
 // Slugs that are still not in PREFIXES keep rejecting tool_use
 check('other fake-door slug tool_use still 400', (await statusOf(env, 'tool_use', '/payout-1099k/')) === 400);
 
