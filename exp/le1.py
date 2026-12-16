@@ -106,6 +106,7 @@ def build(base='', robots='index, follow', depr_path=None, books_path='/landlord
     <li><strong>Schedule E summary</strong>: one property, or all of them, in Schedule E line order on one printable page.</li>
     {depr}
   </ul>
+  <p>The workbook records what came in and went out. To see what a property leaves you each month after vacancy, the mortgage principal and interest, and operating costs, use the <a href="/rental-property-cash-flow-calculator/?utm_source=qu&amp;utm_medium=internal&amp;utm_campaign=lm_cashflow_body">rental property cash flow calculator</a>.</p>
   <p>One .xlsx file, no macros. Tested in LibreOffice and Microsoft's Excel Online viewer. It has no connection to your bank. It does not send your data anywhere.</p>
 
   <h2>How the lines match the form</h2>
