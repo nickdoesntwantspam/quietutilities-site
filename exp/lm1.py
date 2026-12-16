@@ -145,6 +145,13 @@ def build(base='', robots='index, follow'):
   </div>
   </div>
 
+  <section class="offer-box" id="cta-results-box">
+    <h2>Want the books kept for you?</h2>
+    <p>{esc(late)}</p>
+    <a class="linkbtn offer-cta" id="cta-results" data-placement="results" href="{esc(offer_href)}">See the plan and join the list</a>
+    <p class="disc">{esc(disc_late)}</p>
+  </section>
+
   <h2>The formula</h2>
   <ol class="tight">
     <li>Gross scheduled rent (monthly) = Monthly rent</li>
@@ -171,17 +178,10 @@ def build(base='', robots='index, follow'):
 
   <h2>Questions</h2>
   <div class="faq">{faq}</div>
-
-  <section class="offer-box" id="cta-results-box">
-    <h2>Want the books kept for you?</h2>
-    <p>{esc(late)}</p>
-    <a class="linkbtn offer-cta" id="cta-results" data-placement="results" href="{esc(offer_href)}">See the plan and join the list</a>
-    <p class="disc">{esc(disc_late)}</p>
-  </section>
 </main>
   <footer>
     <p class="disc">Not tax advice; verify with your broker/CPA. {esc(disc_top)} This calculator is general information and education only, not tax, legal, accounting, or financial advice. It shows arithmetic on the numbers you enter and does not predict results. We are not affiliated with the IRS.</p>
-    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. Anything you type into the calculator stays in your browser. You can ask to be removed anytime at <a href="{esc(remove_href)}">{esc(remove_url)}</a>.</p>
+    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. Anything you type into the calculator stays in your browser. You can ask to be removed anytime at <a href="{esc(remove_href)}">Remove your email</a>.</p>
   </footer>
   <div class="sticky-bar" id="sticky" hidden>
     <span class="fig" id="sticky-fig"></span>

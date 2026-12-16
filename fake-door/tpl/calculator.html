@@ -160,7 +160,7 @@
   <h1>{{H1}}</h1>
   <p class="lede">{{PROMISE}}</p>
   <p class="status">{{STATUS}}</p>
-  <p class="launch-jump"><a href="#launch-list">Get one note when it launches</a></p>
+  <p class="launch-jump"><a href="#launch-list" data-jump="launch">Get one note when it launches</a></p>
 
   <section class="calc" aria-labelledby="calc-heading">
     <h2 id="calc-heading">{{CALC_HEADING}}</h2>
@@ -219,6 +219,11 @@
 <script>
 {{CALC_JS}}
 QU.start({{SLUG_JS}});
+// Jump link to the launch list: log the click as cta_click, tier jump.
+(function () {
+  var jump = document.querySelector('a[data-jump="launch"]');
+  if (jump) jump.addEventListener('click', function () { QU.track('cta_click', 'jump'); });
+})();
 </script>
 </body>
 </html>

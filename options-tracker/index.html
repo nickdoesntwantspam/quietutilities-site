@@ -161,7 +161,7 @@
   <h1>Options tracker: see your LEAPS and spreads in your net worth</h1>
   <p class="lede">Enter your stock, cash and margin figures plus each option leg, and this calculator shows options inside your net worth. The options layer itself is in development and isn&#x27;t available yet.</p>
   <p class="status">Not built yet. This page is a calculator and a launch list. Nothing is charged, and we won&#x27;t ask for payment details.</p>
-  <p class="launch-jump"><a href="#launch-list">Get one note when it launches</a></p>
+  <p class="launch-jump"><a href="#launch-list" data-jump="launch">Get one note when it launches</a></p>
 
   <section class="calc" aria-labelledby="calc-heading">
     <h2 id="calc-heading">Options-in-net-worth calculator</h2>
@@ -733,6 +733,11 @@ if (typeof document !== 'undefined') (function () {
   render();
 })();
 QU.start("options-tracker");
+// Jump link to the launch list: log the click as cta_click, tier jump.
+(function () {
+  var jump = document.querySelector('a[data-jump="launch"]');
+  if (jump) jump.addEventListener('click', function () { QU.track('cta_click', 'jump'); });
+})();
 </script>
 </body>
 </html>

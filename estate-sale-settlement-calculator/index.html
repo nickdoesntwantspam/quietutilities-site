@@ -174,7 +174,7 @@
   <h1>Estate sale settlement calculator for estate sale companies</h1>
   <p class="lede">Enter the gross sales, your company&#x27;s commission rate and the sale&#x27;s expenses to see the commission, the client&#x27;s payout and your net. The estate-sale manager itself is in development and isn&#x27;t available yet.</p>
   <p class="status">Not built yet. This page is a calculator and a launch list. Nothing is charged, and we won&#x27;t ask for payment details.</p>
-  <p class="launch-jump"><a href="#launch-list">Get one note when it launches</a></p>
+  <p class="launch-jump"><a href="#launch-list" data-jump="launch">Get one note when it launches</a></p>
 
   <section class="calc" aria-labelledby="calc-heading">
     <h2 id="calc-heading">Settlement and commission calculator</h2>
@@ -603,6 +603,11 @@ if (typeof document !== 'undefined') (function () {
   render();
 })();
 QU.start("estate-sale-settlement-calculator");
+// Jump link to the launch list: log the click as cta_click, tier jump.
+(function () {
+  var jump = document.querySelector('a[data-jump="launch"]');
+  if (jump) jump.addEventListener('click', function () { QU.track('cta_click', 'jump'); });
+})();
 </script>
 </body>
 </html>
