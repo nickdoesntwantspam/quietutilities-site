@@ -50,6 +50,7 @@
     #done { margin-top:1.1rem; padding:1rem; background:#e8f3ec; border:1px solid #9cc7ac; border-radius:.6rem; }
     #done p { margin:0 0 .5rem; color:var(--ink); }
     #done p:last-child { margin:0; }
+    #done a[href$="/remove/"], #priv a[href$="/remove/"] { display:inline-block; min-height:2.75rem; padding:.6rem 0; line-height:1.4; }
     a { color:var(--accent); }
     .more { display:inline-block; padding:.7rem 0; min-height:2.75rem; }
     .compare { margin-top:2.15rem; }
@@ -95,12 +96,12 @@
       <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="err" id="err" role="alert" hidden></p>
       <button type="submit" class="btn" id="submit">Email me when it's ready</button>
-      <p class="small" id="priv">We use your email only to tell you when this is ready. We don't sell or share it, and we won't add you to other lists. You can ask to be removed anytime at <a href="/drip-espp-lots/remove/">https://quietutilities.com/drip-espp-lots/remove/</a>.</p>
+      <p class="small" id="priv">We use your email only to tell you when this is ready. We don't sell or share it, and we won't add you to other lists. You can ask to be removed anytime at <a href="/drip-espp-lots/remove/">Remove your email</a>.</p>
     </form>
     <div id="done" hidden role="status" tabindex="-1">
       <p><strong>You're on the list.</strong></p>
       <p>This isn't built yet. We'll email you when it's ready. Nothing was charged, and we didn't ask for payment details.</p>
-      <p>You can ask to be removed anytime at <a href="/drip-espp-lots/remove/">https://quietutilities.com/drip-espp-lots/remove/</a>.</p>
+      <p>You can ask to be removed anytime at <a href="/drip-espp-lots/remove/">Remove your email</a>.</p>
     </div>
   </section>
 

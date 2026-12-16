@@ -179,7 +179,7 @@ def build(base='', robots='index, follow'):
 </main>
   <footer>
     <p class="disc">{esc(FOOTER_LIVE)} Education only, not tax or financial advice. We are not affiliated with the IRS.</p>
-    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. You can ask to be removed anytime at <a href="{esc(remove_href)}">{esc(remove_url)}</a>.</p>
+    <p>Quiet Utilities. No cookies are set by this page. When you load it or press a button, we record the page, the button, and where you came from (the referring site's name and any utm tags), without your IP address or browser details. Your browser keeps one small flag saying it has visited this page, and nothing else, so we can count unique visits. You can ask to be removed anytime at <a href="{esc(remove_href)}">Remove your email</a>.</p>
   </footer>
 '''
     js = r'''
